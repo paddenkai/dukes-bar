@@ -9,228 +9,363 @@
 <meta name="apple-mobile-web-app-title" content="Duke's Bar">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#06222b">
+<meta name="theme-color" content="#0e0720">
 <title>Duke's Bar</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg:#06222b; --bg2:#0a3540; --panel:#0e404d; --panel2:#10485a;
-  --cream:#f7f1e4; --gold:#f2b950; --coral:#ff7a52; --leaf:#52c08a;
-  --muted:#7fa0a6; --line:rgba(255,255,255,.09);
+  /* Midnight Ube */
+  --bg:#0e0720; --bg2:#170e2f; --panel:#211541; --panel2:#2c1c55; --bg-rgb:14,7,32;
+  --cream:#f6f1ff; --muted:#b4a7d4; --line:rgba(190,165,255,.13); --ov-rgb:220,205,255;
+  --accent:#9b6bff; --accent2:#c88bff; --accent-rgb:155,107,255;
+  --gold:#ffcf6b; --gold-rgb:255,207,107;
+  --coral:#ff6fae; --coral2:#ff9bc8; --coral-rgb:255,111,174;
+  --leaf:#5fe3b2; --leaf-rgb:95,227,178;
+  --danger:#ff7b8a; --danger-rgb:255,123,138;
+  --sky:#8fc6ff; --sky-rgb:143,198,255;
+  --display:'Unbounded',system-ui,sans-serif;
+  --ui:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --r:18px;
+  --grad:linear-gradient(135deg,#8b5cf6 0%,#b06bff 55%,#e07bff 100%);
+  --glow:0 8px 24px rgba(155,107,255,.38);
 }
 html,body{height:100%}
-body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--cream);font-size:17px;min-height:100vh}
+body{font-family:var(--ui);background:var(--bg);color:var(--cream);font-size:17px;min-height:100vh;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 110% -10%,rgba(155,107,255,.10),transparent 60%),radial-gradient(700px 500px at -20% 110%,rgba(255,111,174,.07),transparent 60%);background-attachment:fixed}
 .screen{display:none}
 .screen.active{display:block}
 #home.screen:not(.active){display:none}
 .hidden{display:none!important}
-mark{background:rgba(242,185,80,.32);color:var(--cream);border-radius:3px;padding:0 1px}
+mark{background:rgba(var(--accent-rgb),.38);color:#fff;border-radius:4px;padding:0 2px}
+/* shared small label style (replaces the old typewriter labels — easier to read) */
+.lbl-x,.home-top .kick,.fsub,.flbl,.count,.grouphead,.seglbl,.spec .l,.ing-lbl,.detailc .lbl,.qcat,.build-sub,.section-lbl,.face .tag,.offrail-note b,.allergy b,.ftab i{font-family:var(--ui)}
 
 /* ============ HOME ============ */
-#home{min-height:100vh;display:flex;flex-direction:column;padding:30px 18px 40px;
-  background:radial-gradient(circle at 20% 8%,rgba(242,185,80,.14),transparent 45%),
-             radial-gradient(circle at 85% 92%,rgba(255,122,82,.13),transparent 48%),var(--bg)}
-.home-top{text-align:center;margin:18px 0 30px}
-.home-top .kick{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
-.home-top h1{font-size:clamp(38px,12vw,58px);font-weight:800;letter-spacing:-.03em;line-height:.92;margin:8px 0}
-.home-top h1 span{color:var(--coral)}
-.home-top .stats{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);margin-top:8px}
+#home{min-height:100vh;display:flex;flex-direction:column;padding:34px 18px 40px;
+  background:radial-gradient(520px 380px at 50% 0%,rgba(155,107,255,.30),transparent 70%),
+             radial-gradient(420px 320px at 100% 100%,rgba(255,111,174,.16),transparent 70%),var(--bg)}
+.home-top{text-align:center;margin:10px 0 30px}
+.home-top .kick{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--accent2)}
+.home-top h1{font-family:var(--display);font-size:clamp(40px,12.5vw,60px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin:10px 0 6px}
+.home-top h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-top .stats{display:inline-flex;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:10px;background:rgba(var(--ov-rgb),.06);border:1px solid var(--line);padding:7px 14px;border-radius:999px}
 .tiles{display:flex;flex-direction:column;gap:14px;max-width:520px;width:100%;margin:0 auto}
-.tile{display:flex;align-items:center;gap:16px;text-align:left;border:1px solid var(--line);border-radius:20px;padding:22px 20px;cursor:pointer;color:var(--cream);font-family:inherit;transition:.16s;background:linear-gradient(150deg,var(--bg2),var(--panel))}
-.tile:active{transform:scale(.985)}
-.tile .emo{font-size:34px;flex:0 0 auto;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border-radius:16px}
+.tile{position:relative;display:flex;align-items:center;gap:16px;text-align:left;border:1px solid var(--line);border-radius:24px;padding:20px 18px;cursor:pointer;color:var(--cream);font-family:inherit;transition:transform .16s,border-color .16s;
+  background:linear-gradient(160deg,rgba(44,28,85,.95),rgba(23,14,47,.95));box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.tile:active{transform:scale(.98)}
+.tile .emo{font-size:30px;flex:0 0 auto;width:58px;height:58px;display:flex;align-items:center;justify-content:center;border-radius:18px;
+  background:linear-gradient(145deg,rgba(155,107,255,.35),rgba(255,111,174,.22));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .tile .tt{flex:1}
-.tile .tt h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
-.tile .tt p{font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.3}
-.tile .arr{font-size:20px;color:var(--gold);opacity:.7}
-.tile.fav{background:linear-gradient(150deg,rgba(242,185,80,.14),rgba(255,122,82,.08));border-color:rgba(242,185,80,.3)}
-.home-foot{text-align:center;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);opacity:.6;margin-top:auto;padding-top:30px}
-
+.tile .tt h2{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.02em}
+.tile .tt p{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.35;font-weight:500}
+.tile .arr{width:34px;height:34px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(var(--accent-rgb),.18);color:var(--accent2);font-size:17px;font-weight:700}
+.tile.fav{border-color:rgba(var(--accent-rgb),.55);background:linear-gradient(160deg,rgba(110,60,210,.55),rgba(40,20,80,.95));box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 0 1px rgba(var(--accent-rgb),.15) inset}
+.tile.fav .arr{background:var(--grad);color:#fff}
+.home-foot{text-align:center;font-size:12px;font-weight:600;color:var(--muted);opacity:.55;margin-top:auto;padding-top:30px;letter-spacing:.04em}
 
 /* ============ LOGO (every page → home) ============ */
-.brand{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 10px;padding:4px 10px;background:none;border:0;cursor:pointer;color:var(--cream);font-family:inherit;-webkit-tap-highlight-color:transparent}
-.brand img{width:30px;height:30px;border-radius:9px;box-shadow:0 0 0 1px var(--line)}
-.brand b{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-.brand b span{color:var(--coral)}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 10px;padding:4px 10px;background:none;border:0;cursor:pointer;color:var(--cream);font-family:inherit}
+.brand img{width:30px;height:30px;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 4px 14px rgba(155,107,255,.35)}
+.brand b{font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--cream)}
+.brand b span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand:active{transform:scale(.96)}
-.home-top .brand{margin-bottom:14px}
-.home-top .brand img{width:64px;height:64px;border-radius:18px}
+.home-top .brand{margin-bottom:16px}
+.home-top .brand img{width:76px;height:76px;border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 16px 40px rgba(155,107,255,.45)}
 
 /* ============ FINDER ============ */
-.ftabs{display:flex;gap:4px;margin-top:10px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:13px;padding:4px}
-.ftab{flex:1;position:relative;border:0;background:transparent;color:var(--muted);font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;padding:9px 2px;border-radius:9px;cursor:pointer}
-.ftab.on{background:var(--panel2,rgba(255,255,255,.08));color:var(--cream)}
-.ftab i{font-style:normal;display:none;position:absolute;top:-7px;right:-3px;z-index:2;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:var(--gold);color:var(--bg);font-size:10px;line-height:16px;letter-spacing:0}
+.ftabs{display:flex;gap:3px;margin-top:12px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px}
+.ftab{flex:1;position:relative;border:0;background:transparent;color:var(--muted);font-family:var(--ui);font-size:12px;font-weight:700;padding:9px 1px;border-radius:10px;cursor:pointer;transition:.15s}
+.ftab.on{background:var(--grad);color:#fff;box-shadow:var(--glow)}
+.ftab i{font-style:normal;display:none;position:absolute;top:-7px;right:-2px;z-index:2;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--gold);color:#2a1700;font-size:10.5px;font-weight:800;line-height:17px}
 .ftab i.show{display:inline-block}
-.fpanel{padding:10px 0 2px}
-.fchips{display:flex;flex-wrap:wrap;gap:7px}
-.fchips .chip{padding:7px 11px}
-.fsub{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);opacity:.8;margin:10px 2px 6px}
+.fpanel{padding:12px 0 2px}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fsub{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 2px 7px}
 .fsub:first-child{margin-top:2px}
-.fpanel[data-panel="ing"] .chip.active{background:#a9d4ff;border-color:#a9d4ff}
+.fpanel[data-panel="ing"] .chip.active{background:linear-gradient(135deg,#ffcf6b,#ffa95e);color:#2a1700;box-shadow:0 6px 18px rgba(255,190,90,.3)}
+.fpanel[data-panel="allergy"] .chip.active{background:linear-gradient(135deg,#ff6f8a,#ff9b7a);color:#2a0710;box-shadow:0 6px 18px rgba(255,111,138,.35)}
 #finder .appbar{position:relative}
-.fread{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:8px;min-height:0}
+.fread{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:12px}
 .fread:empty{display:none}
-.flbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-right:2px}
-.fchip{font-family:'DM Mono',monospace;font-size:11px;padding:3px 9px;border-radius:20px;background:rgba(82,192,138,.16);color:#bdf0d4;border:1px solid rgba(82,192,138,.35)}
-.fchip.fing{background:rgba(120,180,255,.15);color:#cfe4ff;border-color:rgba(120,180,255,.4)}
-.fchip.no{background:rgba(255,122,82,.13);color:#ffc2ad;border-color:rgba(255,122,82,.35)}
-.rank{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:rgba(242,185,80,.16);color:var(--gold);font-family:'DM Mono',monospace;font-size:12px;display:flex;align-items:center;justify-content:center}
-.rowhead .name .why{display:block;font-family:'DM Mono',monospace;font-size:10.5px;font-weight:400;letter-spacing:.04em;color:var(--muted);margin-top:4px}
+.flbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.fchip{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(var(--accent-rgb),.18);color:#e5d8ff;border:1px solid rgba(var(--accent-rgb),.4)}
+.fchip.fing{background:rgba(var(--gold-rgb),.14);color:#ffe3a8;border-color:rgba(var(--gold-rgb),.4)}
+.fchip.flike{background:rgba(var(--leaf-rgb),.14);color:#c4f6e2;border-color:rgba(var(--leaf-rgb),.4)}
+.fchip.fall{background:rgba(var(--danger-rgb),.16);color:#ffd0d6;border-color:rgba(var(--danger-rgb),.5)}
+.fchip.no{background:rgba(var(--coral-rgb),.13);color:#ffcbe2;border-color:rgba(var(--coral-rgb),.4)}
+.fnote{font-size:13.5px;line-height:1.45;color:#ffd6dc;background:rgba(var(--danger-rgb),.1);border:1px solid rgba(var(--danger-rgb),.35);border-radius:14px;padding:11px 13px;margin:6px 0 12px}
+.flikehint{font-size:14px;color:var(--muted);margin:2px 2px 10px;line-height:1.45}
+.flikehint b{color:var(--cream);font-weight:700}
+.rank{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(155,107,255,.35)}
+.rowhead .name .why{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.35}
 
-/* ============ APP BAR (book/study) ============ */
-.appbar{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,var(--bg) 72%,rgba(6,34,43,.96));backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 12px 10px}
+/* ============ APP BAR ============ */
+.appbar{position:sticky;top:0;z-index:30;background:rgba(14,7,32,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 14px 12px}
 .appbar-row{display:flex;align-items:center;gap:10px}
-.back{flex:0 0 auto;width:40px;height:40px;border:1px solid var(--line);background:var(--panel);border-radius:12px;color:var(--cream);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.appbar h2{font-size:19px;font-weight:800;letter-spacing:-.01em}
-.appbar h2 span{color:var(--coral)}
+.back{display:none}
+.appbar h2{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.02em}
+.appbar h2 span{color:var(--accent2)}
 
 /* search */
 .searchwrap{position:relative;flex:1}
-#search,#finderInput{width:100%;font-family:inherit;font-size:17px;font-weight:600;color:var(--cream);background:var(--panel);border:1.5px solid var(--line);border-radius:13px;padding:13px 40px 13px 40px;outline:none;transition:.15s}
-#search::placeholder,#finderInput::placeholder{color:var(--muted);font-weight:500}
-#search:focus,#finderInput:focus{border-color:var(--gold);background:var(--panel2)}
-.searchwrap .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.6;pointer-events:none}
-.clearbtn{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:var(--cream);font-size:16px;cursor:pointer;display:none;align-items:center;justify-content:center}
+#search,#finderInput{width:100%;font-family:var(--ui);font-size:17px;font-weight:600;color:var(--cream);background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:14px 44px 14px 44px;outline:none;transition:.15s}
+#search::placeholder,#finderInput::placeholder{color:var(--muted);font-weight:500;opacity:.85}
+#search:focus,#finderInput:focus{border-color:rgba(var(--accent-rgb),.8);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.22);background:var(--panel2)}
+.searchwrap .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:17px;opacity:.75;pointer-events:none}
+.clearbtn{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:rgba(var(--ov-rgb),.12);color:var(--cream);font-size:17px;cursor:pointer;display:none;align-items:center;justify-content:center}
 .clearbtn.show{display:flex}
 
 /* chips */
-.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0;scrollbar-width:none;flex:1;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0;scrollbar-width:none;flex:1;min-width:0}
 .chips::-webkit-scrollbar{display:none}
-.filterrow{display:flex;align-items:center;gap:8px;padding:10px 0 2px}
-.favbtn{flex:0 0 auto;width:42px;height:34px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:17px;border-radius:30px;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center}
-.favbtn.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
-.chip{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--cream);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:7px 13px;border-radius:30px;cursor:pointer;transition:.15s;opacity:.7;white-space:nowrap}
-.chip.active{background:var(--gold);color:var(--bg);border-color:var(--gold);opacity:1;font-weight:500}
-.chip.star.active{background:var(--gold)}
-.chip.star{color:var(--gold);opacity:.9}
+.filterrow{display:flex;align-items:center;gap:8px;padding:12px 0 2px}
+.favbtn{flex:0 0 auto;width:42px;height:36px;border:1px solid var(--line);background:rgba(var(--ov-rgb),.06);color:var(--gold);font-size:17px;border-radius:999px;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center}
+.favbtn.on{background:linear-gradient(135deg,#ffcf6b,#ffa95e);color:#2a1700;border-color:transparent}
+.chip{flex:0 0 auto;border:1px solid rgba(var(--accent-rgb),.22);background:rgba(var(--accent-rgb),.10);color:#e4d9ff;font-family:var(--ui);font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;transition:background .15s,transform .1s;white-space:nowrap}
+.chip:active{transform:scale(.96)}
+.chip.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:var(--glow)}
+.chip.star{color:var(--gold)}
+.chip.star.active{background:linear-gradient(135deg,#ffcf6b,#ffa95e);color:#2a1700}
 
 /* sort segmented */
-.segwrap{display:flex;align-items:center;gap:10px;padding:8px 2px 2px}
-.seg{display:inline-flex;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:11px;padding:3px}
-.seg button{border:0;background:transparent;color:var(--cream);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:8px;cursor:pointer;opacity:.6}
-.seg button.on{background:var(--panel2);opacity:1;font-weight:500;color:var(--gold)}
-.seglbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.segwrap{display:flex;align-items:center;gap:10px;padding:10px 2px 2px}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font-family:var(--ui);font-size:13px;font-weight:700;padding:7px 14px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--panel2);color:#fff}
+.seglbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
-/* ============ BOOK LIST ============ */
-.list{padding:8px 12px 90px;max-width:680px;margin:0 auto}
-.count{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);padding:8px 4px;letter-spacing:.08em}
-.grouphead{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding:18px 6px 8px}
-.row{background:var(--bg2);border:1px solid var(--line);border-radius:16px;margin-bottom:9px;overflow:hidden;transition:.15s}
-.row.open{border-color:rgba(242,185,80,.45);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+/* ============ LISTS ============ */
+.list{padding:10px 14px 90px;max-width:680px;margin:0 auto}
+.count{font-size:12.5px;font-weight:600;color:var(--muted);padding:8px 4px}
+.grouphead{font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--accent2);padding:20px 4px 10px}
+.row{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden;transition:.15s}
+.row::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:rgba(var(--accent-rgb),.0);transition:.15s}
+.row.open{border-color:rgba(var(--accent-rgb),.55);background:linear-gradient(180deg,#1f1340,#170e2f);box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 0 1px rgba(var(--accent-rgb),.15)}
+.row.open::before{background:var(--grad)}
 .rowhead{display:flex;align-items:center;gap:11px;padding:15px 15px;cursor:pointer}
-.star{flex:0 0 auto;width:30px;height:30px;border:0;background:transparent;font-size:20px;cursor:pointer;line-height:1;color:var(--muted);opacity:.55;transition:.15s}
+.star{flex:0 0 auto;width:30px;height:30px;border:0;background:transparent;font-size:20px;cursor:pointer;line-height:1;color:var(--muted);opacity:.5;transition:.15s}
 .star.on{color:var(--gold);opacity:1}
-.rowhead .name{font-size:18px;font-weight:700;letter-spacing:-.01em;flex:1;line-height:1.15}
-.rowhead .price{color:var(--gold);font-size:15px;font-weight:500;font-family:'DM Mono',monospace}
-.kind{flex:0 0 auto;white-space:nowrap;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.13em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.07);color:var(--muted)}
-.kind.f{color:#ffd089;background:rgba(242,185,80,.13)}
-.kind.t{color:#9fe0c0;background:rgba(82,192,138,.13)}
-.kind.c{color:#ffb59a;background:rgba(255,122,82,.13)}
-.kind.s{color:#a9d4ff;background:rgba(120,180,255,.14)}
-.kind.m{color:#ffb3d1;background:rgba(255,120,170,.18)}
-.kind.sh{color:#c9b3ff;background:rgba(160,120,255,.18)}
-.offrail{color:var(--gold);font-size:13px;opacity:.85;margin-left:1px}
-.offrail-note{margin-top:14px;font-size:13px;color:var(--muted);background:rgba(242,185,80,.08);border:1px solid rgba(242,185,80,.22);border-radius:10px;padding:9px 12px;line-height:1.45}
-.offrail-note b{color:var(--gold);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
-.chev{font-size:12px;opacity:.5;transition:.2s}
-.row.open .chev{transform:rotate(180deg);opacity:.9}
+.rowhead .name{font-size:17.5px;font-weight:800;letter-spacing:-.01em;flex:1;line-height:1.2}
+.rowhead .price{color:var(--gold);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.kind{flex:0 0 auto;white-space:nowrap;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:8px;background:rgba(var(--ov-rgb),.08);color:var(--muted)}
+.kind.f{color:#ffe1a0;background:rgba(var(--gold-rgb),.15)}
+.kind.t{color:#b6f3dc;background:rgba(var(--leaf-rgb),.15)}
+.kind.c{color:#ffc6df;background:rgba(var(--coral-rgb),.15)}
+.kind.s{color:#cfe5ff;background:rgba(var(--sky-rgb),.15)}
+.kind.m{color:#f3cbff;background:rgba(224,123,255,.2)}
+.kind.sh{color:#ddd0ff;background:rgba(var(--accent-rgb),.22)}
+.offrail{color:var(--gold);font-size:14px;margin-left:2px}
+.offrail-note{margin-top:14px;font-size:14px;color:var(--cream);background:rgba(var(--gold-rgb),.08);border:1px solid rgba(var(--gold-rgb),.28);border-radius:14px;padding:11px 13px;line-height:1.45}
+.offrail-note b{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.chev{width:28px;height:28px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(var(--ov-rgb),.06);font-size:10px;color:var(--muted);transition:.2s}
+.row.open .chev{transform:rotate(180deg);background:rgba(var(--accent-rgb),.25);color:#fff}
 .detail{max-height:0;overflow:hidden;transition:max-height .28s ease}
-.row.open .detail{max-height:1400px}
-.detail-in{padding:2px 16px 18px;border-top:1px solid var(--line)}
-.specrow{display:flex;gap:12px;margin:14px 0 4px}
-.spec{flex:1;background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px}
-.spec .l{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:.85;margin-bottom:3px}
-.spec .v{font-size:14.5px;font-weight:600;line-height:1.25}
-.ing-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:.85;margin:16px 0 8px}
-.ing{display:flex;align-items:baseline;gap:11px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+.row.open .detail{max-height:1600px}
+.detail-in{padding:4px 16px 18px;border-top:1px solid var(--line)}
+.specrow{display:flex;gap:10px;margin:14px 0 4px}
+.spec{flex:1;background:rgba(var(--accent-rgb),.09);border:1px solid rgba(var(--accent-rgb),.14);border-radius:14px;padding:11px 12px}
+.spec .l{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:4px}
+.spec .v{font-size:15px;font-weight:700;line-height:1.3}
+.ing-lbl{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin:18px 0 6px}
+.ing{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid rgba(var(--ov-rgb),.07)}
 .ing:last-child{border-bottom:0}
-.ing .amt{font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:var(--gold);flex:0 0 auto;min-width:62px}
-.ing .nm{font-size:16px;font-weight:600}
-.ing .note{font-size:13px;color:var(--coral);font-weight:600;margin-left:4px}
-.allergy{margin-top:14px;font-size:13px;color:var(--muted);background:rgba(255,122,82,.08);border:1px solid rgba(255,122,82,.2);border-radius:10px;padding:9px 12px;line-height:1.4}
-.allergy b{color:#ffb59a;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
-.notes-line{font-size:14px;color:var(--cream);line-height:1.5;margin-top:4px}
-.empty{text-align:center;padding:60px 20px;color:var(--muted)}
-.empty .big{font-size:40px;margin-bottom:10px}
+.ing .amt{font-size:15px;font-weight:800;color:var(--gold);flex:0 0 auto;min-width:64px;font-variant-numeric:tabular-nums}
+.ing .nm{font-size:16.5px;font-weight:700}
+.ing .note{font-size:13px;color:var(--coral2);font-weight:700;margin-left:4px}
+.allergy{margin-top:14px;font-size:14px;color:var(--cream);background:rgba(var(--danger-rgb),.09);border:1px solid rgba(var(--danger-rgb),.3);border-radius:14px;padding:11px 13px;line-height:1.4}
+.allergy b{color:#ffb1bb;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.notes-line{font-size:15px;color:var(--cream);line-height:1.55;margin-top:4px}
+.empty{text-align:center;padding:60px 20px;color:var(--muted);font-weight:500;line-height:1.5}
+.empty .big{font-size:42px;margin-bottom:12px}
 
 /* ============ STUDY ============ */
 .swrap{max-width:680px;margin:0 auto;padding:14px 14px 80px}
-.tabs{display:flex;gap:8px;background:rgba(0,0,0,.22);padding:6px;border-radius:16px;margin:4px 0 16px;border:1px solid var(--line)}
-.tab{flex:1;border:0;background:transparent;color:var(--cream);font-family:inherit;font-weight:700;font-size:14px;padding:11px 8px;border-radius:11px;cursor:pointer;transition:.2s;opacity:.65}
-.tab.active{background:linear-gradient(135deg,var(--coral),#ff9466);opacity:1;box-shadow:0 6px 18px rgba(255,122,82,.32)}
-.bar{height:6px;background:rgba(0,0,0,.25);border-radius:10px;overflow:hidden;margin-bottom:4px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--gold));width:0;transition:.4s}
-.scount{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);text-align:center;margin-bottom:14px}
+.tabs{display:flex;gap:6px;background:var(--bg2);padding:5px;border-radius:16px;margin:4px 0 16px;border:1px solid var(--line)}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font-family:var(--ui);font-weight:800;font-size:14px;padding:11px 8px;border-radius:12px;cursor:pointer;transition:.2s}
+.tab.active{background:var(--grad);color:#fff;box-shadow:var(--glow)}
+.bar{height:7px;background:rgba(var(--ov-rgb),.08);border-radius:10px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--grad);width:0;transition:.4s}
+.scount{font-size:13px;font-weight:700;color:var(--muted);text-align:center;margin-bottom:14px}
 .card-area{margin-bottom:18px}
 .card{position:relative;width:100%}
-.face{width:100%;box-sizing:border-box;border-radius:24px;padding:28px 24px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.4);min-height:380px;cursor:pointer}
-.front{display:flex;flex-direction:column;background:linear-gradient(165deg,#fff,var(--cream));color:#0c2128}
-.back{display:none;background:linear-gradient(165deg,var(--panel),var(--bg));overflow-y:auto;max-height:74vh}
+.face{width:100%;box-sizing:border-box;border-radius:26px;padding:28px 24px;border:1px solid var(--line);box-shadow:0 22px 50px rgba(0,0,0,.45);min-height:380px;cursor:pointer}
+.front{display:flex;flex-direction:column;background:linear-gradient(165deg,#ffffff,#efe6ff);color:#1c0f38}
+.back{display:none;background:linear-gradient(165deg,#24164a,#140b2c);overflow-y:auto;max-height:74vh}
 .card.flip .front{display:none}
 .card.flip .back{display:block}
 .card:not(.flip) .front,.card.flip .back{animation:cardin .22s ease}
 @keyframes cardin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.face .tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--coral);margin-bottom:14px}
-.back .tag{color:var(--gold)}
-.q-name{font-size:clamp(26px,7vw,38px);font-weight:800;line-height:1.02;letter-spacing:-.02em}
-.front .hint{margin-top:auto;font-family:'DM Mono',monospace;font-size:12px;color:#6e8a8f}
-.detailc{margin:0 0 13px}
-.detailc .lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:.85;margin-bottom:3px}
-.detailc .val{font-size:15px;line-height:1.4;font-weight:500}
-.recipe{white-space:pre-line;font-size:14.5px;line-height:1.55}
+.face .tag{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8b5cf6;margin-bottom:14px}
+.back .tag{color:var(--accent2)}
+.q-name{font-family:var(--display);font-size:clamp(26px,7.5vw,38px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.front .hint{margin-top:auto;font-size:13px;font-weight:700;color:#7a68a3}
+.detailc{margin:0 0 14px}
+.detailc .lbl{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:4px}
+.detailc .val{font-size:15.5px;line-height:1.45;font-weight:600}
+.recipe{white-space:pre-line;font-size:15px;line-height:1.6}
 .scroll{overflow-y:auto;flex:1}
-.scroll::-webkit-scrollbar{width:5px}.scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:6px}
+.scroll::-webkit-scrollbar{width:5px}.scroll::-webkit-scrollbar-thumb{background:rgba(var(--ov-rgb),.2);border-radius:6px}
 .nav{display:flex;gap:10px}
-.btn{flex:1;border:0;font-family:inherit;font-weight:700;font-size:15px;padding:15px;border-radius:15px;cursor:pointer;transition:.18s;background:rgba(255,255,255,.08);color:var(--cream);border:1px solid var(--line)}
-.btn:hover{background:rgba(255,255,255,.14)}
-.btn.primary{background:linear-gradient(135deg,var(--coral),#ff9466);border:0;box-shadow:0 6px 18px rgba(255,122,82,.3)}
-.btn:active{transform:translateY(1px)}
-.quiz-card,.build-card{background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:24px;padding:26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.qcat{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.qtext{font-size:clamp(20px,5.5vw,27px);font-weight:700;line-height:1.2;margin-bottom:22px;letter-spacing:-.01em}
-.qtext small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:6px;font-family:'DM Mono',monospace}
+.btn{flex:1;font-family:var(--ui);font-weight:800;font-size:15.5px;padding:15px;border-radius:16px;cursor:pointer;transition:.15s;background:rgba(var(--ov-rgb),.08);color:var(--cream);border:1px solid var(--line)}
+.btn:hover{background:rgba(var(--ov-rgb),.14)}
+.btn.primary{background:var(--grad);color:#fff;border:0;box-shadow:var(--glow)}
+.btn:active{transform:scale(.98)}
+.quiz-card,.build-card{background:linear-gradient(165deg,#22154a,#160d2e);border:1px solid var(--line);border-radius:26px;padding:26px 22px;box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.qcat{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:10px}
+.qtext{font-family:var(--display);font-size:clamp(19px,5.3vw,25px);font-weight:700;line-height:1.25;margin-bottom:22px;letter-spacing:-.02em}
+.qtext small{display:block;font-family:var(--ui);font-size:14.5px;font-weight:500;color:var(--muted);margin-top:8px;letter-spacing:0}
 .opts{display:flex;flex-direction:column;gap:10px}
-.opt{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--cream);font-family:inherit;font-size:15.5px;font-weight:500;padding:15px 16px;border-radius:14px;cursor:pointer;transition:.15s;line-height:1.3}
-.opt:hover:not(:disabled){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.opt{text-align:left;border:1px solid var(--line);background:rgba(var(--ov-rgb),.06);color:var(--cream);font-family:var(--ui);font-size:16px;font-weight:600;padding:15px 16px;border-radius:15px;cursor:pointer;transition:.15s;line-height:1.3}
+.opt:hover:not(:disabled){background:rgba(var(--accent-rgb),.16);border-color:rgba(var(--accent-rgb),.45)}
 .opt:disabled{cursor:default}
-.opt.correct{background:rgba(82,192,138,.28);border-color:var(--leaf);color:#cdf4dd}
-.opt.wrong{background:rgba(255,122,82,.22);border-color:var(--coral)}
-.opt.sel{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}
-.score{display:flex;justify-content:space-between;align-items:center;font-family:'DM Mono',monospace;font-size:13px;color:var(--muted);margin-bottom:14px}
+.opt.correct{background:rgba(var(--leaf-rgb),.22);border-color:var(--leaf);color:#d6fbec}
+.opt.wrong{background:rgba(var(--danger-rgb),.2);border-color:var(--danger)}
+.opt.sel{background:var(--grad);color:#fff;border-color:transparent;font-weight:800}
+.score{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:14px}
 .score b{color:var(--gold)}
-.feedback{margin-top:18px;text-align:center;min-height:24px;font-weight:700;font-size:16px}
-.feedback.ok{color:var(--leaf)}.feedback.no{color:var(--coral)}
+.feedback{margin-top:18px;text-align:center;min-height:24px;font-weight:800;font-size:16px}
+.feedback.ok{color:var(--leaf)}.feedback.no{color:var(--danger)}
 .next-wrap{margin-top:16px}
 .results{text-align:center;padding:18px 0}
-.results .big{font-size:60px;font-weight:800;color:var(--gold);line-height:1}
-.results p{color:var(--muted);margin:8px 0 22px;font-size:15px}
-.build-sub{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);margin-bottom:8px}
-.build-head{font-size:clamp(24px,6.5vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1}
-.section-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:20px 0 9px}
-.glassbox{min-height:46px;border:1.5px dashed rgba(255,255,255,.2);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;background:rgba(0,0,0,.14)}
-.glassbox.empty::before{content:"tap ingredients below to add";font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);opacity:.6;padding:6px}
-.pour{display:inline-flex;align-items:center;gap:8px;background:rgba(82,192,138,.2);border:1px solid var(--leaf);color:#cdf4dd;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:30px;cursor:pointer;animation:pop .2s}
-.pour .x{opacity:.55;font-weight:700}
+.results .big{font-family:var(--display);font-size:60px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.results p{color:var(--muted);margin:10px 0 22px;font-size:15px;font-weight:500}
+.build-sub{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:8px}
+.build-head{font-family:var(--display);font-size:clamp(23px,6.3vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.section-lbl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin:20px 0 9px}
+.glassbox{min-height:48px;border:1.5px dashed rgba(var(--accent-rgb),.4);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;background:rgba(var(--accent-rgb),.06)}
+.glassbox.empty::before{content:"tap ingredients below to add";font-size:13px;font-weight:600;color:var(--muted);opacity:.75;padding:6px}
+.pour{display:inline-flex;align-items:center;gap:8px;background:rgba(var(--leaf-rgb),.18);border:1px solid var(--leaf);color:#d6fbec;font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;animation:pop .18s ease}
+.pour .x{opacity:.6;font-weight:800}
 @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
 .tiles2{display:flex;flex-wrap:wrap;gap:8px}
-.tile2{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--cream);font-family:inherit;font-size:13.5px;font-weight:500;padding:9px 13px;border-radius:12px;cursor:pointer;transition:.14s}
-.tile2:hover:not(:disabled){background:rgba(255,255,255,.12)}
+.tile2{border:1px solid rgba(var(--accent-rgb),.22);background:rgba(var(--accent-rgb),.10);color:#e9e0ff;font-family:var(--ui);font-size:14px;font-weight:700;padding:10px 14px;border-radius:13px;cursor:pointer;transition:.14s}
+.tile2:hover:not(:disabled){background:rgba(var(--accent-rgb),.2)}
 .tile2.used{opacity:.3;text-decoration:line-through;cursor:default}
 .tile2:disabled{cursor:default}
 .grid2{display:flex;flex-wrap:wrap;gap:8px}
 .grid2 .opt{flex:1;min-width:140px;text-align:center}
 .reveal{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
-.reveal .line{display:flex;align-items:flex-start;gap:8px;font-size:14px;margin-bottom:6px;line-height:1.4}
+.reveal .line{display:flex;align-items:flex-start;gap:8px;font-size:14.5px;margin-bottom:6px;line-height:1.45}
 .reveal .mk{font-weight:800;flex-shrink:0}
-.mk.ok{color:var(--leaf)}.mk.no{color:var(--coral)}
-.reveal .answer{font-family:'DM Mono',monospace;font-size:13px;color:var(--muted);margin-top:4px;padding-left:24px;white-space:pre-line}
+.mk.ok{color:var(--leaf)}.mk.no{color:var(--danger)}
+.reveal .answer{font-size:14px;font-weight:500;color:var(--muted);margin-top:4px;padding-left:24px;white-space:pre-line;line-height:1.5}
+
+/* ================= CLEAN LAYER (flat, quiet, readable) ================= */
+:root{--accent:#a07bff;--accent-solid:#8b5cf6;--pink:#ff7fbf;--surface:#160d2c;--surface2:#1d1238;--line:rgba(200,180,255,.10)}
+body{background-image:none}
+#home{background:var(--bg);padding:56px 22px 36px}
+.home-top{margin:0 0 36px}
+.home-top .brand{margin-bottom:22px}
+.home-top .brand img{width:84px;height:84px;border-radius:24px;box-shadow:0 18px 50px rgba(255,111,174,.22)}
+.home-top .kick{font-size:11.5px;font-weight:700;letter-spacing:.24em;color:var(--muted)}
+.home-top h1{font-size:clamp(36px,11vw,52px);margin:8px 0 4px}
+.home-top h1 span{background:none;color:var(--pink)}
+.home-top .stats{background:none;border:0;padding:0;font-size:13px;font-weight:500;margin-top:6px;opacity:.85}
+.tiles{gap:10px}
+.tile{background:var(--surface);box-shadow:none;border:1px solid var(--line);border-radius:18px;padding:16px 16px;gap:14px}
+.tile:active{background:var(--surface2);transform:none}
+.tile .emo{width:44px;height:44px;border-radius:13px;background:rgba(139,92,246,.14);box-shadow:none;color:#c9b2ff}
+.tile .emo svg{width:22px;height:22px}
+.tile .tt h2{font-family:var(--ui);font-size:17px;font-weight:800;letter-spacing:-.01em}
+.tile .tt p{font-size:13.5px;margin-top:2px}
+.tile .arr{background:none;width:20px;height:20px;color:var(--muted);opacity:.7}
+.tile .arr svg{width:18px;height:18px}
+.tile.fav{background:var(--surface);border-color:var(--line);box-shadow:none}
+.tile.fav .emo{background:rgba(255,127,191,.14);color:var(--pink)}
+.tile.fav .arr{background:none;color:var(--muted)}
+.home-foot{font-size:11.5px;opacity:.4}
+
+/* logo bar */
+.brand b{font-family:var(--ui);font-size:14px;font-weight:800;letter-spacing:-.01em}
+.brand b span{background:none;color:var(--pink)}
+.brand img{box-shadow:none}
+.appbar{background:rgba(14,7,32,.92)}
+
+/* buttons & chips: flat, no glow */
+.chip{background:rgba(255,255,255,.05);border:1px solid transparent;color:#ddd3f5;font-weight:600;font-size:13.5px;padding:8px 13px}
+.chip.active{background:var(--accent-solid);color:#fff;box-shadow:none;border-color:transparent}
+.chip.star{color:var(--gold)}
+.chip.star.active,.favbtn.on{background:var(--gold);color:#241400}
+.favbtn{background:rgba(255,255,255,.05);border-color:transparent}
+.fpanel[data-panel="ing"] .chip.active{background:var(--gold);color:#241400;box-shadow:none}
+.fpanel[data-panel="allergy"] .chip.active{background:#ff6f86;color:#fff;box-shadow:none}
+.tile2{background:rgba(255,255,255,.05);border-color:transparent;color:#e4dbf8;font-weight:600}
+
+/* tabs: simple underline style */
+.ftabs,.tabs{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0}
+.ftab,.tab{border-radius:0;background:none!important;box-shadow:none!important;color:var(--muted);font-weight:700;padding:11px 2px 10px;position:relative}
+.tab{font-size:14.5px}
+.ftab.on,.tab.active{color:#fff}
+.ftab.on::after,.tab.active::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:2.5px;border-radius:2px;background:var(--accent-solid)}
+.ftab i{top:6px;right:6px;min-width:0;width:7px;height:7px;padding:0;border-radius:50%;background:var(--pink);font-size:0;color:transparent}
+.seg{background:rgba(255,255,255,.05);border:0}
+.seg button.on{background:var(--surface2);color:#fff}
+
+/* search */
+#search,#finderInput{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+#search:focus,#finderInput:focus{box-shadow:none;border-color:var(--accent-solid);background:var(--surface2)}
+
+/* lists */
+.grouphead{font-family:var(--ui);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.row{background:var(--surface);border-radius:16px}
+.row::before{display:none}
+.row.open{background:var(--surface);box-shadow:none;border-color:rgba(139,92,246,.5)}
+.chev{background:none}
+.row.open .chev{background:none;color:var(--accent)}
+.rank{background:rgba(255,255,255,.06);color:var(--muted);box-shadow:none;font-weight:700}
+.kind{background:none!important;padding:0;font-size:10.5px;letter-spacing:.08em}
+.spec{background:rgba(255,255,255,.04);border:0}
+.spec .l,.ing-lbl,.detailc .lbl,.section-lbl,.qcat{color:var(--muted)}
+.ing{border-bottom-color:rgba(255,255,255,.06)}
+.fchip{background:rgba(255,255,255,.05);border-color:transparent;color:#e4dbf8;font-weight:600}
+.fchip.fing{background:rgba(var(--gold-rgb),.12);color:#ffe0a0}
+.fchip.flike{background:rgba(var(--leaf-rgb),.12);color:#bff3df}
+.fchip.fall{background:rgba(var(--danger-rgb),.14);color:#ffc9d0}
+.fchip.no{background:rgba(var(--coral-rgb),.12);color:#ffc6e0}
+
+/* study & buttons */
+.btn{background:rgba(255,255,255,.05);border:0}
+.btn.primary{background:var(--accent-solid);box-shadow:none}
+.bar i{background:var(--accent-solid)}
+.quiz-card,.build-card{background:var(--surface);box-shadow:none}
+.face{box-shadow:none}
+.back{background:var(--surface)}
+.front{background:#f7f3ff}
+.opt{background:rgba(255,255,255,.04)}
+.opt.sel{background:var(--accent-solid)}
+.results .big{background:none;color:var(--pink)}
+
+/* home: round icon buttons */
+#home{justify-content:center}
+.home-top{margin:auto 0 40px}
+.tiles{display:flex;flex-direction:row;justify-content:space-around;gap:6px;max-width:400px}
+.tile,.tile.fav{flex-direction:column;align-items:center;background:none;border:0;box-shadow:none;padding:0;gap:11px;width:30%}
+.tile:active{background:none}
+.tile:active .emo{transform:scale(.93)}
+.tile .tt p,.tile .arr{display:none}
+.tile .emo{width:80px;height:80px;border-radius:50%;background:#1d1238;border:1px solid rgba(200,180,255,.13);transition:transform .12s}
+.tile.fav .emo{background:rgba(255,127,191,.14);border-color:rgba(255,127,191,.25)}
+.tile .emo svg{width:32px;height:32px}
+.tile .tt{flex:none}
+.tile .tt h2{font-size:14.5px;font-weight:700;text-align:center;line-height:1.15}
+.home-foot{margin-top:auto}
+
+.tile .emo svg{width:50px;height:50px}
+.tile .emo{background:#1d1238;border-color:rgba(200,180,255,.14)}
+.tile.fav .emo{background:#1d1238;border-color:rgba(255,127,191,.32)}
 </style>
 </head>
 <body>
 
 <!-- ============ HOME ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="gLiq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8cc6"/><stop offset=".6" stop-color="#c26bff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+ <linearGradient id="gCover" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b2fc9"/></linearGradient>
+ <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08f"/><stop offset="1" stop-color="#ffb84d"/></linearGradient>
+ <linearGradient id="gCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ddff"/></linearGradient>
+ <radialGradient id="gLens" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".04"/></radialGradient>
+</defs></svg>
 <section id="home" class="screen active">
   <div class="home-top">
     <button class="brand" data-go="home" aria-label="Home"><img src="icon-192.png" alt=""></button>
@@ -240,22 +375,47 @@ mark{background:rgba(242,185,80,.32);color:var(--cream);border-radius:3px;paddin
   </div>
   <div class="tiles">
     <button class="tile" data-go="book">
-      <span class="emo">🍹</span>
-      <span class="tt"><h2>Bar Book</h2><p>Find any drink fast — full build &amp; method</p></span>
-      <span class="arr">→</span>
+      <span class="emo"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <rect x="14" y="9" width="38" height="47" rx="5" fill="#f6f1ff"/>
+ <rect x="11" y="7" width="38" height="47" rx="5" fill="url(#gCover)"/>
+ <rect x="11" y="7" width="6" height="47" rx="3" fill="#000" opacity=".18"/>
+ <path d="M38 7h6v18l-3-2.6L38 25z" fill="url(#gGold)"/>
+ <path d="M20.5 24h19l-9.5 10z" fill="none" stroke="#f6f1ff" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M23.5 25.6h13l-6.5 6.8z" fill="url(#gLiq)"/>
+ <path d="M30 34v8M25.5 43h9" stroke="#f6f1ff" stroke-width="2.2" stroke-linecap="round"/>
+</svg></span>
+      <span class="tt"><h2>Bar Book</h2><p>Every drink, build &amp; method</p></span>
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
     </button>
     <button class="tile" data-go="study">
-      <span class="emo">📇</span>
-      <span class="tt"><h2>Study</h2><p>Flashcards · Quiz · Build it yourself</p></span>
-      <span class="arr">→</span>
+      <span class="emo"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <rect x="20" y="8" width="30" height="40" rx="5" fill="url(#gCover)" transform="rotate(12 35 28)"/>
+ <rect x="12" y="15" width="30" height="40" rx="5" fill="url(#gCard)" transform="rotate(-8 27 35)"/>
+ <g transform="rotate(-8 27 35)">
+  <path d="M27 22.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" fill="url(#gGold)"/>
+  <rect x="18" y="42" width="18" height="2.6" rx="1.3" fill="#c26bff"/>
+  <rect x="18" y="47" width="12" height="2.6" rx="1.3" fill="#ff8cc6"/>
+ </g>
+</svg></span>
+      <span class="tt"><h2>Study</h2><p>Flashcards, quiz &amp; build mode</p></span>
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
     </button>
     <button class="tile fav" data-go="finder">
-      <span class="emo">🧭</span>
-      <span class="tt"><h2>Drink Finder</h2><p>Describe what the guest wants — get drinks you can make</p></span>
-      <span class="arr">→</span>
+      <span class="emo"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <path d="M40.5 40.5l11 11" stroke="url(#gGold)" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="27" cy="27" r="18" fill="#2a1854"/>
+ <circle cx="27" cy="27" r="18" fill="url(#gLens)"/>
+ <circle cx="27" cy="27" r="18" fill="none" stroke="#f6f1ff" stroke-width="3.2"/>
+ <path d="M18.5 20h17l-8.5 9z" fill="none" stroke="#f6f1ff" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M21.2 21.5h11.6l-5.8 6.1z" fill="url(#gLiq)"/>
+ <path d="M27 29v6.5M23 36h8" stroke="#f6f1ff" stroke-width="2" stroke-linecap="round"/>
+ <circle cx="33.5" cy="17.5" r="2.6" fill="url(#gGold)"/>
+</svg></span>
+      <span class="tt"><h2>Drink Finder</h2><p>Tell it what the guest wants</p></span>
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
     </button>
   </div>
-  <div class="home-foot">study sober, serve sharp 🌺</div>
+  <div class="home-foot">study sober, serve sharp</div>
 </section>
 
 <!-- ============ BOOK ============ -->
@@ -297,11 +457,13 @@ mark{background:rgba(242,185,80,.32);color:var(--cream);border-radius:3px;paddin
       <input id="finderInput" type="text" inputmode="search" autocomplete="off" autocorrect="on" autocapitalize="off" placeholder="Type what the guest said…">
       <button class="clearbtn" id="finderClear">×</button>
     </div>
-    <div class="ftabs" id="finderTabs"><button class="ftab on" data-tab="spirit">Spirit<i></i></button><button class="ftab" data-tab="flavor">Flavor<i></i></button><button class="ftab" data-tab="style">Style<i></i></button><button class="ftab" data-tab="ing">Ingredient<i></i></button></div>
+    <div class="ftabs" id="finderTabs"><button class="ftab on" data-tab="spirit">Spirit<i></i></button><button class="ftab" data-tab="flavor">Flavor<i></i></button><button class="ftab" data-tab="style">Style<i></i></button><button class="ftab" data-tab="ing">Mix-ins<i></i></button><button class="ftab" data-tab="allergy">Allergy<i></i></button><button class="ftab" data-tab="like">Usual<i></i></button></div>
     <div class="fpanel fquick" data-panel="spirit"><div class="fchips"><button class="chip" data-q="gin">gin</button><button class="chip" data-q="vodka">vodka</button><button class="chip" data-q="rum">rum</button><button class="chip" data-q="tequila">tequila</button><button class="chip" data-q="mezcal">mezcal</button><button class="chip" data-q="whiskey">whiskey</button><button class="chip" data-q="bourbon">bourbon</button><button class="chip" data-q="rye">rye</button><button class="chip" data-q="scotch">scotch</button><button class="chip" data-q="brandy">brandy</button></div></div>
     <div class="fpanel fquick hidden" data-panel="flavor"><div class="fchips"><button class="chip" data-q="sweet">sweet</button><button class="chip" data-q="not sweet">not sweet</button><button class="chip" data-q="fruity">fruity</button><button class="chip" data-q="citrusy">citrusy</button><button class="chip" data-q="tropical">tropical</button><button class="chip" data-q="bitter">bitter</button><button class="chip" data-q="spicy">spicy</button><button class="chip" data-q="smoky">smoky</button><button class="chip" data-q="creamy">creamy</button><button class="chip" data-q="coffee">coffee</button><button class="chip" data-q="minty">minty</button><button class="chip" data-q="herbal">herbal</button></div></div>
     <div class="fpanel fquick hidden" data-panel="style"><div class="fchips"><button class="chip" data-q="strong">strong</button><button class="chip" data-q="light & refreshing">light & refreshing</button><button class="chip" data-q="bubbly">bubbly</button><button class="chip" data-q="frozen">frozen</button><button class="chip" data-q="served up">served up</button><button class="chip" data-q="classic">classic</button><button class="chip" data-q="Duke's menu">Duke's menu</button><button class="chip" data-q="brunch">brunch</button><button class="chip" data-q="shot">shot</button><button class="chip" data-q="mocktail">mocktail</button></div></div>
     <div class="fpanel fquick hidden" data-panel="ing"><div class="fsub">Juice & fruit</div><div class="fchips"><button class="chip" data-q="grenadine">grenadine</button><button class="chip" data-q="pineapple">pineapple</button><button class="chip" data-q="coconut">coconut</button><button class="chip" data-q="cranberry">cranberry</button><button class="chip" data-q="orange juice">orange juice</button><button class="chip" data-q="grapefruit">grapefruit</button><button class="chip" data-q="lime">lime</button><button class="chip" data-q="lemon">lemon</button><button class="chip" data-q="passion fruit">passion fruit</button><button class="chip" data-q="strawberry">strawberry</button><button class="chip" data-q="raspberry">raspberry</button><button class="chip" data-q="lychee">lychee</button></div><div class="fsub">Fresh</div><div class="fchips"><button class="chip" data-q="mint">mint</button><button class="chip" data-q="cucumber">cucumber</button><button class="chip" data-q="jalapeño">jalapeño</button><button class="chip" data-q="lavender">lavender</button><button class="chip" data-q="cream">cream</button></div><div class="fsub">Mixers</div><div class="fchips"><button class="chip" data-q="ginger beer">ginger beer</button><button class="chip" data-q="Sprite">Sprite</button><button class="chip" data-q="Pepsi">Pepsi</button><button class="chip" data-q="tonic">tonic</button><button class="chip" data-q="soda water">soda water</button><button class="chip" data-q="lemonade">lemonade</button><button class="chip" data-q="sparkling wine">sparkling wine</button></div><div class="fsub">Liqueurs</div><div class="fchips"><button class="chip" data-q="Chambord">Chambord</button><button class="chip" data-q="St-Germain">St-Germain</button><button class="chip" data-q="Kahlúa">Kahlúa</button><button class="chip" data-q="Bailey's">Bailey's</button><button class="chip" data-q="amaretto">amaretto</button><button class="chip" data-q="blue curaçao">blue curaçao</button><button class="chip" data-q="Campari">Campari</button><button class="chip" data-q="Aperol">Aperol</button></div></div>
+    <div class="fpanel fquick hidden" data-panel="allergy"><div class="fchips"><button class="chip" data-q="nut-free">nut-free</button><button class="chip" data-q="citrus-free">citrus-free</button><button class="chip" data-q="dairy-free">dairy-free</button><button class="chip" data-q="gluten-free">gluten-free</button><button class="chip" data-q="no coconut">no coconut</button><button class="chip" data-q="no pineapple">no pineapple</button><button class="chip" data-q="no berries">no berries</button><button class="chip" data-q="no caffeine">no caffeine</button><button class="chip" data-q="low sugar">low sugar</button></div></div>
+    <div class="fpanel fquick hidden" data-panel="like"><div class="flikehint">What do they <b>usually drink?</b> Tap one, or type “usually gets a Moscow Mule”.</div><div class="fchips"><button class="chip" data-q="usually drinks a Moscow Mule">Moscow Mule</button><button class="chip" data-q="usually drinks a Margarita">Margarita</button><button class="chip" data-q="usually drinks a Mojito">Mojito</button><button class="chip" data-q="usually drinks a Old Fashioned">Old Fashioned</button><button class="chip" data-q="usually drinks a Espresso Martini">Espresso Martini</button><button class="chip" data-q="usually drinks a Aperol Spritz">Aperol Spritz</button><button class="chip" data-q="usually drinks a Cosmopolitan">Cosmopolitan</button><button class="chip" data-q="usually drinks a Piña Colada">Piña Colada</button><button class="chip" data-q="usually drinks a Mai Tai">Mai Tai</button><button class="chip" data-q="usually drinks a Negroni">Negroni</button><button class="chip" data-q="usually drinks a Whiskey Sour">Whiskey Sour</button><button class="chip" data-q="usually drinks a Paloma">Paloma</button><button class="chip" data-q="usually drinks a Manhattan">Manhattan</button><button class="chip" data-q="usually drinks a Lava Flow">Lava Flow</button><button class="chip" data-q="usually drinks a Gin & Tonic">Gin & Tonic</button><button class="chip" data-q="usually drinks a Long Island">Long Island</button></div></div>
     <div class="fread" id="finderRead"></div>
   </div>
   <div class="list"><div id="finderResults"></div></div>
@@ -454,6 +616,9 @@ const DATA = {
     {n:"Saturn",glass:"Coupe or Tiki Glass",garnish:"Lemon twist & cherry",swap:"passion fruit syrup → PPOG; falernum → orgeat + extra lime",
       recipe:"1.25 oz Gin\n0.5 oz Lemon Juice\n0.5 oz PPOG (swap for passion fruit syrup)\n0.25 oz Orgeat (swap for falernum)\n0.25 oz Orgeat",
       build:["1.25 oz Gin", "0.5 oz Lemon Juice", "0.5 oz PPOG", "0.25 oz Orgeat", "0.25 oz Orgeat"]},
+    {n:"Rum Punch",glass:"Hurricane",garnish:"Orange wheel & cherry",
+      recipe:"1 oz White Rum\n1 oz Dark Rum\n2 oz Orange Juice\n2 oz Pineapple Juice\n0.5 oz Lime Juice\n0.5 oz Grenadine",
+      build:["1 oz White Rum", "1 oz Dark Rum", "2 oz Orange Juice", "2 oz Pineapple Juice", "0.5 oz Lime Juice", "0.5 oz Grenadine"]},
   ],
   Classics: [
     {n:"Manhattan",glass:"Martini Glass",garnish:"Luxardo cherry",
@@ -693,6 +858,15 @@ const DATA = {
     {n:"Gin Basil Smash",glass:"Rocks",garnish:"Cucumber wheel",swap:"fresh basil → Duke's basil-cucumber mix",
       recipe:"2 oz Gin\n0.75 oz Lemon Juice\n0.5 oz Simple Syrup\n1 oz Basil-Cucumber Mix (swap for fresh basil)",
       build:["2 oz Gin", "0.75 oz Lemon Juice", "0.5 oz Simple Syrup", "1 oz Basil-Cucumber Mix"]},
+    {n:"Kentucky Buck",glass:"Collins",garnish:"Lemon wheel & strawberry",
+      recipe:"2 oz Bourbon\n0.75 oz Lemon Juice\n0.5 oz Simple Syrup\n1 oz Strawberry Purée\n2 dashes Angostura Bitters\nTop with Ginger Beer",
+      build:["2 oz Bourbon", "0.75 oz Lemon Juice", "0.5 oz Simple Syrup", "1 oz Strawberry Purée", "2 dashes Angostura Bitters", "Top with Ginger Beer"]},
+    {n:"Milano Torino",glass:"Rocks",garnish:"Orange slice",
+      recipe:"1.5 oz Campari\n1.5 oz Sweet Vermouth",
+      build:["1.5 oz Campari", "1.5 oz Sweet Vermouth"]},
+    {n:"Scotch Sour",glass:"Rocks",garnish:"Lemon wheel & cherry",
+      recipe:"2 oz Blended Scotch\n0.75 oz Lemon Juice\n0.75 oz Simple Syrup",
+      build:["2 oz Blended Scotch", "0.75 oz Lemon Juice", "0.75 oz Simple Syrup"]},
   ],
   Standards: [
     {n:"Screwdriver",glass:"Tall Tiki Glass",garnish:"Orange slice",
@@ -965,6 +1139,105 @@ const DATA = {
     {n:"Nutty Irishman",glass:"Coffee Mug",garnish:"Whipped cream",swap:"Confirm Frangelico is still stocked (not on the new liquor sheet)",
       recipe:"1 oz Frangelico\n1 oz Bailey's\n4 oz Hot Coffee",
       build:["1 oz Frangelico", "1 oz Bailey's", "4 oz Hot Coffee"]},
+    {n:"Dirty Shirley",glass:"Highball",garnish:"Cherries (lots)",
+      recipe:"2 oz Vodka\n4 oz Sprite\n0.5 oz Grenadine",
+      build:["2 oz Vodka", "4 oz Sprite", "0.5 oz Grenadine"]},
+    {n:"Blue Lagoon",glass:"Highball",garnish:"Lemon wheel & cherry",
+      recipe:"1.5 oz Vodka\n1 oz Blue Curaçao\nTop with Lemonade",
+      build:["1.5 oz Vodka", "1 oz Blue Curaçao", "Top with Lemonade"]},
+    {n:"Electric Lemonade",glass:"Highball",garnish:"Lemon wheel",
+      recipe:"1.5 oz Vodka\n0.5 oz Blue Curaçao\n2 oz Sweet & Sour Mix\nTop with Sprite",
+      build:["1.5 oz Vodka", "0.5 oz Blue Curaçao", "2 oz Sweet & Sour Mix", "Top with Sprite"]},
+    {n:"Strawberry Lemonade",glass:"Highball",garnish:"Lemon wheel",
+      recipe:"1.5 oz Vodka\n1 oz Strawberry Purée\nTop with Lemonade",
+      build:["1.5 oz Vodka", "1 oz Strawberry Purée", "Top with Lemonade"]},
+    {n:"Lavender Lemonade",glass:"Highball",garnish:"Lemon wheel",
+      recipe:"1.5 oz Vodka\n0.5 oz Monin Lavender Syrup\nTop with Lemonade",
+      build:["1.5 oz Vodka", "0.5 oz Monin Lavender Syrup", "Top with Lemonade"]},
+    {n:"Irish Mule",glass:"Copper Mug",garnish:"Lime wedge",
+      recipe:"2 oz Irish Whiskey\n0.5 oz Lime Juice\nTop with Ginger Beer",
+      build:["2 oz Irish Whiskey", "0.5 oz Lime Juice", "Top with Ginger Beer"]},
+    {n:"Mezcal Mule",glass:"Copper Mug",garnish:"Cucumber wheel & lime",
+      recipe:"1.5 oz Mezcal\n0.5 oz Lime Juice\n3 Cucumber Wheels\nTop with Ginger Beer",
+      build:["1.5 oz Mezcal", "0.5 oz Lime Juice", "3 Cucumber Wheels", "Top with Ginger Beer"]},
+    {n:"Gin Buck",glass:"Highball",garnish:"Lime wedge",
+      recipe:"2 oz Gin\n0.5 oz Lime Juice\nTop with Ginger Ale",
+      build:["2 oz Gin", "0.5 oz Lime Juice", "Top with Ginger Ale"]},
+    {n:"Strawberry Mojito",glass:"Highball",garnish:"Mint sprig & strawberry",
+      recipe:"2 oz White Rum\n0.75 oz Lime Juice\n0.5 oz Simple Syrup\n1 oz Strawberry Purée\n8 Mint Leaves\nTop with Club Soda",
+      build:["2 oz White Rum", "0.75 oz Lime Juice", "0.5 oz Simple Syrup", "1 oz Strawberry Purée", "8 Mint Leaves", "Top with Club Soda"]},
+    {n:"Coconut Mojito",glass:"Highball",garnish:"Mint sprig & lime wheel",
+      recipe:"2 oz Malibu Rum\n0.75 oz Lime Juice\n0.5 oz Simple Syrup\n8 Mint Leaves\nTop with Club Soda",
+      build:["2 oz Malibu Rum", "0.75 oz Lime Juice", "0.5 oz Simple Syrup", "8 Mint Leaves", "Top with Club Soda"]},
+    {n:"Pineapple Mojito",glass:"Highball",garnish:"Mint sprig & pineapple wedge",
+      recipe:"2 oz White Rum\n0.75 oz Lime Juice\n0.5 oz Simple Syrup\n1.5 oz Pineapple Juice\n8 Mint Leaves\nTop with Club Soda",
+      build:["2 oz White Rum", "0.75 oz Lime Juice", "0.5 oz Simple Syrup", "1.5 oz Pineapple Juice", "8 Mint Leaves", "Top with Club Soda"]},
+    {n:"Pineapple Jalapeño Margarita",glass:"Bucket",garnish:"Tajín rim & jalapeño slice",
+      recipe:"2 oz Blanco Tequila\n1 oz Lime Juice\n0.75 oz Triple Sec\n1 oz Pineapple Juice\n2 Jalapeño Slices",
+      build:["2 oz Blanco Tequila", "1 oz Lime Juice", "0.75 oz Triple Sec", "1 oz Pineapple Juice", "2 Jalapeño Slices"]},
+    {n:"Coconut Margarita",glass:"Bucket",garnish:"Lime wheel (toasted coconut rim optional)",
+      recipe:"2 oz Blanco Tequila\n1 oz Lime Juice\n0.5 oz Triple Sec\n1.5 oz Coco Lopez",
+      build:["2 oz Blanco Tequila", "1 oz Lime Juice", "0.5 oz Triple Sec", "1.5 oz Coco Lopez"]},
+    {n:"PPOG Margarita",glass:"Bucket",garnish:"Salt rim & lime wedge",
+      recipe:"2 oz Blanco Tequila\n0.75 oz Lime Juice\n0.5 oz Triple Sec\n1.5 oz PPOG Juice",
+      build:["2 oz Blanco Tequila", "0.75 oz Lime Juice", "0.5 oz Triple Sec", "1.5 oz PPOG Juice"]},
+    {n:"Mezcal Paloma",glass:"Highball",garnish:"Salt rim & grapefruit wedge",swap:"grapefruit soda → grapefruit juice + soda",
+      recipe:"2 oz Mezcal\n0.5 oz Lime Juice\nTop with Grapefruit Juice + Club Soda (swap for grapefruit soda)",
+      build:["2 oz Mezcal", "0.5 oz Lime Juice", "Top with Grapefruit Juice + Club Soda"]},
+    {n:"Amaretto Stone Sour",glass:"Rocks",garnish:"Orange slice & cherry",
+      recipe:"1.5 oz Amaretto\n1.5 oz Sweet & Sour Mix\n1.5 oz Orange Juice",
+      build:["1.5 oz Amaretto", "1.5 oz Sweet & Sour Mix", "1.5 oz Orange Juice"]},
+    {n:"Raspberry Lemon Drop",glass:"Martini Glass",garnish:"Sugar rim & lemon twist",swap:"citrus vodka → regular vodka (+ a little extra lemon)",
+      recipe:"1.5 oz Vodka (swap for citrus vodka)\n0.5 oz Chambord\n0.75 oz Lemon Juice\n0.5 oz Simple Syrup",
+      build:["1.5 oz Vodka", "0.5 oz Chambord", "0.75 oz Lemon Juice", "0.5 oz Simple Syrup"]},
+    {n:"Tequila Espresso Martini",glass:"Martini Glass",garnish:"3 coffee beans",
+      recipe:"1.5 oz Reposado Tequila\n1 oz Mr Black\n1 oz Cold Brew\n0.25 oz Simple Syrup",
+      build:["1.5 oz Reposado Tequila", "1 oz Mr Black", "1 oz Cold Brew", "0.25 oz Simple Syrup"]},
+    {n:"Spanish Coffee",glass:"Irish Coffee Mug",garnish:"Sugar rim",
+      recipe:"1 oz Dark Rum\n0.5 oz Triple Sec\n0.75 oz Kahlúa\n4 oz Hot Coffee\nFloat Cream",
+      build:["1 oz Dark Rum", "0.5 oz Triple Sec", "0.75 oz Kahlúa", "4 oz Hot Coffee", "Float Cream"]},
+    {n:"Jamaican Coffee",glass:"Coffee Mug",garnish:"None",
+      recipe:"1 oz Dark Rum\n0.75 oz Kahlúa\n4 oz Hot Coffee\nFloat Cream",
+      build:["1 oz Dark Rum", "0.75 oz Kahlúa", "4 oz Hot Coffee", "Float Cream"]},
+    {n:"Hot Toddy",glass:"Coffee Mug",garnish:"Lemon wheel",swap:"honey syrup → simple syrup (loses honey note)",
+      recipe:"2 oz Bourbon\n0.5 oz Lemon Juice\n0.75 oz Simple Syrup (swap for honey syrup)\n4 oz Hot Water",
+      build:["2 oz Bourbon", "0.5 oz Lemon Juice", "0.75 oz Simple Syrup", "4 oz Hot Water"]},
+    {n:"Wine Spritzer",glass:"Wine Glass",garnish:"Lemon twist",
+      recipe:"4 oz White Wine\nTop with Club Soda",
+      build:["4 oz White Wine", "Top with Club Soda"]},
+    {n:"White Sangria",glass:"Wine Glass",garnish:"Orange, lemon & apple slices",
+      recipe:"4 oz White Wine\n0.5 oz St-Germain\n0.5 oz Triple Sec\n1 oz Orange Juice\n0.5 oz Simple Syrup",
+      build:["4 oz White Wine", "0.5 oz St-Germain", "0.5 oz Triple Sec", "1 oz Orange Juice", "0.5 oz Simple Syrup"]},
+    {n:"Kalimotxo",glass:"Highball",garnish:"Lemon wedge",
+      recipe:"4 oz Red Wine\n4 oz Pepsi",
+      build:["4 oz Red Wine", "4 oz Pepsi"]},
+    {n:"Beermosa",glass:"Pint Glass",garnish:"Orange wedge",
+      recipe:"8 oz Lager (Estrella Jalisco)\n4 oz Orange Juice",
+      build:["8 oz Lager (Estrella Jalisco)", "4 oz Orange Juice"]},
+    {n:"Snakebite",glass:"Pint Glass",garnish:"None",
+      recipe:"8 oz Lager (Estrella Jalisco)\n8 oz Pineapple Cider (Austin Eastciders)",
+      build:["8 oz Lager (Estrella Jalisco)", "8 oz Pineapple Cider (Austin Eastciders)"]},
+    {n:"Shirley Temple",glass:"Highball",garnish:"Cherries",
+      recipe:"6 oz Sprite\n0.5 oz Grenadine — N/A",
+      build:["6 oz Sprite", "0.5 oz Grenadine"]},
+    {n:"Roy Rogers",glass:"Highball",garnish:"Cherries",
+      recipe:"6 oz Pepsi\n0.5 oz Grenadine — N/A",
+      build:["6 oz Pepsi", "0.5 oz Grenadine"]},
+    {n:"Arnold Palmer",glass:"Highball",garnish:"Lemon wheel",
+      recipe:"4 oz Iced Tea\n4 oz Lemonade — N/A",
+      build:["4 oz Iced Tea", "4 oz Lemonade"]},
+    {n:"Virgin Mojito",glass:"Highball",garnish:"Mint sprig & lime wheel",
+      recipe:"0.75 oz Lime Juice\n0.75 oz Simple Syrup\n8 Mint Leaves\nTop with Club Soda — N/A",
+      build:["0.75 oz Lime Juice", "0.75 oz Simple Syrup", "8 Mint Leaves", "Top with Club Soda"]},
+    {n:"Virgin Piña Colada",glass:"Hurricane",garnish:"Pineapple wedge & cherry",
+      recipe:"3 oz Coco Lopez\n3 oz Pineapple Juice — N/A",
+      build:["3 oz Coco Lopez", "3 oz Pineapple Juice"]},
+    {n:"Virgin Margarita",glass:"Bucket",garnish:"Salt rim & lime wedge",
+      recipe:"3 oz Sweet & Sour Mix\n1 oz Lime Juice\n1 oz Orange Juice — N/A",
+      build:["3 oz Sweet & Sour Mix", "1 oz Lime Juice", "1 oz Orange Juice"]},
+    {n:"Basil Cucumber Cooler",glass:"Highball",garnish:"Cucumber wheel",
+      recipe:"2 oz Basil-Cucumber Mix\nTop with Club Soda — N/A",
+      build:["2 oz Basil-Cucumber Mix", "Top with Club Soda"]},
   ],
   Shots: [
     {n:"Kamikaze",glass:"Shot Glass",garnish:"None",
@@ -997,6 +1270,66 @@ const DATA = {
     {n:"Sambuca con la Mosca",glass:"Cordial Glass",garnish:"3 coffee beans",swap:"Confirm Sambuca is still stocked (not on the new liquor sheet)",
       recipe:"1.5 oz Sambuca",
       build:["1.5 oz Sambuca"]},
+    {n:"Tequila Shot",glass:"Shot Glass",garnish:"Salt & lime wedge on the side",
+      recipe:"1.5 oz Blanco Tequila",
+      build:["1.5 oz Blanco Tequila"]},
+    {n:"Tequila Slammer",glass:"Rocks (short)",garnish:"None",
+      recipe:"1 oz Blanco Tequila\n1 oz Sprite",
+      build:["1 oz Blanco Tequila", "1 oz Sprite"]},
+    {n:"Purple Hooter",glass:"Shot Glass",garnish:"None",
+      recipe:"1 oz Vodka\n0.5 oz Chambord\n0.5 oz Lime Juice\nSplash of Sprite",
+      build:["1 oz Vodka", "0.5 oz Chambord", "0.5 oz Lime Juice", "Splash of Sprite"]},
+    {n:"Blue Kamikaze",glass:"Shot Glass",garnish:"None",
+      recipe:"1 oz Vodka\n0.5 oz Blue Curaçao\n0.5 oz Lime Juice",
+      build:["1 oz Vodka", "0.5 oz Blue Curaçao", "0.5 oz Lime Juice"]},
+    {n:"Pink Lemonade Shot",glass:"Shot Glass",garnish:"None",
+      recipe:"1 oz Vodka\n0.25 oz Chambord\n1 oz Lemonade",
+      build:["1 oz Vodka", "0.25 oz Chambord", "1 oz Lemonade"]},
+    {n:"Mini Espresso Martini",glass:"Shot Glass",garnish:"1 coffee bean",
+      recipe:"0.75 oz Vodka\n0.5 oz Mr Black\n0.5 oz Cold Brew",
+      build:["0.75 oz Vodka", "0.5 oz Mr Black", "0.5 oz Cold Brew"]},
+    {n:"Mudslide Shot",glass:"Shot Glass",garnish:"None",
+      recipe:"0.5 oz Vodka\n0.5 oz Kahlúa\n0.5 oz Bailey's",
+      build:["0.5 oz Vodka", "0.5 oz Kahlúa", "0.5 oz Bailey's"]},
+    {n:"Slippery Nipple",glass:"Shot Glass",garnish:"None",swap:"Confirm Sambuca is still stocked (not on the new liquor sheet)",
+      recipe:"0.75 oz Sambuca\n0.75 oz Bailey's",
+      build:["0.75 oz Sambuca", "0.75 oz Bailey's"]},
+    {n:"Cement Mixer",glass:"Shot Glass",garnish:"None",
+      recipe:"1 oz Bailey's\n0.25 oz Lime Juice",
+      build:["1 oz Bailey's", "0.25 oz Lime Juice"]},
+    {n:"Melon Ball Shot",glass:"Shot Glass",garnish:"None",swap:"Confirm Midori is still stocked (not on the new liquor sheet)",
+      recipe:"0.5 oz Vodka\n0.5 oz Midori\n1 oz Pineapple Juice",
+      build:["0.5 oz Vodka", "0.5 oz Midori", "1 oz Pineapple Juice"]},
+    {n:"Mexican Flag",glass:"Shot Glass",garnish:"None",swap:"Confirm Midori is still stocked (not on the new liquor sheet)",
+      recipe:"0.5 oz Grenadine\n0.5 oz Midori\n0.5 oz Blanco Tequila",
+      build:["0.5 oz Grenadine", "0.5 oz Midori", "0.5 oz Blanco Tequila"]},
+    {n:"Scooby Snack",glass:"Shot Glass",garnish:"None",swap:"Confirm Midori is still stocked (not on the new liquor sheet)",
+      recipe:"0.5 oz Midori\n0.5 oz Malibu Rum\n1 oz Pineapple Juice\n0.5 oz Cream",
+      build:["0.5 oz Midori", "0.5 oz Malibu Rum", "1 oz Pineapple Juice", "0.5 oz Cream"]},
+    {n:"Chocolate Cake Shot",glass:"Shot Glass",garnish:"Sugared lemon wedge",swap:"citrus vodka → regular vodka (+ a little extra lemon) · Confirm Frangelico is still stocked (not on the new liquor sheet)",
+      recipe:"0.75 oz Vodka (swap for citrus vodka)\n0.75 oz Frangelico",
+      build:["0.75 oz Vodka", "0.75 oz Frangelico"]},
+    {n:"PB&J Shot",glass:"Shot Glass",garnish:"None",swap:"Confirm Frangelico is still stocked (not on the new liquor sheet)",
+      recipe:"0.75 oz Frangelico\n0.75 oz Chambord",
+      build:["0.75 oz Frangelico", "0.75 oz Chambord"]},
+    {n:"Lunchbox",glass:"Pint Glass + Shot Glass",garnish:"None",
+      recipe:"1 oz Amaretto\n4 oz Lager (Estrella Jalisco)\n1 oz Orange Juice",
+      build:["1 oz Amaretto", "4 oz Lager (Estrella Jalisco)", "1 oz Orange Juice"]},
+    {n:"Sake Bomb",glass:"Pint Glass + Shot Glass",garnish:"None",
+      recipe:"1.5 oz Joto Yuzu Sake\n6 oz Lager (Estrella Jalisco)",
+      build:["1.5 oz Joto Yuzu Sake", "6 oz Lager (Estrella Jalisco)"]},
+    {n:"Boilermaker",glass:"Shot Glass + Pint",garnish:"None",
+      recipe:"1.5 oz Bourbon\n12 oz Lager (Estrella Jalisco)",
+      build:["1.5 oz Bourbon", "12 oz Lager (Estrella Jalisco)"]},
+    {n:"Pineapple Upside-Down Shot",glass:"Shot Glass",garnish:"Cherry",swap:"vanilla vodka → regular vodka (loses the vanilla)",
+      recipe:"0.75 oz Vodka (swap for vanilla vodka)\n0.75 oz Pineapple Juice\nSplash of Grenadine",
+      build:["0.75 oz Vodka", "0.75 oz Pineapple Juice", "Splash of Grenadine"]},
+    {n:"Liquid Marijuana",glass:"Rocks (short)",garnish:"None",swap:"Confirm Midori is still stocked (not on the new liquor sheet)",
+      recipe:"0.5 oz Captain Morgan\n0.5 oz Malibu Rum\n0.5 oz Midori\n0.5 oz Blue Curaçao\n0.5 oz Pineapple Juice\n0.5 oz Sweet & Sour Mix",
+      build:["0.5 oz Captain Morgan", "0.5 oz Malibu Rum", "0.5 oz Midori", "0.5 oz Blue Curaçao", "0.5 oz Pineapple Juice", "0.5 oz Sweet & Sour Mix"]},
+    {n:"Tequila Sunrise Shot",glass:"Shot Glass",garnish:"None",
+      recipe:"1 oz Blanco Tequila\n0.5 oz Orange Juice\nSplash of Grenadine",
+      build:["1 oz Blanco Tequila", "0.5 oz Orange Juice", "Splash of Grenadine"]},
   ],
   "Liquor Prices": [
     {n:"Jim Beam",price:"$10",cat:"Bourbon (well)"},
@@ -1314,6 +1647,64 @@ const METHODS={
   "Duck Fart":"Layer in a shot glass in order, pouring each over the back of a bar spoon.",
   "Mind Eraser":"Layer Kahlúa, then vodka over ice, top with soda. Drink fast through the straw.",
   "Sambuca con la Mosca":"Pour Sambuca and float three coffee beans (health, happiness, prosperity).",
+  // Batch 2
+  "Tequila Shot":"Pour tequila into a shot glass. Serve with salt and a lime wedge (lick, shoot, suck).",
+  "Tequila Slammer":"Pour tequila and Sprite into a short glass. Guest covers it, slams it on the bar to fizz, and shoots it.",
+  "Purple Hooter":"Shake vodka, Chambord and lime with ice, strain into a shot glass, top with a splash of Sprite.",
+  "Blue Kamikaze":"Shake with ice and strain into a shot glass.",
+  "Pink Lemonade Shot":"Shake with ice and strain into a shot glass.",
+  "Mini Espresso Martini":"Shake hard with ice and strain into a shot glass for a little foam.",
+  "Mudslide Shot":"Shake with ice and strain into a shot glass.",
+  "Slippery Nipple":"Pour the Sambuca, then layer Bailey's on top over the back of a bar spoon.",
+  "Cement Mixer":"Pour Bailey's, then the lime juice. Guest swishes it in their mouth before swallowing — it curdles on purpose.",
+  "Melon Ball Shot":"Shake with ice and strain into a shot glass.",
+  "Mexican Flag":"Layer in order — grenadine, then Midori, then tequila — each over the back of a bar spoon (red, green, white).",
+  "Scooby Snack":"Shake with ice and strain into a shot glass.",
+  "Chocolate Cake Shot":"Shake with ice and strain. Guest bites the sugared lemon right after — it tastes like chocolate cake.",
+  "PB&J Shot":"Shake with ice and strain into a shot glass.",
+  "Lunchbox":"Fill a pint glass halfway with lager and a splash of OJ. Drop the shot of amaretto in and drink.",
+  "Sake Bomb":"Balance the sake shot on chopsticks over a half pint of lager. Guest hits the bar so it drops in, then drinks.",
+  "Boilermaker":"Serve a shot of whiskey alongside a cold lager (or drop it in if they ask).",
+  "Pineapple Upside-Down Shot":"Shake vodka and pineapple with ice, strain, then let the grenadine sink to the bottom.",
+  "Liquid Marijuana":"Shake with ice and strain into a short glass (makes a big shot or two small ones).",
+  "Tequila Sunrise Shot":"Pour tequila and OJ, then let the grenadine sink to the bottom.",
+  "Dirty Shirley":"Build vodka and Sprite over ice, drizzle in grenadine, garnish with cherries.",
+  "Blue Lagoon":"Build over ice, top with the bubbles/mixer last, and stir gently. Garnish.",
+  "Electric Lemonade":"Shake vodka, Blue Curaçao and sweet & sour with ice, strain over fresh ice, top with Sprite.",
+  "Strawberry Lemonade":"Add strawberry purée and vodka to a glass with ice, top with lemonade and stir.",
+  "Lavender Lemonade":"Build over ice, top with the bubbles/mixer last, and stir gently. Garnish.",
+  "Irish Mule":"Build over ice, top with the bubbles/mixer last, and stir gently. Garnish.",
+  "Mezcal Mule":"Muddle the cucumber with the lime, add mezcal and ice, top with ginger beer and stir.",
+  "Gin Buck":"Build over ice, top with the bubbles/mixer last, and stir gently. Garnish.",
+  "Strawberry Mojito":"Gently muddle the mint with lime, simple and strawberry purée, add rum and ice, top with soda and stir up from the bottom.",
+  "Coconut Mojito":"Gently muddle the mint with lime and simple, add Malibu and ice, top with soda and stir.",
+  "Pineapple Mojito":"Gently muddle the mint with lime and simple, add rum, pineapple and ice, top with soda and stir.",
+  "Pineapple Jalapeño Margarita":"Muddle the jalapeño, add the rest, shake with ice and strain over fresh ice into a Tajín-rimmed glass.",
+  "Coconut Margarita":"Shake with ice, then strain over fresh ice. Garnish.",
+  "PPOG Margarita":"Shake with ice, then strain over fresh ice. Garnish.",
+  "Mezcal Paloma":"Build mezcal and lime over ice in a salt-rimmed glass, top with grapefruit and soda, stir.",
+  "Amaretto Stone Sour":"Shake with ice, then strain over fresh ice. Garnish.",
+  "Raspberry Lemon Drop":"Shake with ice and strain into a chilled, sugar-rimmed glass.",
+  "Tequila Espresso Martini":"Shake hard with ice and strain into a chilled martini glass.",
+  "Spanish Coffee":"Sugar-rim a warm mug, add rum, triple sec and Kahlúa, top with hot coffee and float cream.",
+  "Jamaican Coffee":"Build in a warmed mug, stir, then float lightly whipped cream on top.",
+  "Hot Toddy":"Add whiskey, lemon and syrup to a warmed mug, top with hot water and stir.",
+  "Wine Spritzer":"Pour white wine over ice and top with soda.",
+  "White Sangria":"Stir everything with fruit, add ice. Garnish.",
+  "Kalimotxo":"Half red wine, half Pepsi over ice. Stir.",
+  "Beermosa":"Pour OJ into a chilled pint, top slowly with lager.",
+  "Snakebite":"Pour cider into a pint, then top with lager.",
+  "Shirley Temple":"Build Sprite over ice, add grenadine, garnish with cherries.",
+  "Roy Rogers":"Build Pepsi over ice, add grenadine, garnish with cherries.",
+  "Arnold Palmer":"Build over ice and stir. Garnish.",
+  "Virgin Mojito":"Gently muddle the mint with lime and simple, add ice, top with soda and stir up.",
+  "Virgin Piña Colada":"Blend with ice until smooth and pour. Garnish.",
+  "Virgin Margarita":"Shake with ice, then strain over fresh ice. Garnish.",
+  "Basil Cucumber Cooler":"Pour the basil-cucumber mix over ice and top with soda.",
+  "Kentucky Buck":"Shake everything but the ginger beer with ice, strain over fresh ice, top with ginger beer.",
+  "Milano Torino":"Build over ice and stir. The grandparent of the Negroni and Americano.",
+  "Scotch Sour":"Shake with ice, then strain over fresh ice. Garnish.",
+  "Rum Punch":"Shake with ice, then strain over fresh ice. Garnish.",
 };
 
 const $=s=>document.querySelector(s);
@@ -1547,7 +1938,7 @@ const F_SPIRITS={
   scotch:/\b(scotch|lagavulin|talisker|macallan|johnnie|oban)/,
   brandy:/\b(cognac|brandy|hennessy|courvoisier)/,
   wine:/\b(sparkling|prosecco|champagne|cava|wine)/,
-  beer:/\b(lager|beer|estrella)/,
+  beer:/\blager\b|estrella/,
 };
 const F_FLAVORS={
   tropical:/(pineapple|coco lopez|coconut|orgeat|ppog|passion|malibu|lychee|guava|mango|banana|blue cura)/,
@@ -1613,7 +2004,7 @@ const F_INGS=[
   ["Fernet",/fernet/,/fernet/],["vermouth",/vermouth/,/vermouth/],["Mr Black",/mr\.? black/,/mr\.? black/],
   ["Malibu",/malibu/,/malibu/],["Grand Marnier",/grand marnier/,/grand marnier/],["yuzu sake",/sake|yuzu/,/sake|yuzu/],
   ["red wine",/red wine/,/red wine/],["sparkling wine",/prosecco|champagne|cava|sparkling wine/,/sparkling|prosecco|champagne|cava/],
-  ["beer",/\bbeer\b|lager/,/lager|beer/],["Bloody Mary mix",/bloody mary mix|tomato/,/bloody/],["egg white",/egg white/,/egg white/],
+  ["beer",/(?:^|[^r] )beer\b|^beer|lager/,/lager|estrella/],["Bloody Mary mix",/bloody mary mix|tomato/,/bloody/],["egg white",/egg white/,/egg white/],
   ["honey",/honey/,/honey/],["Coco Lopez",/coco lopez/,/coco lopez/],
 ];
 function fTags(it){
@@ -1640,13 +2031,74 @@ function fTags(it){
   const sweetN=(txt.match(new RegExp(F_FLAVORS.sweet.source,"g"))||[]).length;
   return it._ft={sp,fl,sweetN};
 }
+// ---- Allergies & diets: hard filters. [key, label, guest words, needs a trigger word?, what to look for in the recipe]
+const F_ALLERGY=[
+  ["nuts","nut-free",/\bnuts?\b|tree ?nut|almond|peanut/,true,/orgeat|amaretto|disaronno|frangelico|almond|treenut|tree nut|\bnut\b/],
+  ["citrus","citrus-free",/citrus|\blimes?\b|\blemons?\b|\boranges?\b/,true,/lime|lemon|orange|grapefruit|yuzu|sweet & sour|cucumber mix|ppog|triple sec|cointreau|grand marnier|cura[cç]ao|citrus/],
+  ["dairy","dairy-free",/dairy|lactose|\bmilk\b|\bcream\b|vegan/,false,/\bcream\b|bailey|\bmilk\b|dairy/],
+  ["coconut","no coconut",/coconut/,true,/coco lopez|coconut|malibu/],
+  ["pineapple","no pineapple",/pineapple/,true,/pineapple|ppog/],
+  ["gluten","gluten-free",/gluten|celiac|coeliac|wheat/,false,/lager|\bbeer\b|estrella/],
+  ["caffeine","no caffeine",/caffein|decaf/,false,/coffee|cold brew|kahl|mr\.? black|espresso|pepsi|cola|iced tea/],
+  ["berries","no berries",/berr/,true,/strawberr|raspberr|chambord|cranberr|berr/],
+  ["lowsugar","low sugar",/low.?sugar|sugar.?free|no sugar|diabetic|low.?cal|keto/,false,null],
+];
+const F_ALLERGY_TRIGGER=/allerg|free|intoleran|can'?t|cannot|sensitiv|\bno\b|without|avoid|\bw\/o\b/;
+function fAllergic(it,key){
+  const a=F_ALLERGY.find(x=>x[0]===key);
+  if(key==="lowsugar")return fTags(it).sweetN>1;
+  return a[4].test((it.recipe+" "+(it.allergy||"")+" "+it.n).toLowerCase());
+}
+// ---- "They usually drink a ___": find the drink they named, then rank by similarity
+const fNorm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/&/g," and ").replace(/\(.*?\)/g," ")
+  .replace(/\b(duke'?s|trader vic'?s)\b/g," ").replace(/[^a-z0-9]+/g," ").trim();
+const F_ALIASES={"marg":"Margarita","margarita":"Margarita","mule":"Moscow Mule","g and t":"Gin & Tonic","gin tonic":"Gin & Tonic","old fashion":"Old Fashioned",
+  "cosmo":"Cosmopolitan","long island":"Long Island Iced Tea","mai tai":"Duke's Mai Tai","espresso martini":"Espresso Martini","rum and coke":"Rum & Coke",
+  "jack and coke":"Jack & Coke","vodka cran":"Cape Codder","vodka cranberry":"Cape Codder","vodka soda":"Vodka Soda","tequila soda":"Ranch Water",
+  "pina colada":"Piña Colada","dark and stormy":"Dark & Stormy","whiskey ginger":"Whiskey Ginger","aperol":"Aperol Spritz","spritz":"Aperol Spritz",
+  "sour":"Whiskey Sour","bloody":"Bloody Mary","manhattan":"Manhattan","negroni":"Negroni","mojito":"Mojito","paloma":"Paloma","daiquiri":"Daiquiri"};
+let F_KEYS=null;
+function fKeys(){
+  if(F_KEYS)return F_KEYS;
+  const m=new Map();
+  for(const it of F_POOL){const k=fNorm(it.n); if(k.length>2&&(!m.has(k)||it._cat==="Featured"))m.set(k,it)}
+  for(const [k,n] of Object.entries(F_ALIASES)){const it=F_POOL.find(x=>x.n===n); if(it&&!m.has(k))m.set(k,it)}
+  return F_KEYS=[...m.entries()].sort((a,b)=>b[0].length-a[0].length);
+}
+const F_LIKE_TRIGGER=/\b(like|likes|usually|always|normally|similar|favou?rite|fav|loves?|enjoys?|orders?|gets?|drinks?|into|kind of|type of|instead of|alternative)\b/;
+function fFeat(it){
+  if(it._sim)return it._sim;
+  const t=fTags(it), txt=(it.recipe+" "+it.n).toLowerCase(), m=(METHODS[it.n]||"").toLowerCase();
+  const f=new Map();
+  t.sp.forEach(s=>f.set("s:"+s,3));
+  t.fl.forEach(x=>{if(!/signature|classic|brunch/.test(x))f.set("f:"+x,x==="coffee"||x==="shot"||x==="virgin"?4:/tropical|spicy|smoky|creamy|bitter|minty|frozen|bubbly|savory/.test(x)?2.5:1)});
+  F_INGS.forEach(([l,,re])=>{if(re.test(txt))f.set("i:"+l,1.5)});
+  f.set("m:"+(/blend/.test(m)?"blend":/stir/.test(m)?"stir":/shake/.test(m)?"shake":"build"),1);
+  return it._sim=f;
+}
+function fSim(a,b){
+  const A=fFeat(a),B=fFeat(b); let inter=0,uni=0;
+  new Set([...A.keys(),...B.keys()]).forEach(k=>{const w=A.get(k)||B.get(k); if(A.has(k)&&B.has(k))inter+=w; uni+=w});
+  return uni?inter/uni:0;
+}
 function fParse(q){
   q=" "+q.toLowerCase().replace(/[’']/g,"'")+" ";
   const want={sp:new Set(),fl:new Set(),ing:new Set()}, avoid={sp:new Set(),fl:new Set(),names:[],ing:new Set()};
+  const allergy=new Set(); let like=null, likeExact=false;
   let lessSweet=false;
   // split into clauses so "no vodka" / "not too sweet" only negate their own words
   const parts=q.split(/,|\band\b|\bbut\b|\bwith\b(?!out)|\bor\b|\.|;/);
   for(let p of parts){
+    // allergies / diets first, so "nut allergy" isn't read as "wants nutty"
+    let allergic=false;
+    for(const [k,,re,needsTrig] of F_ALLERGY) if(re.test(p)&&(!needsTrig||F_ALLERGY_TRIGGER.test(p))){allergy.add(k);allergic=true;p=p.replace(new RegExp(re.source,"g")," ")}
+    if(allergic){ p=p.replace(/\b(allergic|allergy|allergies|free|intolerant|intolerance|can'?t have|cannot have|sensitive|sensitivity|no|without|avoid|to|an|a)\b|-/g," "); if(!p.trim())continue; }
+    // a drink they already like
+    const np=" "+fNorm(p)+" ";
+    if(!/\b(no|not|without|hate|hates|don'?t|dont|avoid|except|instead)\b/.test(p)){
+      const hit=fKeys().find(([k])=>np.includes(" "+k+" ")||np.includes(" "+k+"s "));
+      if(hit&&(F_LIKE_TRIGGER.test(p)||fNorm(q)===hit[0])){ if(!like){like=hit[1]; likeExact=!F_LIKE_TRIGGER.test(p);} p=" "+np.replace(new RegExp(" "+hit[0]+"s? ")," ")+" "; }
+    }
     const neg=/\b(no|not|without|w\/o|hate|hates|nothing|don'?t|dont|avoid|except|isn'?t|less)\b/.test(p);
     if(neg&&/sweet|sugar/.test(p)){lessSweet=true; continue}
     if(/\bdry\b|tart|not sweet/.test(p))lessSweet=true;
@@ -1661,7 +2113,8 @@ function fParse(q){
     if((neg?avoid.ing:want.ing).has("Grand Marnier")&&!/triple sec|cointreau/.test(p))(neg?avoid.ing:want.ing).delete("triple sec");
     if((neg?avoid.ing:want.ing).has("Coco Lopez"))(neg?avoid.ing:want.ing).delete("cream");
   }
-  return {want,avoid,lessSweet};
+  if(allergy.has("lowsugar"))lessSweet=true;
+  return {want,avoid,lessSweet,allergy,like,likeExact};
 }
 const F_LABEL={tropical:"tropical",fruity:"fruity",citrusy:"citrusy",sweet:"sweet",bitter:"bitter",refreshing:"refreshing",bubbly:"bubbly",
   creamy:"creamy",coffee:"coffee",spicy:"spicy",minty:"minty",herbal:"herbal",floral:"floral",smoky:"smoky",savory:"savory",nutty:"nutty",
@@ -1669,12 +2122,15 @@ const F_LABEL={tropical:"tropical",fruity:"fruity",citrusy:"citrusy",sweet:"swee
   signature:"Duke's menu",brunch:"brunch",classic:"classic",virgin:"no alcohol"};
 const F_POOL=ITEMS.filter(i=>typeOf(i)==="cocktail");   // ITEMS carry _cat (section)
 function fFind(q){
-  const {want,avoid,lessSweet}=fParse(q);
-  const nothing=!want.sp.size&&!want.fl.size&&!want.ing.size&&!avoid.sp.size&&!avoid.fl.size&&!avoid.ing.size&&!avoid.names.length&&!lessSweet;
-  if(nothing)return {res:[],want,avoid,lessSweet,nothing};
+  const {want,avoid,lessSweet,allergy,like,likeExact}=fParse(q);
+  const nothing=!like&&!allergy.size&&!want.sp.size&&!want.fl.size&&!want.ing.size&&!avoid.sp.size&&!avoid.fl.size&&!avoid.ing.size&&!avoid.names.length&&!lessSweet;
+  if(nothing)return {res:[],want,avoid,lessSweet,allergy,like,nothing};
   let res=[];
   for(const it of F_POOL){
     if(it.special)continue;                       // needs a bottle Duke's doesn't stock
+    if([...allergy].some(k=>fAllergic(it,k)))continue;   // allergy / diet: hard no
+    let sim=0;
+    if(like){ const same=it===like||fNorm(it.n)===fNorm(like.n); if(same&&!likeExact)continue; sim=same?1.5:fSim(it,like); if(sim<0.18)continue; }
     const t=fTags(it);
     if(want.sp.size&&![...want.sp].some(s=>t.sp.has(s)))continue;   // must use an asked-for spirit
     if([...avoid.sp].some(s=>t.sp.has(s)))continue;
@@ -1684,15 +2140,19 @@ function fFind(q){
     if([...avoid.ing].some(l=>ingRe(l).test(itxt)))continue;            // guest said no X
     const ingHit=[...want.ing].filter(l=>ingRe(l).test(itxt));
     if(want.ing.size&&!ingHit.length)continue;                         // must have at least one asked-for ingredient
-    if(want.fl.has("virgin")!==t.fl.has("virgin"))continue;   // mocktail asks get mocktails only, and vice versa
+    if(want.fl.has("virgin")!==t.fl.has("virgin")&&!(like&&fTags(like).fl.has("virgin")&&t.fl.has("virgin")))continue;   // mocktail asks get mocktails only, and vice versa
     let score=0, why=ingHit.map(l=>"+ "+l), hit=0;
+    if(like){ score+=sim*14; const A=fFeat(like),B=fFeat(it);
+      const shared=[...B.keys()].filter(k=>k.startsWith("i:")&&A.has(k)).map(k=>k.slice(2)).slice(0,2);
+      why.push(sim>1?"exact match":Math.round(sim*100)+"% like "+like.n.replace(/^Duke's /,"")+(shared.length?" · "+shared.join(", "):"")); }
+    if(allergy.size)why.push([...allergy].map(k=>F_ALLERGY.find(x=>x[0]===k)[1]).join(" · ")+" ✓");
     score+=ingHit.length*5;
     for(const f of want.fl){ if(t.fl.has(f)){hit++;score+=f==="tropical"||f==="coffee"||f==="spicy"?4:3; why.push(F_LABEL[f])} else score-=1.2 }
     for(const f of avoid.fl){ if(t.fl.has(f))score-=4 }
     if(want.sp.size){score+=2; why.unshift([...want.sp].filter(s=>t.sp.has(s)).join(" / "))}
     if(lessSweet){score-=t.sweetN*1.1; if(t.sweetN<=1)why.push("not too sweet")}
     if(want.fl.has("sweet"))score+=Math.min(t.sweetN,3)*.6;
-    if(it._cat==="Featured")score+=.8;
+    if(it._cat==="Featured")score+=like?.3:.8;
     if(it._cat==="Shots"&&!want.fl.has("shot"))score-=3;          // only suggest shots when asked
     if(want.fl.has("refreshing")&&t.fl.has("boozy"))score-=2;
     if(want.fl.has("boozy")&&t.fl.has("refreshing"))score-=1.5;            // Duke's menu drinks sell
@@ -1702,26 +2162,28 @@ function fFind(q){
     res.push({it,score,full:hit===want.fl.size&&ingHit.length===want.ing.size&&!(lessSweet&&t.sweetN>2),why:[...new Set(why)].filter(Boolean)});
   }
   res.sort((a,b)=>(b.full-a.full)||b.score-a.score||a.it.n.localeCompare(b.it.n));
-  const top=res.length?res[0].score:0;
+  const top=res.length?(likeExact&&res.length>1?res[1].score:res[0].score):0;
   res=res.filter(r=>r.score>=Math.min(top-4,top*0.5)).slice(0,(want.fl.size+want.ing.size)>1?20:12);
-  return {res,want,avoid,lessSweet,nothing:false};
+  return {res,want,avoid,lessSweet,allergy,like,nothing:false};
 }
 let finderOpen=null, finderQ="";
 function renderFinder(){
   const box=$("#finderResults"), q=finderQ;
   if(!q){box.innerHTML=`<div class="empty"><div class="big">🧭</div>Type what the guest said — spirit, flavor, style.<br>“tropical with gin” · “something strong, not sweet” · “fruity vodka, no cranberry”</div>`;$("#finderRead").innerHTML="";return}
-  const {res,want,avoid,lessSweet,nothing}=fFind(q);
-  const chips=[...[...want.sp].map(s=>`<span class="fchip">${esc(s)}</span>`),...[...want.fl].map(f=>`<span class="fchip">${esc(F_LABEL[f])}</span>`),
+  const {res,want,avoid,lessSweet,allergy,like,nothing}=fFind(q);
+  const chips=[...(like?[`<span class="fchip flike">like ${esc(like.n)}</span>`]:[]),
+    ...[...allergy].map(k=>`<span class="fchip fall">${esc(F_ALLERGY.find(x=>x[0]===k)[1])}</span>`),...[...want.sp].map(s=>`<span class="fchip">${esc(s)}</span>`),...[...want.fl].map(f=>`<span class="fchip">${esc(F_LABEL[f])}</span>`),
     ...[...want.ing].map(x=>`<span class="fchip fing">+ ${esc(x)}</span>`),
     ...[...avoid.sp,...[...avoid.fl].map(f=>F_LABEL[f]),...avoid.ing,...avoid.names].map(x=>`<span class="fchip no">no ${esc(x)}</span>`),
-    ...(lessSweet?[`<span class="fchip no">not too sweet</span>`]:[])];
+    ...(lessSweet&&!allergy.has("lowsugar")?[`<span class="fchip no">not too sweet</span>`]:[])];
   $("#finderRead").innerHTML=chips.length?`<span class="flbl">Heard</span>${chips.join("")}`:"";
-  if(nothing||!res.length){box.innerHTML=`<div class="empty"><div class="big">🤔</div>${nothing?"I didn't catch a spirit or flavor in that.<br>Try words like gin, tropical, sweet, bitter, bubbly, spicy, strong.":"Nothing on Duke's rail fits all of that.<br>Try dropping one of the asks."}</div>`;return}
-  const multi=(want.fl.size+want.ing.size)>1, nFull=res.filter(r=>r.full).length;
+  const note=allergy.size?`<div class="fnote">⚠️ Allergy filter is based on Duke's recipes. For a serious allergy, check the bottle labels and house mixes, and tell the kitchen/manager.</div>`:"";
+  if(nothing||!res.length){box.innerHTML=note+`<div class="empty"><div class="big">🤔</div>${nothing?"I didn't catch a spirit or flavor in that.<br>Try words like gin, tropical, sweet, bitter, bubbly, spicy, strong.":"Nothing on Duke's rail fits all of that.<br>Try dropping one of the asks."}</div>`;return}
+  const multi=(want.fl.size+want.ing.size)>1&&!like, nFull=res.filter(r=>r.full).length;
   box.innerHTML=res.map((r,i)=>{
     const head=!multi?"":i===0&&r.full?`<div class="grouphead">Hits everything · ${nFull}</div>`:(!r.full&&(i===0||res[i-1].full))?`<div class="grouphead">${nFull?"Close matches":"Nothing hits all of it — closest"}</div>`:"";
     const it=r.it, open=it.n===finderOpen, kcls=KIND[it._cat]||"";
-    return head+`<div class="row${open?" open":""}" data-name="${esc(it.n)}">
+    return (i===0?note+(like?`<div class="grouphead">If they like ${esc(like.n)}…</div>`:""):"")+head+`<div class="row${open?" open":""}" data-name="${esc(it.n)}">
       <div class="rowhead">
         <span class="rank">${i+1}</span>
         <span class="kind ${kcls}">${esc(KINDLABEL[it._cat]||"")}</span>
@@ -1751,7 +2213,11 @@ document.querySelectorAll("#finderTabs .ftab").forEach(t=>t.onclick=()=>{
   document.querySelectorAll("#finderTabs .ftab").forEach(x=>x.classList.toggle("on",x===t));
   document.querySelectorAll(".fpanel").forEach(p=>p.classList.toggle("hidden",p.dataset.panel!==t.dataset.tab));
 });
-document.querySelectorAll(".fquick .chip").forEach(b=>b.onclick=()=>{const q=b.dataset.q; finderSel.has(q)?finderSel.delete(q):finderSel.add(q); finderSync()});
+document.querySelectorAll(".fquick .chip").forEach(b=>b.onclick=()=>{const q=b.dataset.q;
+  if(finderSel.has(q))finderSel.delete(q);
+  else{ if(b.closest('[data-panel="like"]'))document.querySelectorAll('[data-panel="like"] .chip').forEach(c=>finderSel.delete(c.dataset.q)); // one "usual" drink at a time
+    finderSel.add(q); }
+  finderSync()});
 renderFinder();
 
 /* =================== STUDY =================== */
