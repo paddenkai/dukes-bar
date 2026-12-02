@@ -354,6 +354,38 @@ body{background-image:none}
 .tile .emo svg{width:50px;height:50px}
 .tile .emo{background:#1d1238;border-color:rgba(200,180,255,.14)}
 .tile.fav .emo{background:#1d1238;border-color:rgba(255,127,191,.32)}
+
+/* page switcher under the logo */
+.pnav{display:flex;gap:6px;margin:0 0 12px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.pn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 4px;border:1px solid transparent;border-radius:10px;background:none;color:var(--muted);font-family:var(--ui);font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+.pn .pi{width:26px;height:26px;display:flex;opacity:.45;filter:saturate(.6);transition:.15s}
+.pn .pi svg{width:26px;height:26px}
+.pn.on{background:#22164a;border-color:rgba(139,92,246,.55);color:#fff}
+.pn.on .pi{opacity:1;filter:none}
+.pn:active{transform:scale(.97)}
+.brand{margin-bottom:8px}
+#study .appbar-row{display:none}
+
+/* match % ring + profile meters */
+.pct{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(closest-side,var(--surface) 78%,transparent 80% 100%),conic-gradient(var(--accent-solid) calc(var(--p)*1%),rgba(255,255,255,.08) 0)}
+.pct b{font-size:13px;font-weight:800;color:#fff;letter-spacing:-.02em}.pct small{font-size:9px;font-weight:700;color:var(--muted)}
+.row.best{border-color:rgba(139,92,246,.6)}
+.row.best .pct{background:radial-gradient(closest-side,var(--surface) 78%,transparent 80% 100%),conic-gradient(var(--pink) calc(var(--p)*1%),rgba(255,255,255,.08) 0)}
+.pm{margin:16px 0 4px;padding:12px 13px;border-radius:14px;background:rgba(255,255,255,.035)}
+.pm-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.pm-top span{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pm-top b{font-size:12.5px;font-weight:700;color:var(--gold)}
+.pm-row{display:flex;align-items:center;gap:10px;margin:5px 0}
+.pm-row span{width:62px;font-size:12.5px;font-weight:700;color:#d9cff2}
+.pm-row i{flex:1;height:7px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}
+.pm-row em{display:block;height:100%;border-radius:9px;background:var(--accent-solid)}
+.pm-st em{background:var(--pink)!important}
+.pm-sp em{background:linear-gradient(90deg,#ff9a4d,#ff5a5a)!important}
+.pm-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.pm-tags span{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(139,92,246,.14);color:#d6c6ff}
+.abvtag{color:var(--pink)!important}
+.pm-v{width:38px;text-align:right;font-size:12.5px;font-weight:800;color:#e9e1ff;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -422,6 +454,32 @@ body{background-image:none}
 <section id="book" class="screen">
   <div class="appbar">
     <button class="brand" data-go="home" aria-label="Home"><img src="icon-192.png" alt=""><b>Duke's <span>Bar</span></b></button>
+    <nav class="pnav"><button class="pn on" data-go="book" aria-current="page"><span class="pi"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <rect x="14" y="9" width="38" height="47" rx="5" fill="#f6f1ff"/>
+ <rect x="11" y="7" width="38" height="47" rx="5" fill="url(#gCover)"/>
+ <rect x="11" y="7" width="6" height="47" rx="3" fill="#000" opacity=".18"/>
+ <path d="M38 7h6v18l-3-2.6L38 25z" fill="url(#gGold)"/>
+ <path d="M20.5 24h19l-9.5 10z" fill="none" stroke="#f6f1ff" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M23.5 25.6h13l-6.5 6.8z" fill="url(#gLiq)"/>
+ <path d="M30 34v8M25.5 43h9" stroke="#f6f1ff" stroke-width="2.2" stroke-linecap="round"/>
+</svg></span><span class="pl">Bar Book</span></button><button class="pn" data-go="study"><span class="pi"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <rect x="20" y="8" width="30" height="40" rx="5" fill="url(#gCover)" transform="rotate(12 35 28)"/>
+ <rect x="12" y="15" width="30" height="40" rx="5" fill="url(#gCard)" transform="rotate(-8 27 35)"/>
+ <g transform="rotate(-8 27 35)">
+  <path d="M27 22.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" fill="url(#gGold)"/>
+  <rect x="18" y="42" width="18" height="2.6" rx="1.3" fill="#c26bff"/>
+  <rect x="18" y="47" width="12" height="2.6" rx="1.3" fill="#ff8cc6"/>
+ </g>
+</svg></span><span class="pl">Study</span></button><button class="pn" data-go="finder"><span class="pi"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <path d="M40.5 40.5l11 11" stroke="url(#gGold)" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="27" cy="27" r="18" fill="#2a1854"/>
+ <circle cx="27" cy="27" r="18" fill="url(#gLens)"/>
+ <circle cx="27" cy="27" r="18" fill="none" stroke="#f6f1ff" stroke-width="3.2"/>
+ <path d="M18.5 20h17l-8.5 9z" fill="none" stroke="#f6f1ff" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M21.2 21.5h11.6l-5.8 6.1z" fill="url(#gLiq)"/>
+ <path d="M27 29v6.5M23 36h8" stroke="#f6f1ff" stroke-width="2" stroke-linecap="round"/>
+ <circle cx="33.5" cy="17.5" r="2.6" fill="url(#gGold)"/>
+</svg></span><span class="pl">Finder</span></button></nav>
     <div class="appbar-row">
       <button class="back" data-go="home">←</button>
       <div class="searchwrap">
@@ -439,6 +497,7 @@ body{background-image:none}
       <div class="seg" id="sortSeg">
         <button data-sort="az" class="on">A–Z</button>
         <button data-sort="type">By Type</button>
+        <button data-sort="abv">ABV <span id="abvDir">↓</span></button>
       </div>
     </div>
   </div>
@@ -452,6 +511,32 @@ body{background-image:none}
 <section id="finder" class="screen">
   <div class="appbar">
     <button class="brand" data-go="home" aria-label="Home"><img src="icon-192.png" alt=""><b>Duke's <span>Bar</span></b></button>
+    <nav class="pnav"><button class="pn" data-go="book"><span class="pi"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <rect x="14" y="9" width="38" height="47" rx="5" fill="#f6f1ff"/>
+ <rect x="11" y="7" width="38" height="47" rx="5" fill="url(#gCover)"/>
+ <rect x="11" y="7" width="6" height="47" rx="3" fill="#000" opacity=".18"/>
+ <path d="M38 7h6v18l-3-2.6L38 25z" fill="url(#gGold)"/>
+ <path d="M20.5 24h19l-9.5 10z" fill="none" stroke="#f6f1ff" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M23.5 25.6h13l-6.5 6.8z" fill="url(#gLiq)"/>
+ <path d="M30 34v8M25.5 43h9" stroke="#f6f1ff" stroke-width="2.2" stroke-linecap="round"/>
+</svg></span><span class="pl">Bar Book</span></button><button class="pn" data-go="study"><span class="pi"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <rect x="20" y="8" width="30" height="40" rx="5" fill="url(#gCover)" transform="rotate(12 35 28)"/>
+ <rect x="12" y="15" width="30" height="40" rx="5" fill="url(#gCard)" transform="rotate(-8 27 35)"/>
+ <g transform="rotate(-8 27 35)">
+  <path d="M27 22.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" fill="url(#gGold)"/>
+  <rect x="18" y="42" width="18" height="2.6" rx="1.3" fill="#c26bff"/>
+  <rect x="18" y="47" width="12" height="2.6" rx="1.3" fill="#ff8cc6"/>
+ </g>
+</svg></span><span class="pl">Study</span></button><button class="pn on" data-go="finder" aria-current="page"><span class="pi"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <path d="M40.5 40.5l11 11" stroke="url(#gGold)" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="27" cy="27" r="18" fill="#2a1854"/>
+ <circle cx="27" cy="27" r="18" fill="url(#gLens)"/>
+ <circle cx="27" cy="27" r="18" fill="none" stroke="#f6f1ff" stroke-width="3.2"/>
+ <path d="M18.5 20h17l-8.5 9z" fill="none" stroke="#f6f1ff" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M21.2 21.5h11.6l-5.8 6.1z" fill="url(#gLiq)"/>
+ <path d="M27 29v6.5M23 36h8" stroke="#f6f1ff" stroke-width="2" stroke-linecap="round"/>
+ <circle cx="33.5" cy="17.5" r="2.6" fill="url(#gGold)"/>
+</svg></span><span class="pl">Finder</span></button></nav>
     <div class="searchwrap">
       <span class="ico">🧭</span>
       <input id="finderInput" type="text" inputmode="search" autocomplete="off" autocorrect="on" autocapitalize="off" placeholder="Type what the guest said…">
@@ -461,7 +546,7 @@ body{background-image:none}
     <div class="fpanel fquick" data-panel="spirit"><div class="fchips"><button class="chip" data-q="gin">gin</button><button class="chip" data-q="vodka">vodka</button><button class="chip" data-q="rum">rum</button><button class="chip" data-q="tequila">tequila</button><button class="chip" data-q="mezcal">mezcal</button><button class="chip" data-q="whiskey">whiskey</button><button class="chip" data-q="bourbon">bourbon</button><button class="chip" data-q="rye">rye</button><button class="chip" data-q="scotch">scotch</button><button class="chip" data-q="brandy">brandy</button></div></div>
     <div class="fpanel fquick hidden" data-panel="flavor"><div class="fchips"><button class="chip" data-q="sweet">sweet</button><button class="chip" data-q="not sweet">not sweet</button><button class="chip" data-q="fruity">fruity</button><button class="chip" data-q="citrusy">citrusy</button><button class="chip" data-q="tropical">tropical</button><button class="chip" data-q="bitter">bitter</button><button class="chip" data-q="spicy">spicy</button><button class="chip" data-q="smoky">smoky</button><button class="chip" data-q="creamy">creamy</button><button class="chip" data-q="coffee">coffee</button><button class="chip" data-q="minty">minty</button><button class="chip" data-q="herbal">herbal</button></div></div>
     <div class="fpanel fquick hidden" data-panel="style"><div class="fchips"><button class="chip" data-q="strong">strong</button><button class="chip" data-q="light & refreshing">light & refreshing</button><button class="chip" data-q="bubbly">bubbly</button><button class="chip" data-q="frozen">frozen</button><button class="chip" data-q="served up">served up</button><button class="chip" data-q="classic">classic</button><button class="chip" data-q="Duke's menu">Duke's menu</button><button class="chip" data-q="brunch">brunch</button><button class="chip" data-q="shot">shot</button><button class="chip" data-q="mocktail">mocktail</button></div></div>
-    <div class="fpanel fquick hidden" data-panel="ing"><div class="fsub">Juice & fruit</div><div class="fchips"><button class="chip" data-q="grenadine">grenadine</button><button class="chip" data-q="pineapple">pineapple</button><button class="chip" data-q="coconut">coconut</button><button class="chip" data-q="cranberry">cranberry</button><button class="chip" data-q="orange juice">orange juice</button><button class="chip" data-q="grapefruit">grapefruit</button><button class="chip" data-q="lime">lime</button><button class="chip" data-q="lemon">lemon</button><button class="chip" data-q="passion fruit">passion fruit</button><button class="chip" data-q="strawberry">strawberry</button><button class="chip" data-q="raspberry">raspberry</button><button class="chip" data-q="lychee">lychee</button></div><div class="fsub">Fresh</div><div class="fchips"><button class="chip" data-q="mint">mint</button><button class="chip" data-q="cucumber">cucumber</button><button class="chip" data-q="jalapeño">jalapeño</button><button class="chip" data-q="lavender">lavender</button><button class="chip" data-q="cream">cream</button></div><div class="fsub">Mixers</div><div class="fchips"><button class="chip" data-q="ginger beer">ginger beer</button><button class="chip" data-q="Sprite">Sprite</button><button class="chip" data-q="Pepsi">Pepsi</button><button class="chip" data-q="tonic">tonic</button><button class="chip" data-q="soda water">soda water</button><button class="chip" data-q="lemonade">lemonade</button><button class="chip" data-q="sparkling wine">sparkling wine</button></div><div class="fsub">Liqueurs</div><div class="fchips"><button class="chip" data-q="Chambord">Chambord</button><button class="chip" data-q="St-Germain">St-Germain</button><button class="chip" data-q="Kahlúa">Kahlúa</button><button class="chip" data-q="Bailey's">Bailey's</button><button class="chip" data-q="amaretto">amaretto</button><button class="chip" data-q="blue curaçao">blue curaçao</button><button class="chip" data-q="Campari">Campari</button><button class="chip" data-q="Aperol">Aperol</button></div></div>
+    <div class="fpanel fquick hidden" data-panel="ing"><div class="fsub">Juice & fruit</div><div class="fchips"><button class="chip" data-q="grenadine">grenadine</button><button class="chip" data-q="pineapple">pineapple</button><button class="chip" data-q="coconut">coconut</button><button class="chip" data-q="cranberry">cranberry</button><button class="chip" data-q="orange juice">orange juice</button><button class="chip" data-q="grapefruit">grapefruit</button><button class="chip" data-q="lime">lime</button><button class="chip" data-q="lemon">lemon</button><button class="chip" data-q="passion fruit">passion fruit</button><button class="chip" data-q="strawberry">strawberry</button><button class="chip" data-q="raspberry">raspberry</button><button class="chip" data-q="lychee">lychee</button><button class="chip" data-q="cherry">cherry</button></div><div class="fsub">Fresh & pantry</div><div class="fchips"><button class="chip" data-q="mint">mint</button><button class="chip" data-q="cucumber">cucumber</button><button class="chip" data-q="jalapeño">jalapeño</button><button class="chip" data-q="basil">basil</button><button class="chip" data-q="honey">honey</button><button class="chip" data-q="lavender">lavender</button><button class="chip" data-q="cream">cream</button><button class="chip" data-q="olive">olive</button></div><div class="fsub">Mixers</div><div class="fchips"><button class="chip" data-q="ginger beer">ginger beer</button><button class="chip" data-q="ginger ale">ginger ale</button><button class="chip" data-q="Sprite">Sprite</button><button class="chip" data-q="Pepsi">Pepsi</button><button class="chip" data-q="tonic">tonic</button><button class="chip" data-q="soda water">soda water</button><button class="chip" data-q="lemonade">lemonade</button><button class="chip" data-q="iced tea">iced tea</button><button class="chip" data-q="sweet & sour">sweet & sour</button><button class="chip" data-q="Bloody Mary mix">Bloody Mary mix</button><button class="chip" data-q="cold brew">cold brew</button></div><div class="fsub">Liqueurs</div><div class="fchips"><button class="chip" data-q="triple sec">triple sec</button><button class="chip" data-q="Grand Marnier">Grand Marnier</button><button class="chip" data-q="blue curaçao">blue curaçao</button><button class="chip" data-q="Chambord">Chambord</button><button class="chip" data-q="St-Germain">St-Germain</button><button class="chip" data-q="Kahlúa">Kahlúa</button><button class="chip" data-q="Mr Black">Mr Black</button><button class="chip" data-q="Bailey's">Bailey's</button><button class="chip" data-q="Frangelico">Frangelico</button><button class="chip" data-q="amaretto">amaretto</button><button class="chip" data-q="Campari">Campari</button><button class="chip" data-q="Aperol">Aperol</button><button class="chip" data-q="Fernet">Fernet</button><button class="chip" data-q="Amaro Lucano">Amaro Lucano</button><button class="chip" data-q="Chartreuse">Chartreuse</button><button class="chip" data-q="Luxardo maraschino">Luxardo maraschino</button><button class="chip" data-q="vermouth">vermouth</button></div><div class="fsub">Wine, beer & sake</div><div class="fchips"><button class="chip" data-q="sparkling wine">sparkling wine</button><button class="chip" data-q="white wine">white wine</button><button class="chip" data-q="red wine">red wine</button><button class="chip" data-q="rosé">rosé</button><button class="chip" data-q="beer">beer</button><button class="chip" data-q="yuzu sake">yuzu sake</button></div></div>
     <div class="fpanel fquick hidden" data-panel="allergy"><div class="fchips"><button class="chip" data-q="nut-free">nut-free</button><button class="chip" data-q="citrus-free">citrus-free</button><button class="chip" data-q="dairy-free">dairy-free</button><button class="chip" data-q="gluten-free">gluten-free</button><button class="chip" data-q="no coconut">no coconut</button><button class="chip" data-q="no pineapple">no pineapple</button><button class="chip" data-q="no berries">no berries</button><button class="chip" data-q="no caffeine">no caffeine</button><button class="chip" data-q="low sugar">low sugar</button></div></div>
     <div class="fpanel fquick hidden" data-panel="like"><div class="flikehint">What do they <b>usually drink?</b> Tap one, or type “usually gets a Moscow Mule”.</div><div class="fchips"><button class="chip" data-q="usually drinks a Moscow Mule">Moscow Mule</button><button class="chip" data-q="usually drinks a Margarita">Margarita</button><button class="chip" data-q="usually drinks a Mojito">Mojito</button><button class="chip" data-q="usually drinks a Old Fashioned">Old Fashioned</button><button class="chip" data-q="usually drinks a Espresso Martini">Espresso Martini</button><button class="chip" data-q="usually drinks a Aperol Spritz">Aperol Spritz</button><button class="chip" data-q="usually drinks a Cosmopolitan">Cosmopolitan</button><button class="chip" data-q="usually drinks a Piña Colada">Piña Colada</button><button class="chip" data-q="usually drinks a Mai Tai">Mai Tai</button><button class="chip" data-q="usually drinks a Negroni">Negroni</button><button class="chip" data-q="usually drinks a Whiskey Sour">Whiskey Sour</button><button class="chip" data-q="usually drinks a Paloma">Paloma</button><button class="chip" data-q="usually drinks a Manhattan">Manhattan</button><button class="chip" data-q="usually drinks a Lava Flow">Lava Flow</button><button class="chip" data-q="usually drinks a Gin & Tonic">Gin & Tonic</button><button class="chip" data-q="usually drinks a Long Island">Long Island</button></div></div>
     <div class="fread" id="finderRead"></div>
@@ -473,6 +558,32 @@ body{background-image:none}
 <section id="study" class="screen">
   <div class="appbar">
     <button class="brand" data-go="home" aria-label="Home"><img src="icon-192.png" alt=""><b>Duke's <span>Bar</span></b></button>
+    <nav class="pnav"><button class="pn" data-go="book"><span class="pi"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <rect x="14" y="9" width="38" height="47" rx="5" fill="#f6f1ff"/>
+ <rect x="11" y="7" width="38" height="47" rx="5" fill="url(#gCover)"/>
+ <rect x="11" y="7" width="6" height="47" rx="3" fill="#000" opacity=".18"/>
+ <path d="M38 7h6v18l-3-2.6L38 25z" fill="url(#gGold)"/>
+ <path d="M20.5 24h19l-9.5 10z" fill="none" stroke="#f6f1ff" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M23.5 25.6h13l-6.5 6.8z" fill="url(#gLiq)"/>
+ <path d="M30 34v8M25.5 43h9" stroke="#f6f1ff" stroke-width="2.2" stroke-linecap="round"/>
+</svg></span><span class="pl">Bar Book</span></button><button class="pn on" data-go="study" aria-current="page"><span class="pi"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <rect x="20" y="8" width="30" height="40" rx="5" fill="url(#gCover)" transform="rotate(12 35 28)"/>
+ <rect x="12" y="15" width="30" height="40" rx="5" fill="url(#gCard)" transform="rotate(-8 27 35)"/>
+ <g transform="rotate(-8 27 35)">
+  <path d="M27 22.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" fill="url(#gGold)"/>
+  <rect x="18" y="42" width="18" height="2.6" rx="1.3" fill="#c26bff"/>
+  <rect x="18" y="47" width="12" height="2.6" rx="1.3" fill="#ff8cc6"/>
+ </g>
+</svg></span><span class="pl">Study</span></button><button class="pn" data-go="finder"><span class="pi"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <path d="M40.5 40.5l11 11" stroke="url(#gGold)" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="27" cy="27" r="18" fill="#2a1854"/>
+ <circle cx="27" cy="27" r="18" fill="url(#gLens)"/>
+ <circle cx="27" cy="27" r="18" fill="none" stroke="#f6f1ff" stroke-width="3.2"/>
+ <path d="M18.5 20h17l-8.5 9z" fill="none" stroke="#f6f1ff" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M21.2 21.5h11.6l-5.8 6.1z" fill="url(#gLiq)"/>
+ <path d="M27 29v6.5M23 36h8" stroke="#f6f1ff" stroke-width="2" stroke-linecap="round"/>
+ <circle cx="33.5" cy="17.5" r="2.6" fill="url(#gGold)"/>
+</svg></span><span class="pl">Finder</span></button></nav>
     <div class="appbar-row">
       <button class="back" data-go="home">←</button>
       <h2>Study<span>.</span></h2>
@@ -519,41 +630,53 @@ body{background-image:none}
 <script>
 const DATA = {
   "My Drinks": [
-    {n:"Pink Purr Baby",glass:"Coupe Glass",garnish:"Lemon twist",allergy:"Coconut",
-      recipe:"1.25 oz Hendrick's Gin\n0.25 oz St-Germain\n0.75 oz Lavender-Lemon Mix\n0.5 oz Cranberry Juice\n0.25 oz Chambord\n0.5 oz Coco Lopez",
-      build:["1.25 oz Hendrick's Gin","0.25 oz St-Germain","0.75 oz Lavender-Lemon Mix","0.5 oz Cranberry Juice","0.25 oz Chambord","0.5 oz Coco Lopez"]},
+    {n:"King Tide Spritz",glass:"Wine Glass w/ ice",garnish:"Lime wheel & orange twist",allergy:"Citrus",
+      recipe:"1 oz Blue Curaçao\n1 oz Joto Yuzu Sake\n0.25 oz Lime Juice\n2 dashes Orange Bitters\n3 oz Sparkling Wine (Poema Cava)\n1 oz Club Soda",
+      build:["1 oz Blue Curaçao","1 oz Joto Yuzu Sake","0.25 oz Lime Juice","2 dashes Orange Bitters","3 oz Sparkling Wine","1 oz Club Soda"]},
+    {n:"Midnight Swell",glass:"Coupe",garnish:"3 coffee beans",allergy:"Coconut, caffeine",
+      recipe:"1.5 oz Mahina Dark Rum\n0.75 oz Mr Black\n1 oz Cold Brew\n0.75 oz Coco Lopez",
+      build:["1.5 oz Mahina Dark Rum","0.75 oz Mr Black","1 oz Cold Brew","0.75 oz Coco Lopez"]},
+    {n:"Las Flores",glass:"Tall Tiki Glass w/ ice",garnish:"Cucumber ribbon & lime wheel",allergy:"Citrus",
+      recipe:"1.5 oz Hendrick's Gin\n1 oz Joto Yuzu Sake\n1 oz Lychee\n0.5 oz Lime Juice\nTop with Club Soda",
+      build:["1.5 oz Hendrick's Gin","1 oz Joto Yuzu Sake","1 oz Lychee","0.5 oz Lime Juice","Top with Club Soda"]},
+    {n:"Lava Rock",glass:"Short Tiki Mug w/ ice",garnish:"Half Tajín rim, pineapple wedge, lime wheel",allergy:"Treenut (orgeat), pineapple, citrus",
+      recipe:"1.5 oz Del Maguey Vida Mezcal\n2 oz PPOG Juice\n0.5 oz Lime Juice\n0.5 oz Orgeat\n3 dashes Angostura Bitters (float)",
+      build:["1.5 oz Del Maguey Vida Mezcal","2 oz PPOG Juice","0.5 oz Lime Juice","0.5 oz Orgeat","3 dashes Angostura Bitters"]},
   ],
   Featured: [
-    {n:"Duke's Mai Tai",price:"$17",glass:"Short Tiki Mug",garnish:"Pineapple wedge, lime wedge, parasol & short straw",allergy:"Treenut, pineapple, citrus",
+    {n:"Duke's Mai Tai",price:"$18",glass:"Short Tiki Mug",garnish:"Pineapple wedge, lime wedge, parasol & short straw",allergy:"Treenut, pineapple, citrus",
       recipe:"0.5 oz Orange Curaçao Liqueur\n0.25 oz Orgeat\n0.5 oz Mahina Platinum Rum\n3.5 oz PPOG juice\n1.25 oz Mahina Dark Rum",
       build:["0.5 oz Orange Curaçao Liqueur","0.25 oz Orgeat","0.5 oz Mahina Platinum Rum","3.5 oz PPOG Juice","1.25 oz Mahina Dark Rum"]},
-    {n:"Lava Flow",price:"$16",glass:"Squall Glass",garnish:"Pineapple wedge, cherry & tall straw",allergy:"Pineapple, citrus, strawberry, coconut",
-      recipe:"1.25 oz Bacardi White Rum\n3 oz Coco Lopez\n1.25 oz Pineapple Juice\n1 oz Strawberry Purée (bottom of glass)\n\n$3 float: Myers's or Mahina Dark Rum",
+    {n:"Lava Flow",price:"$17",glass:"Squall Glass",garnish:"Pineapple wedge, cherry & tall straw",allergy:"Pineapple, citrus, strawberry, coconut",
+      recipe:"1.25 oz Bacardi White Rum\n3 oz Coco Lopez\n1.25 oz Pineapple Juice\n1 oz Strawberry Purée (bottom of glass)\n\n$5 float: Mahina Dark Rum",
       build:["1.25 oz Bacardi White Rum","3 oz Coco Lopez","1.25 oz Pineapple Juice","1 oz Strawberry Purée"]},
-    {n:"Raspberry Mojito",price:"$16",glass:"Bucket",garnish:"Mint sprig & a lime",allergy:"Citrus, red raspberries",
+    {n:"Raspberry Mojito",price:"$17",glass:"Bucket",garnish:"Mint sprig & a lime",allergy:"Citrus, red raspberries",
       recipe:"1.25 oz Koloa Rum\n2 oz Raspberry Mint Mix (0.75 oz lime, 0.5 oz mint syrup, 2-3 raspberries)\n2 oz Club Soda",
       build:["1.25 oz Koloa Rum","2 oz Raspberry Mint Mix","2 oz Club Soda"]},
     {n:"Lavender Yuzu Lemonade",price:"$17",glass:"Tall Tiki Glass",garnish:"Lemon wedge",allergy:"Citrus",
       recipe:"1 oz Pau Maui Vodka\n1.5 oz Joto Yuzu Sake\n0.75 oz Monin Lavender Syrup\n0.75 oz Lemon\nTopped with Club Soda",
       build:["1 oz Pau Maui Vodka","1.5 oz Joto Yuzu Sake","0.75 oz Monin Lavender Syrup","0.75 oz Lemon","Top with Club Soda"]},
-    {n:"Lychee Martini",price:"$17",glass:"Coupe Glass",garnish:"Pineapple slice",allergy:"Citrus, pineapple",
+    {n:"Lychee Martini",price:"$18",glass:"Coupe Glass",garnish:"Pineapple slice",allergy:"Citrus, pineapple",
       recipe:"1.5 oz Pau Vodka\n1.5 oz Lychee\n1 oz Pineapple Juice\n1 Lemon",
       build:["1.5 oz Pau Vodka","1.5 oz Lychee","1 oz Pineapple Juice","1 Lemon"]},
-    {n:"Hawaiian Mule",price:"$16",glass:"Bucket",garnish:"Pineapple leaf, lime",allergy:"Pineapple",
-      recipe:"1 oz Pau Maui Vodka\n0.5 oz Lime Juice\n1 oz Pineapple Juice\n1 oz Ginger Beer",
-      build:["1 oz Pau Maui Vodka","0.5 oz Lime Juice","1 oz Pineapple Juice","1 oz Ginger Beer"]},
-    {n:"Duke's Old Fashioned",price:"$17",glass:"Bucket w/ large ice cube",garnish:"Orange peel, black cherry on bamboo pick",allergy:"—",
-      recipe:"1.5 oz Four Roses Bourbon\n0.5 oz Amaro Lucano\n2 dashes Angostura Orange Bitters\n0.25 oz Simple Syrup",
-      build:["1.5 oz Four Roses Bourbon","0.5 oz Amaro Lucano","2 dashes Angostura Orange Bitters","0.25 oz Simple Syrup"]},
-    {n:"Duke's Tiki Old Fashioned",price:"$17",glass:"Bucket w/ large ice cube",garnish:"Orange peel, black cherry on parasol umbrella",allergy:"—",
-      recipe:"1.5 oz Diplomático Rum\n0.5 oz Amaro Lucano\n2 dashes Angostura Orange Bitters\n0.25 oz Simple Syrup",
-      build:["1.5 oz Diplomático Rum","0.5 oz Amaro Lucano","2 dashes Angostura Orange Bitters","0.25 oz Simple Syrup"]},
-    {n:"Spicy Cucumber Margarita",price:"$16",glass:"Bucket w/ Tajín rim",garnish:"Cucumber, jalapeño, lime",allergy:"—",
-      recipe:"1.25 oz Astral Blanco\n0.5 oz Triple Sec\n3 oz Spicy Cucumber mix (lemon, lime, agave, cucumber, jalapeño)",
+    {n:"Hawaiian Mule",price:"$17",glass:"Bucket",garnish:"Pineapple leaf, lime",allergy:"Pineapple",
+      recipe:"1 oz Meili Vodka\n0.5 oz Lime Juice\n1 oz Pineapple Juice\n1 oz Ginger Beer",
+      build:["1 oz Meili Vodka","0.5 oz Lime Juice","1 oz Pineapple Juice","1 oz Ginger Beer"]},
+    {n:"Spicy Cucumber Margarita",price:"$18",glass:"Bucket w/ Tajín rim",garnish:"Cucumber, jalapeño, lime",allergy:"—",
+      recipe:"1.25 oz Astral Blanco\n0.5 oz Triple Sec\n3 oz Spicy Cucumber mix (lemon, lime, agave, cucumber, jalapeño)\n\nMake it smoky: sub Del Maguey Vida mezcal (+$2)",
       build:["1.25 oz Astral Blanco","0.5 oz Triple Sec","3 oz Spicy Cucumber Mix"]},
-    {n:"PPOG Slushie w/ Tito's",price:"$15",glass:"Tall Tiki Glass",garnish:"Pineapple slice, boba straw",allergy:"Pineapple, passionfruit, orange, guava",
-      recipe:"1.25 oz guest's spirit of choice\nEqual parts fresh PPOG + PPOG Slushie Mix\n(Tito's upsell — any liquor allowed)",
+    {n:"POG Cocktail",price:"$17",glass:"Tall Tiki Glass",garnish:"Pineapple slice, boba straw",allergy:"Pineapple, passionfruit, orange, guava",
+      recipe:"1.25 oz Vodka, Tequila or Rum (guest's choice)\nEqual parts fresh PPOG + PPOG Slushie Mix",
       build:["1.25 oz Spirit of Choice","Equal parts Fresh PPOG","Equal parts PPOG Slushie Mix"]},
+    {n:"Basil Cucumber Refresher",price:"$10",glass:"Zero Proof Glass",garnish:"Cucumber wheel & basil leaf",allergy:"Citrus",
+      recipe:"2 oz Basil-Cucumber Mix\nFresh Lime\nTop with Club Soda — N/A",
+      build:["2 oz Basil-Cucumber Mix","Fresh Lime","Top with Club Soda"]},
+    {n:"South Swell Margarita",price:"$20",glass:"Tall Tiki Glass",garnish:"Salt rim (always) & lime wedge",allergy:"Citrus",
+      recipe:"1.5 oz Luna Nueva Blanco Tequila\n3 oz House-made Sweet & Sour\n0.5 oz Triple Sec\n0.5 oz Grand Marnier (float)",
+      build:["1.5 oz Luna Nueva Blanco Tequila","3 oz Sweet & Sour","0.5 oz Triple Sec","0.5 oz Grand Marnier Float"]},
+    {n:"Lei'd Back Old Fashioned",price:"$19",glass:"Bucket w/ large ice cube",garnish:"Black cherry & orange peel",allergy:"—",
+      recipe:"1.5 oz Duke's Lei'd Back (special Maker's Mark bottle made for Duke's)\n2 dashes Angostura Bitters\n0.25 oz Simple Syrup",
+      build:["1.5 oz Lei'd Back Bourbon","2 dashes Angostura Bitters","0.25 oz Simple Syrup"]},
     {n:"Volcano (Virgin Lava Flow)",price:"$11",glass:"Zero Proof Glass",garnish:"Pineapple wedge, cherry, tall straw",allergy:"Pineapple, citrus, strawberry, coconut",
       recipe:"5 oz Coco Lopez\n2 oz Pineapple Juice\n1 oz Strawberry Purée (bottom)\nBlended until smooth — N/A",
       build:["5 oz Coco Lopez","2 oz Pineapple Juice","1 oz Strawberry Purée"]},
@@ -607,12 +730,12 @@ const DATA = {
     {n:"Royal Hawaiian",glass:"Coupe",garnish:"Pineapple wedge",
       recipe:"1.5 oz Gin\n1 oz Pineapple Juice\n0.5 oz Lemon Juice\n0.5 oz Orgeat",
       build:["1.5 oz Gin", "1 oz Pineapple Juice", "0.5 oz Lemon Juice", "0.5 oz Orgeat"]},
-    {n:"Queen's Park Swizzle",glass:"Collins w/ crushed ice",garnish:"Mint sprig",swap:"demerara rum → Myers's",
+    {n:"Queen's Park Swizzle",glass:"Collins w/ ice",garnish:"Mint sprig",swap:"demerara rum → Myers's",
       recipe:"2 oz Myers's Dark Rum (swap for demerara rum)\n0.75 oz Lime Juice\n0.75 oz Simple Syrup\n8 Mint Leaves\n4 dashes Angostura Bitters",
       build:["2 oz Myers's Dark Rum", "0.75 oz Lime Juice", "0.75 oz Simple Syrup", "8 Mint Leaves", "4 dashes Angostura Bitters"]},
-    {n:"Navy Grog",glass:"Rocks w/ crushed ice",garnish:"Lime wheel & mint",swap:"honey syrup → simple syrup (loses honey note)",
-      recipe:"1 oz White Rum\n1 oz Dark Rum\n0.75 oz Lime Juice\n0.75 oz Grapefruit Juice\n1 oz Simple Syrup (swap for honey syrup)",
-      build:["1 oz White Rum", "1 oz Dark Rum", "0.75 oz Lime Juice", "0.75 oz Grapefruit Juice", "1 oz Simple Syrup"]},
+    {n:"Navy Grog",glass:"Rocks w/ ice",garnish:"Lime wheel & mint",
+      recipe:"1 oz White Rum\n1 oz Dark Rum\n0.75 oz Lime Juice\n0.75 oz Grapefruit Juice\n1 oz Honey Syrup (honey packets + equal hot water)",
+      build:["1 oz White Rum", "1 oz Dark Rum", "0.75 oz Lime Juice", "0.75 oz Grapefruit Juice", "1 oz Honey Syrup"]},
     {n:"Saturn",glass:"Coupe or Tiki Glass",garnish:"Lemon twist & cherry",swap:"passion fruit syrup → PPOG; falernum → orgeat + extra lime",
       recipe:"1.25 oz Gin\n0.5 oz Lemon Juice\n0.5 oz PPOG (swap for passion fruit syrup)\n0.25 oz Orgeat (swap for falernum)\n0.25 oz Orgeat",
       build:["1.25 oz Gin", "0.5 oz Lemon Juice", "0.5 oz PPOG", "0.25 oz Orgeat", "0.25 oz Orgeat"]},
@@ -792,22 +915,22 @@ const DATA = {
     {n:"Corpse Reviver #2",glass:"Coupe",garnish:"Orange twist",swap:"Lillet Blanc → Dry Vermouth; absinthe → Green Chartreuse rinse",
       recipe:"0.75 oz Gin\n0.75 oz Cointreau\n0.75 oz Dry Vermouth (swap for Lillet Blanc)\n0.75 oz Lemon Juice\nGreen Chartreuse Rinse (swap for absinthe)",
       build:["0.75 oz Gin", "0.75 oz Cointreau", "0.75 oz Dry Vermouth", "0.75 oz Lemon Juice", "Green Chartreuse Rinse"]},
-    {n:"Bee's Knees",glass:"Coupe",garnish:"Lemon twist",swap:"honey syrup → simple syrup (loses honey note)",
-      recipe:"2 oz Gin\n0.75 oz Lemon Juice\n0.75 oz Simple Syrup (swap for honey syrup)",
-      build:["2 oz Gin", "0.75 oz Lemon Juice", "0.75 oz Simple Syrup"]},
-    {n:"Gold Rush",glass:"Rocks w/ large cube",garnish:"Lemon wheel",swap:"honey syrup → simple syrup (loses honey note)",
-      recipe:"2 oz Bourbon\n0.75 oz Lemon Juice\n0.75 oz Simple Syrup (swap for honey syrup)",
-      build:["2 oz Bourbon", "0.75 oz Lemon Juice", "0.75 oz Simple Syrup"]},
-    {n:"Brown Derby",glass:"Coupe",garnish:"Grapefruit twist",swap:"honey syrup → simple syrup (loses honey note)",
-      recipe:"2 oz Bourbon\n1 oz Grapefruit Juice\n0.5 oz Simple Syrup (swap for honey syrup)",
-      build:["2 oz Bourbon", "1 oz Grapefruit Juice", "0.5 oz Simple Syrup"]},
-    {n:"Penicillin",glass:"Rocks w/ large cube",garnish:"Lemon peel",swap:"honey syrup → simple syrup (loses honey note); ginger syrup → ginger beer",
-      recipe:"2 oz Blended Scotch\n0.75 oz Lemon Juice\n0.75 oz Simple Syrup (swap for honey syrup)\n0.25 oz Ginger Beer (swap for ginger syrup)\nFloat Lagavulin or Talisker",
-      build:["2 oz Blended Scotch", "0.75 oz Lemon Juice", "0.75 oz Simple Syrup", "0.25 oz Ginger Beer", "Float Lagavulin or Talisker"]},
+    {n:"Bee's Knees",glass:"Coupe",garnish:"Lemon twist",
+      recipe:"2 oz Gin\n0.75 oz Lemon Juice\n0.75 oz Honey Syrup (honey packets + equal hot water)",
+      build:["2 oz Gin", "0.75 oz Lemon Juice", "0.75 oz Honey Syrup"]},
+    {n:"Gold Rush",glass:"Rocks w/ large cube",garnish:"Lemon wheel",
+      recipe:"2 oz Bourbon\n0.75 oz Lemon Juice\n0.75 oz Honey Syrup (honey packets + equal hot water)",
+      build:["2 oz Bourbon", "0.75 oz Lemon Juice", "0.75 oz Honey Syrup"]},
+    {n:"Brown Derby",glass:"Coupe",garnish:"Grapefruit twist",
+      recipe:"2 oz Bourbon\n1 oz Grapefruit Juice\n0.5 oz Honey Syrup (honey packets + equal hot water)",
+      build:["2 oz Bourbon", "1 oz Grapefruit Juice", "0.5 oz Honey Syrup"]},
+    {n:"Penicillin",glass:"Rocks w/ large cube",garnish:"Lemon peel",swap:"ginger syrup → ginger beer",
+      recipe:"2 oz Blended Scotch\n0.75 oz Lemon Juice\n0.75 oz Honey Syrup (honey packets + equal hot water)\n0.25 oz Ginger Beer (swap for ginger syrup)\nFloat Lagavulin or Talisker",
+      build:["2 oz Blended Scotch", "0.75 oz Lemon Juice", "0.75 oz Honey Syrup", "0.25 oz Ginger Beer", "Float Lagavulin or Talisker"]},
     {n:"Clover Club",glass:"Coupe",garnish:"3 raspberries on a pick",swap:"raspberry syrup → muddled raspberries + simple; egg white → skip it — shake hard (no foam)",
       recipe:"1.5 oz Gin\n0.5 oz Dry Vermouth\n0.5 oz Lemon Juice\n0.5 oz Raspberries + Simple Syrup (swap for raspberry syrup)",
       build:["1.5 oz Gin", "0.5 oz Dry Vermouth", "0.5 oz Lemon Juice", "0.5 oz Raspberries + Simple Syrup"]},
-    {n:"Bramble",glass:"Rocks w/ crushed ice",garnish:"Raspberries & lemon wheel",swap:"crème de mûre → Chambord",
+    {n:"Bramble",glass:"Rocks w/ ice",garnish:"Raspberries & lemon wheel",swap:"crème de mûre → Chambord",
       recipe:"2 oz Gin\n0.75 oz Lemon Juice\n0.5 oz Simple Syrup\nFloat Chambord (swap for crème de mûre)",
       build:["2 oz Gin", "0.75 oz Lemon Juice", "0.5 oz Simple Syrup", "Float Chambord"]},
     {n:"Ward Eight",glass:"Coupe",garnish:"Luxardo cherry",
@@ -819,12 +942,9 @@ const DATA = {
     {n:"Trinidad Sour",glass:"Coupe",garnish:"None",
       recipe:"1.5 oz Angostura Bitters\n1 oz Orgeat\n0.75 oz Lemon Juice\n0.5 oz Rye",
       build:["1.5 oz Angostura Bitters", "1 oz Orgeat", "0.75 oz Lemon Juice", "0.5 oz Rye"]},
-    {n:"Whiskey Smash",glass:"Rocks w/ crushed ice",garnish:"Mint sprig & lemon wheel",
+    {n:"Whiskey Smash",glass:"Rocks w/ ice",garnish:"Mint sprig & lemon wheel",
       recipe:"2 oz Bourbon\n0.75 oz Lemon Juice\n0.75 oz Simple Syrup\n6 Mint Leaves",
       build:["2 oz Bourbon", "0.75 oz Lemon Juice", "0.75 oz Simple Syrup", "6 Mint Leaves"]},
-    {n:"Japanese Slipper",glass:"Coupe",garnish:"Honeydew ball or lime wheel",swap:"Confirm Midori is still stocked (not on the new liquor sheet)",
-      recipe:"1 oz Midori\n1 oz Cointreau\n1 oz Lemon Juice",
-      build:["1 oz Midori", "1 oz Cointreau", "1 oz Lemon Juice"]},
     {n:"Siesta",glass:"Coupe",garnish:"Grapefruit twist",
       recipe:"1.5 oz Blanco Tequila\n0.5 oz Campari\n0.75 oz Grapefruit Juice\n0.5 oz Lime Juice\n0.5 oz Simple Syrup",
       build:["1.5 oz Blanco Tequila", "0.5 oz Campari", "0.75 oz Grapefruit Juice", "0.5 oz Lime Juice", "0.5 oz Simple Syrup"]},
@@ -834,7 +954,7 @@ const DATA = {
     {n:"Gin Gin Mule",glass:"Highball",garnish:"Mint sprig",
       recipe:"1.75 oz Gin\n0.75 oz Lime Juice\n0.75 oz Simple Syrup\n6 Mint Leaves\nTop with Ginger Beer",
       build:["1.75 oz Gin", "0.75 oz Lime Juice", "0.75 oz Simple Syrup", "6 Mint Leaves", "Top with Ginger Beer"]},
-    {n:"Mint Julep",glass:"Julep Cup or Rocks w/ crushed ice",garnish:"Big mint bouquet",
+    {n:"Mint Julep",glass:"Rocks w/ ice",garnish:"Big mint bouquet",
       recipe:"2.5 oz Bourbon\n0.5 oz Simple Syrup\n10 Mint Leaves",
       build:["2.5 oz Bourbon", "0.5 oz Simple Syrup", "10 Mint Leaves"]},
     {n:"Americano",glass:"Highball",garnish:"Orange slice",
@@ -852,9 +972,9 @@ const DATA = {
     {n:"Champagne Cocktail",glass:"Flute",garnish:"Lemon twist",
       recipe:"1 Sugar Cube\n3 dashes Angostura Bitters\nTop with Sparkling Wine",
       build:["1 Sugar Cube", "3 dashes Angostura Bitters", "Top with Sparkling Wine"]},
-    {n:"Airmail",glass:"Flute",garnish:"Lime twist",swap:"honey syrup → simple syrup (loses honey note)",
-      recipe:"1.5 oz Aged Rum (Mahina/Koloa Dark)\n0.5 oz Lime Juice\n0.5 oz Simple Syrup (swap for honey syrup)\nTop with Sparkling Wine",
-      build:["1.5 oz Aged Rum (Mahina/Koloa Dark)", "0.5 oz Lime Juice", "0.5 oz Simple Syrup", "Top with Sparkling Wine"]},
+    {n:"Airmail",glass:"Flute",garnish:"Lime twist",
+      recipe:"1.5 oz Aged Rum (Mahina/Koloa Dark)\n0.5 oz Lime Juice\n0.5 oz Honey Syrup (honey packets + equal hot water)\nTop with Sparkling Wine",
+      build:["1.5 oz Aged Rum (Mahina/Koloa Dark)", "0.5 oz Lime Juice", "0.5 oz Honey Syrup", "Top with Sparkling Wine"]},
     {n:"Gin Basil Smash",glass:"Rocks",garnish:"Cucumber wheel",swap:"fresh basil → Duke's basil-cucumber mix",
       recipe:"2 oz Gin\n0.75 oz Lemon Juice\n0.5 oz Simple Syrup\n1 oz Basil-Cucumber Mix (swap for fresh basil)",
       build:["2 oz Gin", "0.75 oz Lemon Juice", "0.5 oz Simple Syrup", "1 oz Basil-Cucumber Mix"]},
@@ -867,6 +987,24 @@ const DATA = {
     {n:"Scotch Sour",glass:"Rocks",garnish:"Lemon wheel & cherry",
       recipe:"2 oz Blended Scotch\n0.75 oz Lemon Juice\n0.75 oz Simple Syrup",
       build:["2 oz Blended Scotch", "0.75 oz Lemon Juice", "0.75 oz Simple Syrup"]},
+    {n:"Brandy Old Fashioned",glass:"Rocks",garnish:"Orange slice & cherry",
+      recipe:"2 oz Brandy (Christian Brothers)\n1 Sugar Cube\n3 dashes Angostura Bitters\nTop with Sprite",
+      build:["2 oz Brandy (Christian Brothers)", "1 Sugar Cube", "3 dashes Angostura Bitters", "Top with Sprite"]},
+    {n:"Brandy Sour",glass:"Rocks",garnish:"Lemon wheel & cherry",
+      recipe:"2 oz Brandy (Christian Brothers)\n0.75 oz Lemon Juice\n0.75 oz Simple Syrup",
+      build:["2 oz Brandy (Christian Brothers)", "0.75 oz Lemon Juice", "0.75 oz Simple Syrup"]},
+    {n:"Brandy Manhattan",glass:"Coupe",garnish:"Luxardo cherry",
+      recipe:"2 oz Brandy (Christian Brothers)\n1 oz Sweet Vermouth\n2 dashes Angostura Bitters",
+      build:["2 oz Brandy (Christian Brothers)", "1 oz Sweet Vermouth", "2 dashes Angostura Bitters"]},
+    {n:"Canchánchara",glass:"Rocks",garnish:"Lime wheel",
+      recipe:"2 oz White Rum\n0.75 oz Lime Juice\n0.75 oz Honey Syrup (honey packets + equal hot water)",
+      build:["2 oz White Rum", "0.75 oz Lime Juice", "0.75 oz Honey Syrup (honey packets + equal hot water)"]},
+    {n:"Jasmine",glass:"Coupe",garnish:"Lemon twist",
+      recipe:"1.5 oz Gin\n0.25 oz Campari\n0.25 oz Cointreau\n0.75 oz Lemon Juice",
+      build:["1.5 oz Gin", "0.25 oz Campari", "0.25 oz Cointreau", "0.75 oz Lemon Juice"]},
+    {n:"Lavender French 75",glass:"Flute",garnish:"Lemon twist",
+      recipe:"1.5 oz Gin\n0.5 oz Lemon Juice\n0.5 oz Monin Lavender Syrup\nTop with Sparkling Wine",
+      build:["1.5 oz Gin", "0.5 oz Lemon Juice", "0.5 oz Monin Lavender Syrup", "Top with Sparkling Wine"]},
   ],
   Standards: [
     {n:"Screwdriver",glass:"Tall Tiki Glass",garnish:"Orange slice",
@@ -893,7 +1031,7 @@ const DATA = {
     {n:"Whiskey Ginger",glass:"Tall Tiki Glass",garnish:"Lemon wedge",
       recipe:"1.25 oz Whiskey\nTop with Ginger Ale",
       build:["1.25 oz Whiskey","Top with Ginger Ale"]},
-    {n:"7 & 7",glass:"Tall Tiki Glass",garnish:"Lime wedge",
+    {n:"7 & 7",swap:"Seagram's 7 isn't stocked — pour Crown Royal (closest Canadian/blended whisky)",glass:"Tall Tiki Glass",garnish:"Lime wedge",
       recipe:"1.25 oz Seagram's 7\nTop with 7UP",
       build:["1.25 oz Seagram's 7","Top with 7UP"]},
     {n:"Greyhound",glass:"Tall Tiki Glass",garnish:"Lime wedge",
@@ -905,7 +1043,7 @@ const DATA = {
     {n:"Madras",glass:"Tall Tiki Glass",garnish:"Lime wedge",
       recipe:"1.25 oz Vodka\n2 oz Cranberry Juice\n2 oz Orange Juice",
       build:["1.25 oz Vodka","2 oz Cranberry Juice","2 oz Orange Juice"]},
-    {n:"Sex on the Beach",glass:"Tall Tiki Glass",garnish:"Orange slice",
+    {n:"Sex on the Beach",special:"peach schnapps — not stocked at Duke's. Closest swap: make it a Madras or Bay Breeze",glass:"Tall Tiki Glass",garnish:"Orange slice",
       recipe:"1.25 oz Vodka\n0.5 oz Peach Schnapps\n2 oz Cranberry Juice\n2 oz Orange Juice",
       build:["1.25 oz Vodka","0.5 oz Peach Schnapps","2 oz Cranberry Juice","2 oz Orange Juice"]},
     {n:"Moscow Mule",glass:"Bucket",garnish:"Lime wedge",
@@ -989,9 +1127,6 @@ const DATA = {
     {n:"French Martini",glass:"Martini Glass",garnish:"Raspberry or lemon twist",
       recipe:"1.5 oz Vodka\n0.5 oz Chambord\n1.5 oz Pineapple Juice",
       build:["1.5 oz Vodka", "0.5 oz Chambord", "1.5 oz Pineapple Juice"]},
-    {n:"Midori Sour",glass:"Highball",garnish:"Lime wheel & cherry",swap:"Confirm Midori is still stocked (not on the new liquor sheet)",
-      recipe:"1.5 oz Midori\n0.5 oz Vodka\n0.5 oz Lemon Juice\n0.5 oz Lime Juice\nTop with Club Soda",
-      build:["1.5 oz Midori", "0.5 oz Vodka", "0.5 oz Lemon Juice", "0.5 oz Lime Juice", "Top with Club Soda"]},
     {n:"Tommy's Margarita",glass:"Rocks",garnish:"Lime wedge (salt rim optional)",swap:"agave syrup → simple syrup",
       recipe:"2 oz Blanco Tequila\n1 oz Lime Juice\n0.5 oz Sweet & Sour Mix (swap for agave syrup)",
       build:["2 oz Blanco Tequila", "1 oz Lime Juice", "0.5 oz Sweet & Sour Mix"]},
@@ -1070,9 +1205,6 @@ const DATA = {
     {n:"AMF",glass:"Highball",garnish:"Lemon wedge",
       recipe:"0.5 oz Vodka\n0.5 oz Gin\n0.5 oz White Rum\n0.5 oz Blanco Tequila\n0.5 oz Blue Curaçao\n0.75 oz Lemon Juice\nTop with Sprite",
       build:["0.5 oz Vodka", "0.5 oz Gin", "0.5 oz White Rum", "0.5 oz Blanco Tequila", "0.5 oz Blue Curaçao", "0.75 oz Lemon Juice", "Top with Sprite"]},
-    {n:"Tokyo Tea",glass:"Highball",garnish:"Lemon wedge",swap:"Confirm Midori is still stocked (not on the new liquor sheet)",
-      recipe:"0.5 oz Vodka\n0.5 oz Gin\n0.5 oz White Rum\n0.5 oz Blanco Tequila\n0.5 oz Midori\n0.75 oz Lemon Juice\nTop with Sprite",
-      build:["0.5 oz Vodka", "0.5 oz Gin", "0.5 oz White Rum", "0.5 oz Blanco Tequila", "0.5 oz Midori", "0.75 oz Lemon Juice", "Top with Sprite"]},
     {n:"John Daly",glass:"Highball",garnish:"Lemon wedge",
       recipe:"1.5 oz Vodka\n3 oz Iced Tea\n3 oz Lemonade",
       build:["1.5 oz Vodka", "3 oz Iced Tea", "3 oz Lemonade"]},
@@ -1136,7 +1268,7 @@ const DATA = {
     {n:"Mexican Coffee",glass:"Coffee Mug",garnish:"Whipped cream",
       recipe:"1 oz Blanco Tequila\n0.5 oz Kahlúa\n4 oz Hot Coffee\nFloat Cream",
       build:["1 oz Blanco Tequila", "0.5 oz Kahlúa", "4 oz Hot Coffee", "Float Cream"]},
-    {n:"Nutty Irishman",glass:"Coffee Mug",garnish:"Whipped cream",swap:"Confirm Frangelico is still stocked (not on the new liquor sheet)",
+    {n:"Nutty Irishman",glass:"Coffee Mug",garnish:"Whipped cream",
       recipe:"1 oz Frangelico\n1 oz Bailey's\n4 oz Hot Coffee",
       build:["1 oz Frangelico", "1 oz Bailey's", "4 oz Hot Coffee"]},
     {n:"Dirty Shirley",glass:"Highball",garnish:"Cherries (lots)",
@@ -1199,9 +1331,9 @@ const DATA = {
     {n:"Jamaican Coffee",glass:"Coffee Mug",garnish:"None",
       recipe:"1 oz Dark Rum\n0.75 oz Kahlúa\n4 oz Hot Coffee\nFloat Cream",
       build:["1 oz Dark Rum", "0.75 oz Kahlúa", "4 oz Hot Coffee", "Float Cream"]},
-    {n:"Hot Toddy",glass:"Coffee Mug",garnish:"Lemon wheel",swap:"honey syrup → simple syrup (loses honey note)",
-      recipe:"2 oz Bourbon\n0.5 oz Lemon Juice\n0.75 oz Simple Syrup (swap for honey syrup)\n4 oz Hot Water",
-      build:["2 oz Bourbon", "0.5 oz Lemon Juice", "0.75 oz Simple Syrup", "4 oz Hot Water"]},
+    {n:"Hot Toddy",glass:"Coffee Mug",garnish:"Lemon wheel",
+      recipe:"2 oz Bourbon\n0.5 oz Lemon Juice\n0.75 oz Honey Syrup (honey packets + equal hot water)\n4 oz Hot Water",
+      build:["2 oz Bourbon", "0.5 oz Lemon Juice", "0.75 oz Honey Syrup", "4 oz Hot Water"]},
     {n:"Wine Spritzer",glass:"Wine Glass",garnish:"Lemon twist",
       recipe:"4 oz White Wine\nTop with Club Soda",
       build:["4 oz White Wine", "Top with Club Soda"]},
@@ -1235,9 +1367,39 @@ const DATA = {
     {n:"Virgin Margarita",glass:"Bucket",garnish:"Salt rim & lime wedge",
       recipe:"3 oz Sweet & Sour Mix\n1 oz Lime Juice\n1 oz Orange Juice — N/A",
       build:["3 oz Sweet & Sour Mix", "1 oz Lime Juice", "1 oz Orange Juice"]},
-    {n:"Basil Cucumber Cooler",glass:"Highball",garnish:"Cucumber wheel",
-      recipe:"2 oz Basil-Cucumber Mix\nTop with Club Soda — N/A",
-      build:["2 oz Basil-Cucumber Mix", "Top with Club Soda"]},
+    {n:"Honey Deuce",glass:"Highball",garnish:"Raspberries on a pick",
+      recipe:"1.5 oz Vodka\n3 oz Lemonade\n0.25 oz Chambord",
+      build:["1.5 oz Vodka", "3 oz Lemonade", "0.25 oz Chambord"]},
+    {n:"Lynchburg Lemonade",glass:"Highball",garnish:"Lemon wheel",
+      recipe:"1.5 oz Jack Daniel's\n0.5 oz Triple Sec\n1 oz Sweet & Sour Mix\nTop with Sprite",
+      build:["1.5 oz Jack Daniel's", "0.5 oz Triple Sec", "1 oz Sweet & Sour Mix", "Top with Sprite"]},
+    {n:"Nutty Russian",glass:"Rocks",garnish:"None",
+      recipe:"1 oz Vodka\n1 oz Frangelico\n1 oz Kahlúa",
+      build:["1 oz Vodka", "1 oz Frangelico", "1 oz Kahlúa"]},
+    {n:"Hazelnut Espresso Martini",glass:"Martini Glass",garnish:"3 coffee beans",
+      recipe:"1.25 oz Vodka\n0.5 oz Frangelico\n0.75 oz Mr Black\n1 oz Cold Brew",
+      build:["1.25 oz Vodka", "0.5 oz Frangelico", "0.75 oz Mr Black", "1 oz Cold Brew"]},
+    {n:"Lavender Margarita",glass:"Bucket",garnish:"Lime wheel",
+      recipe:"2 oz Blanco Tequila\n1 oz Lime Juice\n0.5 oz Triple Sec\n0.5 oz Monin Lavender Syrup",
+      build:["2 oz Blanco Tequila", "1 oz Lime Juice", "0.5 oz Triple Sec", "0.5 oz Monin Lavender Syrup"]},
+    {n:"Frosé",glass:"Wine Glass",garnish:"Strawberry",
+      recipe:"4 oz Rosé Wine\n1 oz Vodka\n1 oz Strawberry Purée\n0.5 oz Simple Syrup\n0.5 oz Lemon Juice",
+      build:["4 oz Rosé Wine", "1 oz Vodka", "1 oz Strawberry Purée", "0.5 oz Simple Syrup", "0.5 oz Lemon Juice"]},
+    {n:"POG Mimosa",glass:"Flute",garnish:"Orange twist",
+      recipe:"3 oz Sparkling Wine\n2 oz PPOG Juice",
+      build:["3 oz Sparkling Wine", "2 oz PPOG Juice"]},
+    {n:"Yuzu Sake Spritz",glass:"Wine Glass",garnish:"Lemon wheel",
+      recipe:"2 oz Joto Yuzu Sake\n2 oz Sparkling Wine\n1 oz Club Soda",
+      build:["2 oz Joto Yuzu Sake", "2 oz Sparkling Wine", "1 oz Club Soda"]},
+    {n:"Malibu Sunset",glass:"Hurricane",garnish:"Orange slice & cherry",
+      recipe:"1.5 oz Malibu Rum\n3 oz Orange Juice\n1 oz Pineapple Juice\n0.5 oz Grenadine",
+      build:["1.5 oz Malibu Rum", "3 oz Orange Juice", "1 oz Pineapple Juice", "0.5 oz Grenadine"]},
+    {n:"Malibu & Pineapple",glass:"Highball",garnish:"Pineapple wedge",
+      recipe:"2 oz Malibu Rum\nTop with Pineapple Juice",
+      build:["2 oz Malibu Rum", "Top with Pineapple Juice"]},
+    {n:"Fernet & Ginger",glass:"Highball",garnish:"Lime wedge",
+      recipe:"1.5 oz Fernet-Branca\nTop with Ginger Ale",
+      build:["1.5 oz Fernet-Branca", "Top with Ginger Ale"]},
   ],
   Shots: [
     {n:"Kamikaze",glass:"Shot Glass",garnish:"None",
@@ -1252,7 +1414,7 @@ const DATA = {
     {n:"Baby Guinness",glass:"Shot Glass",garnish:"None",
       recipe:"0.75 oz Kahl\u00faa\n0.25 oz Bailey's (float)",
       build:["0.75 oz Kahl\u00faa","0.25 oz Bailey's"]},
-    {n:"Green Tea Shot",glass:"Shot Glass",garnish:"None",
+    {n:"Green Tea Shot",special:"peach schnapps — not stocked at Duke's. Closest swap: Jameson, St-Germain, lemon & simple, splash of Sprite (call it a Duke's Green Tea)",glass:"Shot Glass",garnish:"None",
       recipe:"0.5 oz Jameson\n0.5 oz Peach Schnapps\n0.5 oz Lemon Juice\n0.25 oz Simple Syrup\nSplash of Sprite",
       build:["0.5 oz Jameson","0.5 oz Peach Schnapps","0.5 oz Lemon Juice","0.25 oz Simple Syrup","Splash of Sprite"]},
     {n:"Chartreuse Shot",glass:"Shot Glass",garnish:"None",
@@ -1267,9 +1429,6 @@ const DATA = {
     {n:"Mind Eraser",glass:"Rocks",garnish:"Straw",
       recipe:"1 oz Vodka\n1 oz Kahlúa\nTop with Club Soda",
       build:["1 oz Vodka", "1 oz Kahlúa", "Top with Club Soda"]},
-    {n:"Sambuca con la Mosca",glass:"Cordial Glass",garnish:"3 coffee beans",swap:"Confirm Sambuca is still stocked (not on the new liquor sheet)",
-      recipe:"1.5 oz Sambuca",
-      build:["1.5 oz Sambuca"]},
     {n:"Tequila Shot",glass:"Shot Glass",garnish:"Salt & lime wedge on the side",
       recipe:"1.5 oz Blanco Tequila",
       build:["1.5 oz Blanco Tequila"]},
@@ -1291,25 +1450,13 @@ const DATA = {
     {n:"Mudslide Shot",glass:"Shot Glass",garnish:"None",
       recipe:"0.5 oz Vodka\n0.5 oz Kahlúa\n0.5 oz Bailey's",
       build:["0.5 oz Vodka", "0.5 oz Kahlúa", "0.5 oz Bailey's"]},
-    {n:"Slippery Nipple",glass:"Shot Glass",garnish:"None",swap:"Confirm Sambuca is still stocked (not on the new liquor sheet)",
-      recipe:"0.75 oz Sambuca\n0.75 oz Bailey's",
-      build:["0.75 oz Sambuca", "0.75 oz Bailey's"]},
     {n:"Cement Mixer",glass:"Shot Glass",garnish:"None",
       recipe:"1 oz Bailey's\n0.25 oz Lime Juice",
       build:["1 oz Bailey's", "0.25 oz Lime Juice"]},
-    {n:"Melon Ball Shot",glass:"Shot Glass",garnish:"None",swap:"Confirm Midori is still stocked (not on the new liquor sheet)",
-      recipe:"0.5 oz Vodka\n0.5 oz Midori\n1 oz Pineapple Juice",
-      build:["0.5 oz Vodka", "0.5 oz Midori", "1 oz Pineapple Juice"]},
-    {n:"Mexican Flag",glass:"Shot Glass",garnish:"None",swap:"Confirm Midori is still stocked (not on the new liquor sheet)",
-      recipe:"0.5 oz Grenadine\n0.5 oz Midori\n0.5 oz Blanco Tequila",
-      build:["0.5 oz Grenadine", "0.5 oz Midori", "0.5 oz Blanco Tequila"]},
-    {n:"Scooby Snack",glass:"Shot Glass",garnish:"None",swap:"Confirm Midori is still stocked (not on the new liquor sheet)",
-      recipe:"0.5 oz Midori\n0.5 oz Malibu Rum\n1 oz Pineapple Juice\n0.5 oz Cream",
-      build:["0.5 oz Midori", "0.5 oz Malibu Rum", "1 oz Pineapple Juice", "0.5 oz Cream"]},
-    {n:"Chocolate Cake Shot",glass:"Shot Glass",garnish:"Sugared lemon wedge",swap:"citrus vodka → regular vodka (+ a little extra lemon) · Confirm Frangelico is still stocked (not on the new liquor sheet)",
+    {n:"Chocolate Cake Shot",glass:"Shot Glass",garnish:"Sugared lemon wedge",swap:"citrus vodka → regular vodka (+ a little extra lemon)",
       recipe:"0.75 oz Vodka (swap for citrus vodka)\n0.75 oz Frangelico",
       build:["0.75 oz Vodka", "0.75 oz Frangelico"]},
-    {n:"PB&J Shot",glass:"Shot Glass",garnish:"None",swap:"Confirm Frangelico is still stocked (not on the new liquor sheet)",
+    {n:"PB&J Shot",glass:"Shot Glass",garnish:"None",
       recipe:"0.75 oz Frangelico\n0.75 oz Chambord",
       build:["0.75 oz Frangelico", "0.75 oz Chambord"]},
     {n:"Lunchbox",glass:"Pint Glass + Shot Glass",garnish:"None",
@@ -1324,12 +1471,33 @@ const DATA = {
     {n:"Pineapple Upside-Down Shot",glass:"Shot Glass",garnish:"Cherry",swap:"vanilla vodka → regular vodka (loses the vanilla)",
       recipe:"0.75 oz Vodka (swap for vanilla vodka)\n0.75 oz Pineapple Juice\nSplash of Grenadine",
       build:["0.75 oz Vodka", "0.75 oz Pineapple Juice", "Splash of Grenadine"]},
-    {n:"Liquid Marijuana",glass:"Rocks (short)",garnish:"None",swap:"Confirm Midori is still stocked (not on the new liquor sheet)",
-      recipe:"0.5 oz Captain Morgan\n0.5 oz Malibu Rum\n0.5 oz Midori\n0.5 oz Blue Curaçao\n0.5 oz Pineapple Juice\n0.5 oz Sweet & Sour Mix",
-      build:["0.5 oz Captain Morgan", "0.5 oz Malibu Rum", "0.5 oz Midori", "0.5 oz Blue Curaçao", "0.5 oz Pineapple Juice", "0.5 oz Sweet & Sour Mix"]},
     {n:"Tequila Sunrise Shot",glass:"Shot Glass",garnish:"None",
       recipe:"1 oz Blanco Tequila\n0.5 oz Orange Juice\nSplash of Grenadine",
       build:["1 oz Blanco Tequila", "0.5 oz Orange Juice", "Splash of Grenadine"]},
+    {n:"Green Tea Shot (St-Germain)",glass:"Shot Glass",garnish:"None",
+      recipe:"0.5 oz Irish Whiskey\n0.5 oz St-Germain\n0.5 oz Sweet & Sour Mix\nSplash of Sprite",
+      build:["0.5 oz Irish Whiskey", "0.5 oz St-Germain", "0.5 oz Sweet & Sour Mix", "Splash of Sprite"]},
+    {n:"White Tea Shot (St-Germain)",glass:"Shot Glass",garnish:"None",
+      recipe:"0.5 oz Vodka\n0.5 oz St-Germain\n0.5 oz Sweet & Sour Mix\nSplash of Sprite",
+      build:["0.5 oz Vodka", "0.5 oz St-Germain", "0.5 oz Sweet & Sour Mix", "Splash of Sprite"]},
+    {n:"Margarita Shot",glass:"Shot Glass",garnish:"Salt rim & lime",
+      recipe:"1 oz Blanco Tequila\n0.25 oz Triple Sec\n0.5 oz Lime Juice",
+      build:["1 oz Blanco Tequila", "0.25 oz Triple Sec", "0.5 oz Lime Juice"]},
+    {n:"Spicy Cucumber Shot",glass:"Shot Glass",garnish:"Tajín rim",
+      recipe:"1 oz Blanco Tequila\n0.75 oz Spicy Cucumber Mix",
+      build:["1 oz Blanco Tequila", "0.75 oz Spicy Cucumber Mix"]},
+    {n:"Paloma Shot",glass:"Shot Glass",garnish:"Salt rim",
+      recipe:"1 oz Blanco Tequila\n0.5 oz Grapefruit Juice\n0.25 oz Lime Juice",
+      build:["1 oz Blanco Tequila", "0.5 oz Grapefruit Juice", "0.25 oz Lime Juice"]},
+    {n:"Mezcal Shot (Oaxacan Style)",glass:"Copita or Shot Glass",garnish:"Orange slice with Tajín",
+      recipe:"1.5 oz Mezcal",
+      build:["1.5 oz Mezcal"]},
+    {n:"B-51",glass:"Shot Glass",garnish:"None",
+      recipe:"0.5 oz Kahlúa\n0.5 oz Bailey's\n0.5 oz Frangelico",
+      build:["0.5 oz Kahlúa", "0.5 oz Bailey's", "0.5 oz Frangelico"]},
+    {n:"Raspberry Lemon Drop Shot",glass:"Shot Glass",garnish:"Sugar rim",swap:"citrus vodka → regular vodka (+ a little extra lemon)",
+      recipe:"1 oz Vodka (swap for citrus vodka)\n0.25 oz Chambord\n0.5 oz Lemon Juice\n0.25 oz Simple Syrup",
+      build:["1 oz Vodka", "0.25 oz Chambord", "0.5 oz Lemon Juice", "0.25 oz Simple Syrup"]},
   ],
   "Liquor Prices": [
     {n:"Jim Beam",price:"$10",cat:"Bourbon (well)"},
@@ -1342,7 +1510,6 @@ const DATA = {
     {n:"Johnnie Walker Black",price:"$14",cat:"Blended Scotch"},
     {n:"Johnnie Walker Blue",price:"$40",cat:"Blended Scotch"},
     {n:"Macallan 12",price:"$17",cat:"Single Malt Scotch"},
-    {n:"Oban 14",price:"$18",cat:"Single Malt Scotch"},
     {n:"Lagavulin 16",price:"$24",cat:"Single Malt Scotch"},
     {n:"Macallan 18",price:"$45",cat:"Single Malt Scotch"},
     {n:"Crown Royal",price:"$14",cat:"Canadian Whisky"},
@@ -1392,14 +1559,11 @@ const DATA = {
     {n:"Frangelico",price:"$12",cat:"Cordial"},
     {n:"Grand Marnier",price:"$14",cat:"Cordial"},
     {n:"Kahlúa",price:"$12",cat:"Cordial"},
-    {n:"Midori",price:"$12",cat:"Cordial"},
-    {n:"Sambuca",price:"$12",cat:"Cordial"},
     {n:"St. Germain",price:"$14",cat:"Cordial"},
-    {n:"Tuaca",price:"$12",cat:"Cordial"},
     {n:"Meili",price:"",cat:"Vodka"},
     {n:"Luna Nueva",price:"",cat:"Tequila"},
     {n:"Talisker 10",price:"",cat:"Single Malt Scotch"},
-    {n:"Duke's Lei'd Back",price:"",cat:"Whiskey"},
+    {n:"Duke's Lei'd Back",price:"",cat:"Bourbon (Maker's Mark made for Duke's)"},
     {n:"Triple Sec",price:"",cat:"Cordial"},
     {n:"Blue Cura\u00e7ao",price:"",cat:"Cordial"},
     {n:"Orange Cura\u00e7ao",price:"",cat:"Cordial"},
@@ -1411,31 +1575,71 @@ const DATA = {
     {n:"Monin Lavender",price:"",cat:"Syrup"},
   ],
   "Beer & Wine": [
-    {n:"Poema Cava",cat:"White Wine",region:"Cava, Spain",notes:"Granny Smith apple, fresh, clean"},
-    {n:"Mohua SB",cat:"White Wine",region:"Marlborough, NZ",notes:"Lime, passionfruit, grapefruit"},
-    {n:"St Supéry",cat:"White Wine",region:"Napa Valley, CA",notes:"Lime, grapefruit, lemon crème, hint of anise"},
-    {n:"La Fiera Pinot Grigio",cat:"White Wine",region:"Della Venezia, Italy",notes:"Green apple, ripe peach, minerality"},
-    {n:"Foxen Chenin Blanc",cat:"White Wine",region:"Santa Maria Valley, CA",notes:"Lemon zest, green apple, pear, melon rind"},
-    {n:"Chamisal Chardonnay",cat:"White Wine",region:"San Luis Obispo, CA",notes:"Lemon zest, honeysuckle, white peach, green apple"},
-    {n:"Chanin Chardonnay",cat:"White Wine",region:"Santa Barbara, CA",notes:"Apple, pear, vanilla, butter"},
-    {n:"Mont Gravet Rosé",cat:"Rosé",region:"Pays d'Oc, France",notes:"Raspberry, strawberry, clean, bright acid"},
-    {n:"Clos Julien PN",cat:"Red Wine",region:"Sonoma Coast, CA",notes:"Cranberry, raspberry, cherry pie"},
-    {n:"Love You Bunches Sangiovese",cat:"Red Wine",region:"Santa Barbara, CA",notes:"Cherries, berries, ruby red grapefruit"},
-    {n:"Cape D'Or Cab",cat:"Red Wine",region:"South Africa",notes:"Dark fruit, spices, licorice"},
-    {n:"Obsidian Cab",cat:"Red Wine",region:"Red Hills Lake County, CA",notes:"Blackberry, cherry, cinnamon"},
-    {n:"Mallea Red Blend",cat:"Red Wine",region:"Santa Barbara, CA",notes:"Wild strawberry, black pepper, spring florals"},
-    {n:"Michelob Ultra",cat:"Draft Beer",region:"St Louis, MO",notes:"Subtle fruity notes, crisp, light, clean"},
-    {n:"Estrella Jalisco",cat:"Draft Beer",region:"Jalisco, Mexico",notes:"Subtle corn, lime, crisp"},
-    {n:"Rancho West Lager",cat:"Draft Beer",region:"Malibu, CA",notes:"Light, crisp, refreshing"},
-    {n:"Duke's Blonde",cat:"Draft Beer",region:"Escondido, CA",notes:"Crisp, light malt, refreshing"},
-    {n:"Big Rock Amber",cat:"Draft Beer",region:"Malibu, CA",notes:"Malty, caramel, honey, chocolate"},
-    {n:"Madewest Hazy IPA",cat:"Draft Beer",region:"Ventura, CA",notes:"Hoppy, peaches, mango"},
-    {n:"Big Swell IPA",cat:"Draft Beer",region:"Maui, HI",notes:"Tropical, piney, citrus"},
-    {n:"Stone Delicious IPA",cat:"Draft Beer",region:"Escondido, CA",notes:"Hoppy, citrus, lemongrass"},
-    {n:"Austin Eastciders Pineapple",cat:"Canned",region:"Austin, TX",notes:"Tropical, pineapple, apple, semi-sweet"},
-    {n:"Ashland Hard Seltzer",cat:"Canned",region:"Cardiff, CA",notes:"Blackberry lemonade"},
-    {n:"Junshine Kombucha",cat:"Canned",region:"San Diego, CA",notes:"Passionfruit, orange, guava"},
-    {n:"Upside Dawn N/A Blonde Ale",cat:"Canned",region:"San Diego, CA",notes:"Floral, light-bodied, earthy"},
+    {n:"Poema",cat:"Sparkling · Glass",region:"Cava, Spain",notes:"Brut — Granny Smith apple, fresh, clean",price:"$13 / $19.5 / $50"},
+    {n:"La Fiera",cat:"White · Glass",region:"Della Venezia, Italy",notes:"Pinot grigio — Green apple, ripe peach, minerality",price:"$13 / $19.5 / $50"},
+    {n:"Mohua",cat:"White · Glass",region:"Marlborough, NZ",notes:"Sauvignon blanc — Lime, passionfruit, grapefruit",price:"$14 / $21 / $54"},
+    {n:"St. Supéry",cat:"White · Glass",region:"Napa Valley, CA",notes:"Sauvignon blanc — Lime, grapefruit, lemon crème, hint of anise",price:"$16 / $24 / $62"},
+    {n:"Lieu Dit 'Blanc de Mer'",cat:"White · Glass",region:"Santa Barbara County, CA",notes:"White blend",price:"$15 / $22.5 / $58"},
+    {n:"Chamisal",cat:"White · Glass",region:"San Luis Obispo Coast, CA",notes:"Chardonnay — Lemon zest, honeysuckle, white peach, green apple",price:"$14 / $21 / $54"},
+    {n:"Chanin",cat:"White · Glass",region:"Los Alamos Vyd, SB County, CA",notes:"Chardonnay — Apple, pear, vanilla, butter",price:"$17 / $25.5 / $66"},
+    {n:"Mont Gravet",cat:"Rosé · Glass",region:"Pays d'Oc, France",notes:"Rosé of cinsault — Raspberry, strawberry, clean, bright acid",price:"$13 / $19.5 / $50"},
+    {n:"Stolpman 'Love You Bunches'",cat:"Red · Glass",region:"SB County, CA",notes:"Sangiovese — served chilled — Cherries, berries, ruby red grapefruit",price:"$14 / $21 / $54"},
+    {n:"Clos Julien",cat:"Red · Glass",region:"Sonoma Coast, CA",notes:"Pinot noir — Cranberry, raspberry, cherry pie",price:"$16 / $24 / $62"},
+    {n:"Cape D'Or",cat:"Red · Glass",region:"South Africa",notes:"Cabernet sauvignon — Dark fruit, spices, licorice",price:"$14 / $21 / $54"},
+    {n:"Obsidian",cat:"Red · Glass",region:"Red Hills Lake County, CA",notes:"Cabernet sauvignon — Blackberry, cherry, cinnamon",price:"$18 / $27 / $70"},
+    {n:"Mallea",cat:"Red · Glass",region:"Santa Barbara County, CA",notes:"Red rhône blend — Wild strawberry, black pepper, spring florals",price:"$15 / $22.5 / $58"},
+    {n:"Sommariva",cat:"Sparkling · Bottle",region:"Italy",notes:"Prosecco",price:"$52"},
+    {n:"Cruse Wine Co.",cat:"Sparkling · Bottle",region:"California",notes:"Pétillant naturel",price:"$68"},
+    {n:"Doyard 'Vendémiaire'",cat:"Sparkling · Bottle",region:"Champagne, France",notes:"Blanc de blancs brut",price:"$125"},
+    {n:"Krug 'Grande Cuvée'",cat:"Sparkling · Bottle",region:"Champagne, France",notes:"Brut",price:"$299"},
+    {n:"Storm (Sauvignon Blanc)",cat:"White · Bottle",region:"Santa Barbara County, CA",notes:"Sauvignon blanc",price:"$52"},
+    {n:"Merry Edwards",cat:"White · Bottle",region:"Russian River Valley, CA",notes:"Sauvignon blanc",price:"$72"},
+    {n:"Hippolyte Reverdy",cat:"White · Bottle",region:"Sancerre, France",notes:"Sauvignon blanc",price:"$78"},
+    {n:"Reeve",cat:"White · Bottle",region:"Sonoma County, CA",notes:"Vermentino",price:"$62"},
+    {n:"Âmevive",cat:"White · Bottle",region:"Alisos Canyon, CA",notes:"Albariño",price:"$64"},
+    {n:"Foxen",cat:"White · Bottle",region:"Santa Barbara County, CA",notes:"Chenin blanc",price:"$62"},
+    {n:"Tablas Creek 'Patelin'",cat:"White · Bottle",region:"Paso Robles, CA",notes:"White blend",price:"$52"},
+    {n:"Ernest Vineyards",cat:"White · Bottle",region:"Sonoma County, CA",notes:"Chardonnay",price:"$68"},
+    {n:"Domaine Frantz Chagnoleau 'Pastoral'",cat:"White · Bottle",region:"Pouilly-Fuissé, France",notes:"Chardonnay",price:"$80"},
+    {n:"The Hilt 'Estate'",cat:"White · Bottle",region:"Sta. Rita Hills, CA",notes:"Chardonnay",price:"$82"},
+    {n:"Rombauer",cat:"White · Bottle",region:"Carneros, CA",notes:"Chardonnay",price:"$88"},
+    {n:"Tyler (Chardonnay)",cat:"White · Bottle",region:"La Rinconada Vyd, Sta. Rita Hills, CA",notes:"Chardonnay",price:"$105"},
+    {n:"Dumol",cat:"White · Bottle",region:"Heintz Vyd, Sonoma Coast, CA",notes:"Chardonnay",price:"$125"},
+    {n:"Jolie-Laide",cat:"White · Bottle",region:"Suisun Valley, CA",notes:"Skin-contact pinot gris",price:"$58"},
+    {n:"Matthiasson",cat:"Rosé · Bottle",region:"California",notes:"Rosé",price:"$56"},
+    {n:"Storm (Pinot Noir)",cat:"Red · Bottle",region:"Santa Barbara County, CA",notes:"Pinot noir",price:"$62"},
+    {n:"Purple Hands",cat:"Red · Bottle",region:"Willamette Valley, OR",notes:"Pinot noir",price:"$66"},
+    {n:"Trail Marker Wine Co.",cat:"Red · Bottle",region:"Saveria Vyd, Santa Cruz Mtns, CA",notes:"Pinot noir",price:"$84"},
+    {n:"Mongeard-Mugneret 'Les Dames Huguettes'",cat:"Red · Bottle",region:"Hautes Côtes de Nuits, France",notes:"Pinot noir",price:"$92"},
+    {n:"Cobb",cat:"Red · Bottle",region:"Sonoma Coast, CA",notes:"Pinot noir",price:"$99"},
+    {n:"Anthill Farms",cat:"Red · Bottle",region:"Comptche Ridge Vyd, Mendocino, CA",notes:"Pinot noir",price:"$105"},
+    {n:"Tyler (Pinot Noir)",cat:"Red · Bottle",region:"Fiddlestix Vyd, Sta. Rita Hills, CA",notes:"Pinot noir",price:"$125"},
+    {n:"Sandlands",cat:"Red · Bottle",region:"Sonoma Coast, CA",notes:"Trousseau noir",price:"$78"},
+    {n:"Jean Foillard",cat:"Red · Bottle",region:"Beaujolais-Villages, France",notes:"Gamay noir",price:"$54"},
+    {n:"Slamdance Koöperatieve",cat:"Red · Bottle",region:"California",notes:"Red table wine",price:"$68"},
+    {n:"Giornata",cat:"Red · Bottle",region:"Paso Robles, CA",notes:"Barbera",price:"$56"},
+    {n:"Alamati",cat:"Red · Bottle",region:"Santa Barbara County, CA",notes:"Cabernet franc",price:"$58"},
+    {n:"Zuccardi 'Polígonos'",cat:"Red · Bottle",region:"Uco Valley, Argentina",notes:"Malbec",price:"$56"},
+    {n:"Jonata 'Todos'",cat:"Red · Bottle",region:"Ballard Canyon, CA",notes:"Red blend",price:"$85"},
+    {n:"The Ojai Vineyard 'Clima Frio'",cat:"Red · Bottle",region:"Santa Barbara County, CA",notes:"Syrah",price:"$62"},
+    {n:"Dunites 'Ode'",cat:"Red · Bottle",region:"San Luis Obispo Coast, CA",notes:"Syrah",price:"$82"},
+    {n:"Alain Graillot",cat:"Red · Bottle",region:"Crozes-Hermitage, France",notes:"Syrah",price:"$92"},
+    {n:"Ad Ripa",cat:"Red · Bottle",region:"Happy Canyon of Santa Barbara, CA",notes:"Cabernet sauvignon",price:"$78"},
+    {n:"Silver Oak",cat:"Red · Bottle",region:"Alexander Valley, CA",notes:"Cabernet sauvignon",price:"$125"},
+    {n:"Duke's Blonde",cat:"Draft Beer",region:"Stone Brewing · Escondido, CA",notes:"5% abv — Crisp, light malt, refreshing",price:"$8 / $11"},
+    {n:"Michelob Ultra",cat:"Draft Beer",region:"Michelob Brewing · St. Louis, MO",notes:"4.2% abv — Subtle fruity notes, crisp, light, clean",price:"$7 / $10"},
+    {n:"Estrella Jalisco",cat:"Draft Beer",region:"Grupo Modelo · Jalisco, Mexico",notes:"4.5% abv — Subtle corn, lime, crisp",price:"$9 / $12"},
+    {n:"Premium Lager",cat:"Draft Beer",region:"Rancho West · Malibu, CA",notes:"4.5% abv · organic — Light, crisp, refreshing",price:"$10 / $13"},
+    {n:"Big Rock Amber",cat:"Draft Beer",region:"Malibu Brewing Co. · Malibu, CA",notes:"5.9% abv · gluten reduced — Malty, caramel, honey, chocolate",price:"$9 / $12"},
+    {n:"Hazy IPA",cat:"Draft Beer",region:"Madewest Brewing · Ventura, CA",notes:"7% abv — Hoppy, peaches, mango",price:"$10 / $13"},
+    {n:"Big Swell IPA",cat:"Draft Beer",region:"Maui Brewing Co. · Maui, HI",notes:"6.8% abv — Tropical, piney, citrus",price:"$10 / $13"},
+    {n:"Stone Delicious IPA",cat:"Draft Beer",region:"Stone Brewing · Escondido, CA",notes:"7.7% abv · gluten reduced — Hoppy, citrus, lemongrass",price:"$10 / $13"},
+    {n:"Ashland Hard Seltzer",cat:"Seltzer / Cider / Kombucha",region:"Ashland",notes:"5% abv · organic & gluten free — Seasonal flavors",price:"$8"},
+    {n:"Pineapple Cider",cat:"Seltzer / Cider / Kombucha",region:"2 Towns",notes:"5% abv · gluten free — Tropical, pineapple, apple, semi-sweet",price:"$9"},
+    {n:"Juneshine",cat:"Seltzer / Cider / Kombucha",region:"Juneshine",notes:"Hard kombucha · seasonal flavors · 6% abv",price:"$9"},
+    {n:"Mexican Lager (N/A)",cat:"Zero Proof",region:"Capacity Brewing · San Clemente, CA",notes:"<0.5% abv · non-alcoholic & gluten reduced",price:"$8"},
+    {n:"Boylan's Root Beer",cat:"Zero Proof",region:"Boylan's",notes:"12 fl oz",price:"$5"},
+    {n:"Groundwork Organic Cold Brew",cat:"Zero Proof",region:"Groundwork",notes:"10.1 fl oz",price:"$10"},
   ]
 };
 const METHODS={
@@ -1446,11 +1650,16 @@ const METHODS={
   "Lavender Yuzu Lemonade":"Build vodka, sake, lavender, and lemon over ice. Top with club soda and stir gently. Garnish.",
   "Lychee Martini":"Shake all with ice and strain into a chilled coupe. Garnish.",
   "Hawaiian Mule":"Build vodka, lime, and pineapple over ice. Top with ginger beer and stir. Garnish.",
-  "Duke's Old Fashioned":"Stir all with ice until chilled, then strain over a large ice cube. Garnish.",
-  "Duke's Tiki Old Fashioned":"Stir all with ice until chilled, then strain over a large ice cube. Garnish.",
   "Spicy Cucumber Margarita":"Shake all with ice, then strain over fresh ice into a Tajín-rimmed glass. Garnish.",
-  "PPOG Slushie w/ Tito's":"Fill glass with equal parts fresh PPOG and PPOG slushie mix. Pour the spirit over the top. Garnish.",
+  "POG Cocktail":"Fill glass with equal parts fresh PPOG and PPOG slushie mix. Pour the spirit over the top. Garnish.",
   "Volcano (Virgin Lava Flow)":"Blend Coco Lopez and pineapple with ice. Pour strawberry purée into the bottom of the glass, then the blended mix over. Garnish.",
+  "King Tide Spritz":"Fill a wine glass with ice. Add Blue Curaçao, yuzu sake, lime and bitters, then pour in the Cava and soda — they mix it for you, so give just one gentle lift with the spoon to keep the bubbles. It pours a clear ocean blue. Garnish with a lime wheel and an orange twist.",
+  "Midnight Swell":"Shake everything very hard with ice (the Coco Lopez builds a creamy foam), double-strain into a chilled coupe and float 3 coffee beans on top.",
+  "Las Flores":"Line a tall tiki glass with a cucumber ribbon and fill with ice. Shake Hendrick's, yuzu sake, lychee and lime with ice, strain into the glass, top with soda and give one gentle stir. Garnish with a lime wheel.",
+  "Lava Rock":"Half-rim a short tiki mug with Tajín and fill with fresh ice. Shake mezcal, PPOG, lime and orgeat hard with ice, strain over the fresh ice, then dash the Angostura onto the top cubes so it runs down them like lava over rock. Garnish.",
+  "South Swell Margarita":"Duke's Cadillac: salt-rim a tall tiki glass. Shake tequila, sweet & sour and triple sec with ice, strain over fresh ice into the glass, then float the Grand Marnier on top. Garnish.",
+  "Lei'd Back Old Fashioned":"Stir with ice until chilled, strain over a large cube, express the orange peel and garnish with a black cherry.",
+  "Basil Cucumber Refresher":"Build the basil-cucumber mix and fresh lime over ice, top with soda and stir. Garnish.",
   "Raspberry Fizz":"Muddle raspberries into the mint mix, build over ice, then top with club soda and Sprite. Garnish.",
   "PPOG Slushie Virgin":"Serve fresh PPOG juice over ice (or frozen). Garnish.",
   // Tiki
@@ -1461,7 +1670,7 @@ const METHODS={
   "Painkiller":"Shake all with ice, then pour into a tiki glass. Garnish (grate nutmeg on top).",
   "Rum Runner":"Shake all with ice, then strain over fresh ice. Garnish.",
   "Scorpion":"Shake all with ice, then strain over fresh ice into a tiki glass. Garnish.",
-  "Trader Vic's Mai Tai":"Shake light rum, orgeat, and lime with ice; pour over crushed ice. Float dark rum on top. Garnish.",
+  "Trader Vic's Mai Tai":"Shake light rum, orgeat, and lime with ice; pour over fresh ice. Float dark rum on top. Garnish.",
   // Classics
   "Manhattan":"Stir with ice until chilled, then strain into a chilled martini glass. Garnish.",
   "Martinez":"Stir with ice until chilled, then strain into a chilled martini glass. Garnish.",
@@ -1526,7 +1735,6 @@ const METHODS={
   "Aperol Spritz":"Build over ice — prosecco, then Aperol, then a splash of soda. Stir gently. Garnish.",
   "Mimosa":"Pour orange juice into a flute, then top gently with sparkling wine. Garnish.",
   "Hugo Spritz":"Build over ice — St-Germain, then prosecco, then top with soda. Gently slap the mint and drop it in, stir once. Garnish.",
-  "Pink Purr Baby":"Dry-shake everything hard with no ice to build foam, then shake again with ice and fine-strain into a chilled coupe. Garnish.",
   // Added: everything Duke's can make
   "Perfect Manhattan":"Stir with ice until well chilled, then strain into a chilled coupe. Garnish.",
   "Black Manhattan":"Stir with ice until well chilled, then strain into a chilled coupe. Garnish.",
@@ -1561,16 +1769,15 @@ const METHODS={
   "Brown Derby":"Shake with ice, then strain into a chilled coupe. Garnish.",
   "Penicillin":"Shake everything but the Islay Scotch with ice, strain over a large cube, then float the Islay Scotch on top. Garnish.",
   "Clover Club":"Muddle the raspberries in the shaker, add the rest, shake hard with ice and double-strain into a chilled coupe. Garnish.",
-  "Bramble":"Shake gin, lemon and simple with ice, strain over crushed ice, then drizzle the Chambord over the top so it bleeds down. Garnish.",
+  "Bramble":"Shake gin, lemon and simple with ice, strain over fresh ice, then drizzle the Chambord over the top so it bleeds down. Garnish.",
   "Ward Eight":"Shake with ice, then strain into a chilled coupe. Garnish.",
   "Scofflaw":"Shake with ice, then strain into a chilled coupe. Garnish.",
   "Trinidad Sour":"Shake hard with ice and double-strain into a chilled coupe. (Yes — 1.5 oz of Angostura is correct.)",
-  "Whiskey Smash":"Muddle the mint (and a lemon wedge) in the shaker, add the rest, shake with ice and double-strain over crushed ice. Garnish.",
-  "Japanese Slipper":"Shake with ice, then strain into a chilled coupe. Garnish.",
+  "Whiskey Smash":"Muddle the mint (and a lemon wedge) in the shaker, add the rest, shake with ice and double-strain over fresh ice. Garnish.",
   "Siesta":"Shake with ice, then strain into a chilled coupe. Garnish.",
   "El Diablo":"Build tequila, lime and ginger beer over ice, then drizzle the Chambord over the top. Garnish.",
   "Gin Gin Mule":"Gently muddle the mint, add gin, lime and simple, shake with ice, strain over fresh ice and top with ginger beer. Garnish.",
-  "Mint Julep":"Gently press the mint with the simple, add bourbon, pack with crushed ice and swizzle until frosty. Top with more crushed ice. Garnish.",
+  "Mint Julep":"Gently press the mint with the simple in a rocks glass, add bourbon and fill with ice, then stir well until the glass is cold. Top with more ice and a big mint bouquet. (No crushed ice at Duke's — stir longer to chill and dilute.)",
   "Americano":"Build over ice, top with the bubbles/mixer last, and stir gently. Garnish.",
   "Old Cuban":"Gently muddle the mint, add rum, lime, simple and bitters, shake with ice, double-strain into a coupe and top with sparkling wine. Garnish.",
   "Negroni Sbagliato":"Build Campari and sweet vermouth over ice, top with sparkling wine and stir gently. Garnish.",
@@ -1585,7 +1792,6 @@ const METHODS={
   "Strawberry Daiquiri":"Blend with ice until smooth (or shake and strain up). Garnish.",
   "Vodka Gimlet":"Shake with ice, then strain into a chilled coupe. Garnish.",
   "French Martini":"Shake hard with ice (for foam), strain into a chilled martini glass. Garnish.",
-  "Midori Sour":"Shake everything but the soda with ice, strain over fresh ice and top with soda. Garnish.",
   "Tommy's Margarita":"Shake with ice, then strain over fresh ice. Garnish.",
   "Skinny Margarita":"No sweet & sour — shake tequila, lime and simple with ice and strain over fresh ice. Keep the simple light (guests usually want it tart).",
   "Cadillac Margarita":"Shake tequila, lime and Cointreau with ice, strain over fresh ice into a salt-rimmed glass, then float the Grand Marnier on top. Garnish.",
@@ -1612,7 +1818,6 @@ const METHODS={
   "Caipiroska":"Muddle the lime with the sugar, add vodka and ice, shake and dump everything into the glass.",
   "Long Beach Iced Tea":"Build spirits, triple sec, lemon and simple over ice, top with cranberry. Garnish.",
   "AMF":"Build spirits, Blue Curaçao and lemon over ice, top with Sprite. Garnish.",
-  "Tokyo Tea":"Build spirits, Midori and lemon over ice, top with Sprite. Garnish.",
   "John Daly":"Build over ice and stir. Garnish.",
   "Red Snapper":"Build over ice and roll between two glasses. Garnish.",
   "Michelada":"Add lime and Bloody Mary mix to a salt-rimmed pint over ice, slowly top with the lager and stir gently.",
@@ -1641,12 +1846,11 @@ const METHODS={
   "Bahama Mama":"Shake with ice, then strain over fresh ice. Garnish.",
   "Planter's Punch":"Shake with ice, then strain over fresh ice. Garnish.",
   "Royal Hawaiian":"Shake with ice, then strain into a chilled coupe. Garnish.",
-  "Queen's Park Swizzle":"Press the mint with lime and simple in the glass, add rum and crushed ice, swizzle, then top with crushed ice and dash the bitters on top so it layers red. Garnish.",
+  "Queen's Park Swizzle":"Press the mint with lime and simple in the glass, add rum and ice, stir well, then top with fresh ice and dash the bitters on top so it layers red. Garnish.",
   "Navy Grog":"Shake with ice, then strain over fresh ice. Garnish.",
-  "Saturn":"Shake with ice (or blend with crushed ice) and pour. Garnish.",
+  "Saturn":"Shake with ice (or blend with ice) and pour. Garnish.",
   "Duck Fart":"Layer in a shot glass in order, pouring each over the back of a bar spoon.",
   "Mind Eraser":"Layer Kahlúa, then vodka over ice, top with soda. Drink fast through the straw.",
-  "Sambuca con la Mosca":"Pour Sambuca and float three coffee beans (health, happiness, prosperity).",
   // Batch 2
   "Tequila Shot":"Pour tequila into a shot glass. Serve with salt and a lime wedge (lick, shoot, suck).",
   "Tequila Slammer":"Pour tequila and Sprite into a short glass. Guest covers it, slams it on the bar to fizz, and shoots it.",
@@ -1655,18 +1859,13 @@ const METHODS={
   "Pink Lemonade Shot":"Shake with ice and strain into a shot glass.",
   "Mini Espresso Martini":"Shake hard with ice and strain into a shot glass for a little foam.",
   "Mudslide Shot":"Shake with ice and strain into a shot glass.",
-  "Slippery Nipple":"Pour the Sambuca, then layer Bailey's on top over the back of a bar spoon.",
   "Cement Mixer":"Pour Bailey's, then the lime juice. Guest swishes it in their mouth before swallowing — it curdles on purpose.",
-  "Melon Ball Shot":"Shake with ice and strain into a shot glass.",
-  "Mexican Flag":"Layer in order — grenadine, then Midori, then tequila — each over the back of a bar spoon (red, green, white).",
-  "Scooby Snack":"Shake with ice and strain into a shot glass.",
   "Chocolate Cake Shot":"Shake with ice and strain. Guest bites the sugared lemon right after — it tastes like chocolate cake.",
   "PB&J Shot":"Shake with ice and strain into a shot glass.",
   "Lunchbox":"Fill a pint glass halfway with lager and a splash of OJ. Drop the shot of amaretto in and drink.",
   "Sake Bomb":"Balance the sake shot on chopsticks over a half pint of lager. Guest hits the bar so it drops in, then drinks.",
   "Boilermaker":"Serve a shot of whiskey alongside a cold lager (or drop it in if they ask).",
   "Pineapple Upside-Down Shot":"Shake vodka and pineapple with ice, strain, then let the grenadine sink to the bottom.",
-  "Liquid Marijuana":"Shake with ice and strain into a short glass (makes a big shot or two small ones).",
   "Tequila Sunrise Shot":"Pour tequila and OJ, then let the grenadine sink to the bottom.",
   "Dirty Shirley":"Build vodka and Sprite over ice, drizzle in grenadine, garnish with cherries.",
   "Blue Lagoon":"Build over ice, top with the bubbles/mixer last, and stir gently. Garnish.",
@@ -1688,7 +1887,7 @@ const METHODS={
   "Tequila Espresso Martini":"Shake hard with ice and strain into a chilled martini glass.",
   "Spanish Coffee":"Sugar-rim a warm mug, add rum, triple sec and Kahlúa, top with hot coffee and float cream.",
   "Jamaican Coffee":"Build in a warmed mug, stir, then float lightly whipped cream on top.",
-  "Hot Toddy":"Add whiskey, lemon and syrup to a warmed mug, top with hot water and stir.",
+  "Hot Toddy":"Squeeze honey into a warmed mug, add whiskey and lemon, top with hot water and stir until the honey dissolves. Garnish.",
   "Wine Spritzer":"Pour white wine over ice and top with soda.",
   "White Sangria":"Stir everything with fruit, add ice. Garnish.",
   "Kalimotxo":"Half red wine, half Pepsi over ice. Stir.",
@@ -1700,11 +1899,36 @@ const METHODS={
   "Virgin Mojito":"Gently muddle the mint with lime and simple, add ice, top with soda and stir up.",
   "Virgin Piña Colada":"Blend with ice until smooth and pour. Garnish.",
   "Virgin Margarita":"Shake with ice, then strain over fresh ice. Garnish.",
-  "Basil Cucumber Cooler":"Pour the basil-cucumber mix over ice and top with soda.",
   "Kentucky Buck":"Shake everything but the ginger beer with ice, strain over fresh ice, top with ginger beer.",
   "Milano Torino":"Build over ice and stir. The grandparent of the Negroni and Americano.",
   "Scotch Sour":"Shake with ice, then strain over fresh ice. Garnish.",
   "Rum Punch":"Shake with ice, then strain over fresh ice. Garnish.",
+  // Batch 2
+  "Green Tea Shot (St-Germain)":"Shake Jameson, St-Germain and sweet & sour with ice, strain, top with a splash of Sprite. Duke's workaround for the peach schnapps Green Tea.",
+  "White Tea Shot (St-Germain)":"Shake vodka, St-Germain and sweet & sour with ice, strain, top with a splash of Sprite.",
+  "Margarita Shot":"Shake with ice and strain into a shot glass.",
+  "Spicy Cucumber Shot":"Shake Astral and spicy cucumber mix with ice and strain into a Tajín-rimmed shot glass.",
+  "Paloma Shot":"Shake with ice and strain into a shot glass.",
+  "Mezcal Shot (Oaxacan Style)":"Pour mezcal neat. Serve with an orange slice dusted in Tajín — sip, then bite the orange.",
+  "B-51":"Layer in a shot glass in order, pouring each over the back of a bar spoon.",
+  "Raspberry Lemon Drop Shot":"Shake with ice and strain into a shot glass.",
+  "Brandy Old Fashioned":"Muddle the sugar cube, bitters, an orange slice and a cherry. Add brandy and ice, top with Sprite (\"sweet\" Wisconsin style) and stir.",
+  "Brandy Sour":"Shake with ice, then strain over fresh ice. Garnish.",
+  "Brandy Manhattan":"Stir with ice until well chilled, then strain into a chilled coupe. Garnish.",
+  "Canchánchara":"Stir honey and lime together until dissolved, add rum and ice, stir well. Cuba's oldest cocktail.",
+  "Jasmine":"Shake with ice, then strain into a chilled coupe. Garnish.",
+  "Lavender French 75":"Shake gin, lemon and lavender syrup with ice, strain into a flute and top with sparkling wine.",
+  "Honey Deuce":"Build vodka and lemonade over ice, then drizzle Chambord over the top. The US Open drink.",
+  "Lynchburg Lemonade":"Build over ice, top with the bubbles/mixer last, and stir gently. Garnish.",
+  "Nutty Russian":"Build over ice and stir. Garnish.",
+  "Hazelnut Espresso Martini":"Shake hard with ice and strain into a chilled martini glass.",
+  "Lavender Margarita":"Shake with ice, then strain over fresh ice. Garnish.",
+  "Frosé":"Blend with ice until smooth and pour. Garnish.",
+  "POG Mimosa":"Pour PPOG into a flute, top gently with sparkling wine.",
+  "Yuzu Sake Spritz":"Build over ice — sake, then sparkling wine, then soda. Stir gently.",
+  "Malibu Sunset":"Build Malibu, OJ and pineapple over ice, then slowly pour grenadine so it sinks.",
+  "Malibu & Pineapple":"Build over ice and stir. Garnish.",
+  "Fernet & Ginger":"Build over ice and stir. Garnish.",
 };
 
 const $=s=>document.querySelector(s);
@@ -1752,7 +1976,9 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
   // in-app back arrow: step back in history so phone swipe-back stays in sync
   if(dest==="home"&&document.getElementById("home").classList.contains("active")){window.scrollTo({top:0,behavior:"smooth"});return}
   if(dest==="home"){ if(history.state&&history.state.dest&&history.state.dest!=="home"){history.back();return} go("home","replace");return }
-  go(dest,true);
+  const cur=document.querySelector(".screen.active");
+  if(cur&&cur.id===dest){window.scrollTo({top:0,behavior:"smooth"});return}      // already here
+  go(dest,cur&&cur.id!=="home"?"replace":true);   // page-to-page swaps keep Back/logo pointing home
 });
 window.addEventListener("popstate",e=>go((e.state&&e.state.dest)||location.hash.slice(1)||"home",false));
 (function(){const d=location.hash.slice(1); try{history.replaceState({dest:"home"},"",location.pathname+location.search)}catch(e){}
@@ -1782,18 +2008,22 @@ function byName(a,b){return a.n.localeCompare(b.n)}
 function buildSections(items){
   if(bookSort!=="type")return null;
   const secs=[];
+  const pushBW=arr=>{const cats=[...new Set(DATA["Beer & Wine"].map(x=>x.cat))];cats.forEach(c=>{const g=arr.filter(it=>it.cat===c).sort(byName);if(g.length)secs.push({label:c,items:g})})};
   const pushFamilies=arr=>FAMILY_ORDER.forEach(f=>{const g=arr.filter(it=>spiritFamily(it.cat)===f).sort(byName);if(g.length)secs.push({label:f,items:g})});
   if(bookCat===null){
     CATKEYS.forEach(k=>{
       const grp=items.filter(it=>it._cat===k);
       if(!grp.length)return;
       if(k==="Liquor Prices")pushFamilies(grp);
+      else if(k==="Beer & Wine")pushBW(grp);
       else secs.push({label:glabel(k),items:grp.sort(byName)});
     });
   } else if(bookCat==="Liquor Prices"){
     pushFamilies(items);
   } else if(bookCat==="cocktail"){
     ["My Drinks","Featured","Tiki","Classics","Standards","Shots"].forEach(k=>{const g=items.filter(it=>it._cat===k).sort(byName);if(g.length)secs.push({label:k,items:g})});
+  } else if(bookCat==="Beer & Wine"){
+    pushBW(items);
   } else {
     secs.push({label:glabel(bookCat),items:items.slice().sort(byName)});
   }
@@ -1802,7 +2032,7 @@ function buildSections(items){
 
 function renderBookChips(){
   const c=$("#bookChips"); c.innerHTML="";
-  BOOK_FILTERS.forEach(([label,val])=>{
+  BOOK_FILTERS.filter(([l,v])=>!(DATA[v]&&!DATA[v].length)).forEach(([label,val])=>{
     const b=document.createElement("button");
     b.className="chip"+((bookCat===val)?" active":""); b.textContent=label;
     b.onclick=()=>{bookCat=val;renderBookChips();renderBook()};
@@ -1811,12 +2041,26 @@ function renderBookChips(){
   $("#bookFavBtn").classList.toggle("on",bookFav);
 }
 $("#bookFavBtn").onclick=()=>{bookFav=!bookFav;renderBookChips();renderBook()};
+let abvDesc=true;
 $("#sortSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  if(b.dataset.sort==="abv"&&bookSort==="abv"){abvDesc=!abvDesc; $("#abvDir").textContent=abvDesc?"↓":"↑";}   // tap again to flip
   bookSort=b.dataset.sort;
   $("#sortSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
   renderBook();
 });
 
+function itemABV(it){
+  if(it._abv!==undefined)return it._abv;
+  const t=typeOf(it); let a=0, m;
+  if(t==="cocktail") a=pRaw(it).abv;
+  else if(t==="bw"){ if((m=String(it.notes).match(/([\d.]+)%\s*abv/i)))a=+m[1]/100; else if(/Zero Proof/.test(it.cat))a=0; else if(/Glass|Bottle/.test(it.cat))a=/Sparkling/.test(it.cat)?.12:.135; }
+  else { const s=(it.n+" "+it.cat).toLowerCase();
+    a=/syrup|orgeat|monin/.test(s)?0:/chartreuse/.test(s)?.55:/vermouth/.test(s)?.17:/sake/.test(s)?.12:/aperol/.test(s)?.11:/bailey/.test(s)?.17:
+      /kahl|frangelico|st\.? germain|chambord|lucano|amaro|campari|amaretto|curaçao|curacao|triple sec|mr\. black|malibu/.test(s)?(/campari/.test(s)?.25:/amaretto|lucano/.test(s)?.28:/triple sec|curaçao|curacao/.test(s)?.3:.2):
+      /cointreau|grand marnier/.test(s)?.4:/fernet/.test(s)?.39:/luxardo/.test(s)?.32:/lagavulin|talisker/.test(s)?.44:/cask|1942/.test(s)?.4:.4; }
+  return it._abv=a;
+}
+const abvTxt=it=>{const a=itemABV(it);return a?`${(a*100).toFixed(a<.1&&a>0?1:0)}%`:"0%"};
 function matchBookCat(it){
   if(bookCat===null)return true;
   if(bookCat==="cocktail")return typeOf(it)==="cocktail";
@@ -1851,6 +2095,7 @@ function buildDetail(it){
       <div class="ing-lbl">Build</div>
       ${ings.map(g=>`<div class="ing"><span class="amt">${esc(g.amt)||"—"}</span><span class="nm">${esc(g.nm)}${g.note?`<span class="note"> · ${esc(g.note)}</span>`:""}</span></div>`).join("")}
       ${notes.map(p=>`<div class="notes-line" style="color:var(--gold);margin-top:8px">💡 ${esc(p.note)}</div>`).join("")}
+      ${pMeters(it)}
       ${METHODS[it.n]?`<div class="ing-lbl">Method</div><div class="notes-line">${esc(METHODS[it.n])}</div>`:""}
       ${naLine?`<div class="notes-line" style="color:var(--leaf);margin-top:10px">🚫 Non-alcoholic</div>`:""}
       ${it.allergy&&it.allergy!=="—"?`<div class="allergy"><b>Allergy</b><br>${esc(it.allergy)}</div>`:""}
@@ -1873,7 +2118,8 @@ function buildDetail(it){
   return `<div class="specrow">
       <div class="spec"><div class="l">Type</div><div class="v">${esc(it.cat)}</div></div>
       <div class="spec"><div class="l">Origin</div><div class="v">${esc(it.region)}</div></div></div>
-    <div class="ing-lbl">Tasting Notes</div><div class="notes-line">${esc(it.notes)}</div>`;
+    ${it.price?`<div class="specrow"><div class="spec"><div class="l">Price${/Glass/.test(it.cat)?" · 6oz / 9oz / btl":/Draft/.test(it.cat)?" · 16oz / 20oz":/Bottle/.test(it.cat)?" · bottle":""}</div><div class="v" style="color:var(--gold);font-size:18px">${esc(it.price)}</div></div></div>`:""}
+    <div class="ing-lbl">Notes</div><div class="notes-line">${esc(it.notes)}</div>`;
 }
 function rowHTML(it,q){
   const t=typeOf(it);
@@ -1881,7 +2127,7 @@ function rowHTML(it,q){
   let klabel=KINDLABEL[it._cat]||"";
   if(t==="liquor")klabel=(it.cat||"Spirit").replace(/\s*\(well\)/i,"");
   else if(t==="bw")klabel=it.cat||"Beer/Wine";
-  const meta=(t==="liquor"||it.price)?`<span class="price">${esc(it.price)}</span>`:"";
+  const meta=bookSort==="abv"?`<span class="price abvtag">${abvTxt(it)}</span>`:(t==="liquor"||it.price)?`<span class="price">${esc(t==="bw"?String(it.price).split(" / ")[0]:it.price)}</span>`:"";
   const open=it.n===openName, fav=isFav(it.n);
   return `<div class="row${open?" open":""}" data-name="${esc(it.n)}">
     <div class="rowhead">
@@ -1907,7 +2153,8 @@ function renderBook(){
   if(secs){
     box.innerHTML=secs.map(s=>`<div class="grouphead">${esc(s.label)}</div>`+s.items.map(it=>rowHTML(it,q)).join("")).join("");
   } else {
-    box.innerHTML=items.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(it=>rowHTML(it,q)).join("");
+    const sorted=bookSort==="abv"?items.slice().sort((a,b)=>(abvDesc?itemABV(b)-itemABV(a):itemABV(a)-itemABV(b))||a.n.localeCompare(b.n)):items.slice().sort((a,b)=>a.n.localeCompare(b.n));
+    box.innerHTML=sorted.map(it=>rowHTML(it,q)).join("");
   }
   // handlers
   box.querySelectorAll(".star").forEach(s=>s.onclick=e=>{e.stopPropagation();toggleFav(s.dataset.fav);renderBook()});
@@ -1923,6 +2170,101 @@ const search=$("#search"), clearBtn=$("#clear");
 search.addEventListener("input",()=>{bookQuery=search.value.trim();clearBtn.classList.toggle("show",!!bookQuery);openName=null;renderBook()});
 clearBtn.onclick=()=>{search.value="";bookQuery="";clearBtn.classList.remove("show");search.focus();renderBook()};
 renderBookChips();
+
+/* =================== FLAVOR MATH ===================
+   Every drink gets a flavor profile computed from its real recipe amounts:
+   each ingredient carries per-ounce properties, we add them up, divide by volume,
+   then scale each dimension against the whole menu (90th percentile = 100%). */
+const PD=["sw","so","bi","fr","tr","cr","bu","he","fl","sp","sm","co","sa","mi","nu"];   // dimensions
+const PD_LABEL={sw:"Sweet",so:"Sour",bi:"Bitter",fr:"Fruity",tr:"Tropical",cr:"Creamy",bu:"Bubbly",he:"Herbal",fl:"Floral",sp:"Spicy",sm:"Smoky",co:"Coffee",sa:"Savory",mi:"Minty",nu:"Nutty"};
+// [recipe text, {abv, flavor per oz}]  — first match wins, so specific before generic
+const P_ING=[
+ [/cider/,{abv:.05,sw:.3,fr:.5,bu:.5}],[/spicy cucumber/,{so:.5,sw:.35,sp:1.2,he:.3}],[/basil.?cucumber/,{so:.4,sw:.3,he:.7}],[/raspberry mint mix/,{so:.5,sw:.4,fr:.6,mi:.6}],
+ [/sweet (&|and) sour/,{so:.6,sw:.6}],[/lemonade/,{sw:.55,so:.4}],
+ [/lime|lemon(?! twist)|\byuzu juice/,{so:1}],[/grapefruit/,{so:.5,fr:.7,bi:.15}],
+ [/ppog|passion|pog\b/,{sw:.5,fr:1,tr:1,so:.2}],[/pineapple/,{sw:.4,fr:1,tr:1,so:.15}],[/orange juice|\boj\b/,{sw:.4,fr:1,so:.2}],
+ [/cranberry/,{sw:.3,so:.4,fr:1}],[/strawberr/,{sw:.6,fr:1}],[/raspberr/,{sw:.3,fr:1,so:.2}],[/lychee/,{sw:.7,fr:1,tr:.6}],
+ [/coco lopez|coconut cream|cream of coconut/,{sw:.8,cr:.8,tr:1}],
+ [/honey/,{sw:1}],[/grenadine/,{sw:1,fr:.4}],[/orgeat/,{sw:1,nu:1,tr:.4}],[/lavender/,{sw:1,fl:1}],[/agave|simple|sugar|syrup/,{sw:1}],
+ [/bailey/,{abv:.17,sw:.7,cr:1}],[/\bcream\b|half/,{cr:1,sw:.1}],
+ [/kahl/,{abv:.2,sw:.8,co:1}],[/mr\.? black/,{abv:.25,sw:.5,co:1}],[/cold brew|espresso|coffee/,{co:1,bi:.3}],
+ [/frangelico/,{abv:.2,sw:.8,nu:1}],[/amaretto|disaronno/,{abv:.28,sw:.8,nu:1}],
+ [/chambord/,{abv:.165,sw:.8,fr:1}],[/st-?germain/,{abv:.2,sw:.7,fl:1,fr:.3}],
+ [/campari/,{abv:.25,bi:1,sw:.45,fr:.2}],[/aperol/,{abv:.11,bi:.6,sw:.5,fr:.4}],[/fernet/,{abv:.39,bi:1,he:1,mi:.4}],
+ [/lucano|amaro/,{abv:.28,bi:.7,sw:.4,he:.6}],[/chartreuse/,{abv:.55,he:1,sw:.4}],[/maraschino|luxardo/,{abv:.32,sw:.6,fr:.3}],
+ [/sweet vermouth|carpano/,{abv:.16,sw:.4,bi:.2,he:.4}],[/vermouth/,{abv:.18,he:.4}],
+ [/blue cura/,{abv:.25,sw:.7,fr:.3,tr:.3}],[/triple sec|cointreau|grand marnier|cura[cç]ao|orange liqueur/,{abv:.35,sw:.6,fr:.3}],
+ [/malibu|coconut rum/,{abv:.21,sw:.6,tr:1}],[/captain|spiced rum/,{abv:.35,sw:.15}],
+ [/sake/,{abv:.12,so:.3,fr:.3}],[/sparkling|prosecco|champagne|cava/,{abv:.12,bu:1}],[/ros[eé] wine|red wine|white wine|\bwine\b/,{abv:.13,fr:.3}],
+ [/ginger beer/,{bu:1,sp:.25,sw:.5}],[/ginger ale/,{bu:1,sw:.5,sp:.04}],[/lager|\bbeer\b|estrella/,{abv:.045,bu:.6}],
+ [/mezcal|del maguey/,{abv:.42,sm:.8}],[/lagavulin|talisker|islay/,{abv:.45,sm:1}],
+ [/gin\b|beefeater|tanqueray|bombay|hendrick/,{abv:.42,he:.35}],
+ [/vodka|rum\b|tequila|bourbon|whiske?y|rye|scotch|cognac|brandy|jameson|jack daniel|crown|lei.?d back|spirit of choice|blanco|reposado|añejo|maker|seagram|cacha|pisco|applejack|calvados|absinthe|drambuie|galliano|smith & cross|sloe gin|peach schnapps|cardamaro|crème|creme/,{abv:.40}],
+ [/tonic/,{bu:1,bi:.3,sw:.4}],[/sprite|7.?up/,{bu:1,sw:.7}],[/pepsi|cola|coke/,{bu:1,sw:.8}],
+ [/club soda|soda water|\bsoda\b|topo chico/,{bu:1}],[/iced tea/,{bi:.15}],[/hot water/,{}],
+ [/bloody|tomato/,{sa:1,sp:.3,so:.2}],[/olive/,{sa:1}],
+ [/bitters/,{bi:2.5}],[/mint/,{mi:1}],[/cucumber/,{he:.8}],[/jalape/,{sp:10}],[/basil/,{he:1}],
+];
+function pLine(line){
+  const L=line.toLowerCase().replace(/\(.*?\)/g," ");
+  let oz=null, vol=true, m;
+  if((m=L.match(/^([\d.]+)\s*oz/)))oz=+m[1];
+  else if((m=L.match(/^([\d.]+)\s*dash/))){oz=+m[1]*.03;}
+  else if((m=L.match(/^([\d.]+)\s*tsp/)))oz=+m[1]*.17;
+  else if(/^top with/.test(L))oz=/sparkling|beer|lager|wine/.test(L)?3.5:3;
+  else if(/^float/.test(L))oz=.5;
+  else if(/^splash/.test(L))oz=.25;
+  else if(/rinse/.test(L))oz=.1;
+  else if(/^equal parts/.test(L))oz=2.5;
+  else if((m=L.match(/^(\d+)\s+(mint|cucumber|jalape|basil)/))){oz=+m[1]*.08;vol=false}
+  else if((m=L.match(/^(\d+)\s+sugar cube/))){oz=+m[1]*.15;vol=false}
+  else if((m=L.match(/^([\d.]+)\s/)))oz=+m[1]*.5;
+  else oz=1;     // spec with no amount yet
+  const hit=P_ING.find(([re])=>re.test(L));
+  return {oz,vol,p:hit?hit[1]:{}};
+}
+function pRaw(it){
+  if(it._praw)return it._praw;
+  const lines=(it.build&&it.build.length?it.build:it.recipe.split("\n")).filter(l=>l.trim()&&!/^\$/.test(l));
+  let V=0, A=0; const S={}; PD.forEach(d=>S[d]=0);
+  for(const l of lines){const {oz,vol,p}=pLine(l); if(vol)V+=oz; A+=oz*(p.abv||0); PD.forEach(d=>S[d]+=oz*(p[d]||0));}
+  V=Math.max(V,.75);
+  // rims & edible garnishes add flavor without adding volume (half rim = half the effect)
+  const g=((it.garnish||"")+" "+(it.glass||"")).toLowerCase();
+  // a rim is roughly the same amount whatever the drink size, so tiny drinks don't get blown out; on the side = lighter
+  const half=(/half/.test(g)?.5:1)*(/slice|side|wedge with/.test(g)&&!/rim/.test(g)?.5:1)*V/Math.max(V,3.5);
+  if(/taj[ií]n/.test(g)){S.sp+=1.0*half;S.so+=.3*half;S.sa+=.3*half;}
+  else if(/salt/.test(g)&&!/if asked|optional/.test(g)){S.sa+=.5*half;}
+  if(/sugar(ed)? rim|sugar rim|cinnamon-sugar/.test(g)){S.sw+=.3*half;}
+  if(/jalape/.test(g)){S.sp+=.3;}
+  const meth=(METHODS[it.n]||"").toLowerCase();
+  const dil=/blend/.test(meth)?1.45:/shake/.test(meth)?1.25:/stir/.test(meth)?1.2:/shot|pour/.test(meth)&&it._cat==="Shots"?1:1.1;
+  const R={abv:A/(V*dil), std:A/0.6}; PD.forEach(d=>R[d]=S[d]/V);
+  return it._praw=R;
+}
+let P_SCALE=null;
+function pScale(){
+  if(P_SCALE)return P_SCALE;
+  const all=COCKTAILS.map(pRaw), q=(arr,p)=>{arr=arr.filter(x=>x>0).sort((a,b)=>a-b);return arr.length?arr[Math.floor((arr.length-1)*p)]:1};
+  P_SCALE={abv:q(all.map(r=>r.abv),.9)}; PD.forEach(d=>P_SCALE[d]=q(all.map(r=>r[d]),.95)||1);
+  return P_SCALE;
+}
+// 0..1 profile, scaled against the whole menu
+function pProf(it){
+  if(it._prof)return it._prof;
+  const r=pRaw(it), s=pScale(), P={st:Math.min(1,r.abv/s.abv), abv:r.abv, std:r.std};
+  PD.forEach(d=>P[d]=Math.min(1,r[d]/s[d]));
+  return it._prof=P;
+}
+function pCos(a,b){let x=0,y=0,z=0;const ks=[...PD,"st"];for(const k of ks){x+=a[k]*b[k];y+=a[k]*a[k];z+=b[k]*b[k]}return y&&z?x/Math.sqrt(y*z):0}
+// little meter block for the drink card
+function pMeters(it){
+  const P=pProf(it), r=pRaw(it);
+  const bars=[["Sweet",P.sw,"sw"],["Sour",P.so,"so"],["Bitter",P.bi,"bi"],["Spicy",P.sp,"sp"],["Strength",P.st,"st"]];
+  const extra=PD.filter(d=>!["sw","so","bi","sp"].includes(d)&&P[d]>=.45).sort((a,b)=>P[b]-P[a]).slice(0,3).map(d=>PD_LABEL[d]);
+  const abv=r.abv>0?`≈ ${Math.round(r.abv*100)}% ABV · ${r.std.toFixed(1)} std drink${r.std>=1.05||r.std<.95?"s":""}`:"No alcohol";
+  return `<div class="pm"><div class="pm-top"><span>Profile</span><b>${abv}</b></div>`+bars.map(([l,v,k])=>`<div class="pm-row pm-${k}"><span>${l}</span><i><em style="width:${Math.round(v*100)}%"></em></i><b class="pm-v">${Math.round(v*100)}%</b></div>`).join("")+(extra.length?`<div class="pm-tags">${extra.map(e=>`<span>${e}</span>`).join("")}</div>`:"")+`</div>`;
+}
 
 /* =================== DRINK FINDER =================== */
 // Turns a guest's description ("tropical with gin, not too sweet") into the closest drinks Duke's can make.
@@ -1964,7 +2306,7 @@ const F_FLAVORS={
 const F_WORDS=[
   [/tropic|tiki|beach|vacation|island|hawai|poolside|summery|summer/,"tropical"],
   [/fruit|juic/,"fruity"],[/citrus|tart|\bsour\b|zesty|zingy/,"citrusy"],
-  [/sweet|dessert|candy|sugary/,"sweet"],[/bitter|amaro|negroni-?ish/,"bitter"],
+  [/sweet|candy|sugary/,"sweet"],[/dessert|after.?dinner|nightcap|digestif/,"dessert"],[/bitter|amaro|negroni-?ish/,"bitter"],
   [/refresh|light|crisp|easy.?drink|thirst|hot day|clean|sessionable|low.?cal|skinny|tall/,"refreshing"],
   [/bubbl(?!y wine)|fizz|spritz|sparkl|carbonat/,"bubbly"],
   [/cream|milk|rich|silky|smooth/,"creamy"],[/coffee|espresso|caffein|pick.?me.?up|wake/,"coffee"],
@@ -1974,7 +2316,7 @@ const F_WORDS=[
   [/strong|boozy|stiff|spirit.?forward|potent|heavy pour|get me drunk|hits hard/,"boozy"],
   [/stirred|sipp|slow|old.?fashioned|manhattan.?style|classy|sophisticat|fancy|craft/,"stirred"],
   [/frozen|blend|slush|\bicy\b/,"frozen"],[/martini|up\b|coupe|straight up/,"up"],
-  [/shot|shooter/,"shot"],[/warm|hot drink|hot\b|cozy/,"hot"],
+  [/shot|shooter/,"shot"],[/warm|hot drink|\bhot\b|cozy/,"hot"],
   [/signature|house|duke|popular|menu|best.?seller/,"signature"],[/served up|\bup\b/,"up"],
   [/classic|old.?school|timeless/,"classic"],
   [/virgin|mocktail|non.?alc|no alcohol|n\/a|zero.?proof/,"virgin"],
@@ -2000,12 +2342,12 @@ const F_INGS=[
   ["Chambord",/chambord/,/chambord/],["St-Germain",/st.?germain|elderflower/,/st-germain/],["Campari",/campari/,/campari/],
   ["Aperol",/aperol/,/aperol/],["Kahlúa",/kahl[uú]a/,/kahl/],["Bailey's",/bailey/,/bailey/],["amaretto",/amaretto|disaronno/,/amaretto|disaronno/],
   ["triple sec",/triple sec|cointreau|grand marnier|orange liqueur/,/triple sec|cointreau|grand marnier|cura[cç]ao/],
-  ["blue curaçao",/blue cura/,/blue cura/],["Midori",/midori|melon/,/midori/],["Chartreuse",/chartreuse/,/chartreuse/],
+  ["blue curaçao",/blue cura/,/blue cura/],["Frangelico",/frangelico|hazelnut/,/frangelico/],["Amaro Lucano",/lucano|\bamaro\b/,/lucano/],["Luxardo maraschino",/luxardo|maraschino/,/maraschino|luxardo/],["cold brew",/cold brew/,/cold brew/],["white wine",/white wine/,/white wine/],["rosé",/\bros[eé](?![a-z])|frose|frosé/,/ros[eé] wine/],["honey",/\bhoney\b/,/honey/],["Chartreuse",/chartreuse/,/chartreuse/],
   ["Fernet",/fernet/,/fernet/],["vermouth",/vermouth/,/vermouth/],["Mr Black",/mr\.? black/,/mr\.? black/],
   ["Malibu",/malibu/,/malibu/],["Grand Marnier",/grand marnier/,/grand marnier/],["yuzu sake",/sake|yuzu/,/sake|yuzu/],
   ["red wine",/red wine/,/red wine/],["sparkling wine",/prosecco|champagne|cava|sparkling wine/,/sparkling|prosecco|champagne|cava/],
   ["beer",/(?:^|[^r] )beer\b|^beer|lager/,/lager|estrella/],["Bloody Mary mix",/bloody mary mix|tomato/,/bloody/],["egg white",/egg white/,/egg white/],
-  ["honey",/honey/,/honey/],["Coco Lopez",/coco lopez/,/coco lopez/],
+  ["Coco Lopez",/coco lopez/,/coco lopez/],
 ];
 function fTags(it){
   if(it._ft)return it._ft;
@@ -2035,7 +2377,7 @@ function fTags(it){
 const F_ALLERGY=[
   ["nuts","nut-free",/\bnuts?\b|tree ?nut|almond|peanut/,true,/orgeat|amaretto|disaronno|frangelico|almond|treenut|tree nut|\bnut\b/],
   ["citrus","citrus-free",/citrus|\blimes?\b|\blemons?\b|\boranges?\b/,true,/lime|lemon|orange|grapefruit|yuzu|sweet & sour|cucumber mix|ppog|triple sec|cointreau|grand marnier|cura[cç]ao|citrus/],
-  ["dairy","dairy-free",/dairy|lactose|\bmilk\b|\bcream\b|vegan/,false,/\bcream\b|bailey|\bmilk\b|dairy/],
+  ["dairy","dairy-free",/dairy|lactose|\bmilk\b|\bcream\b|vegan/,true,/\bcream\b|bailey|\bmilk\b|dairy/],
   ["coconut","no coconut",/coconut/,true,/coco lopez|coconut|malibu/],
   ["pineapple","no pineapple",/pineapple/,true,/pineapple|ppog/],
   ["gluten","gluten-free",/gluten|celiac|coeliac|wheat/,false,/lager|\bbeer\b|estrella/],
@@ -2043,7 +2385,7 @@ const F_ALLERGY=[
   ["berries","no berries",/berr/,true,/strawberr|raspberr|chambord|cranberr|berr/],
   ["lowsugar","low sugar",/low.?sugar|sugar.?free|no sugar|diabetic|low.?cal|keto/,false,null],
 ];
-const F_ALLERGY_TRIGGER=/allerg|free|intoleran|can'?t|cannot|sensitiv|\bno\b|without|avoid|\bw\/o\b/;
+const F_ALLERGY_TRIGGER=/allerg|free|intoleran|can'?t|cannot|sensitiv|vegan|lactose|^\s*no (coconut|pineapple|berries|caffeine)\s*$/;
 function fAllergic(it,key){
   const a=F_ALLERGY.find(x=>x[0]===key);
   if(key==="lowsugar")return fTags(it).sweetN>1;
@@ -2055,8 +2397,8 @@ const fNorm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/
 const F_ALIASES={"marg":"Margarita","margarita":"Margarita","mule":"Moscow Mule","g and t":"Gin & Tonic","gin tonic":"Gin & Tonic","old fashion":"Old Fashioned",
   "cosmo":"Cosmopolitan","long island":"Long Island Iced Tea","mai tai":"Duke's Mai Tai","espresso martini":"Espresso Martini","rum and coke":"Rum & Coke",
   "jack and coke":"Jack & Coke","vodka cran":"Cape Codder","vodka cranberry":"Cape Codder","vodka soda":"Vodka Soda","tequila soda":"Ranch Water",
-  "pina colada":"Piña Colada","dark and stormy":"Dark & Stormy","whiskey ginger":"Whiskey Ginger","aperol":"Aperol Spritz","spritz":"Aperol Spritz",
-  "sour":"Whiskey Sour","bloody":"Bloody Mary","manhattan":"Manhattan","negroni":"Negroni","mojito":"Mojito","paloma":"Paloma","daiquiri":"Daiquiri"};
+  "pina colada":"Piña Colada","green tea":"Green Tea Shot (St-Germain)","green tea shot":"Green Tea Shot (St-Germain)","white tea":"White Tea Shot (St-Germain)","dark and stormy":"Dark & Stormy","whiskey ginger":"Whiskey Ginger","spritz":"Aperol Spritz",
+  "bloody":"Bloody Mary","manhattan":"Manhattan","negroni":"Negroni","mojito":"Mojito","paloma":"Paloma","daiquiri":"Daiquiri"};
 let F_KEYS=null;
 function fKeys(){
   if(F_KEYS)return F_KEYS;
@@ -2106,7 +2448,8 @@ function fParse(q){
       after.split(/[^a-z0-9]+/).filter(w=>w.length>3&&!/^(like|really|very|super|something|anything|drink|that|this|want|have|thing|kind|type|sure)$/.test(w))
         .forEach(w=>{ if(!F_INGS.some(([l,re])=>re.test(w))&&COCKTAILS.some(c=>c.n.toLowerCase().includes(w))) avoid.names.push(w) }); }
     const tgtS=neg?avoid.sp:want.sp, tgtF=neg?avoid.fl:want.fl;
-    for(const [re,t] of F_SPIRIT_WORDS) if(re.test(p)) tgtS.add(t);
+    for(const [re,t] of F_SPIRIT_WORDS) if(re.test(p.replace(/ginger beer/g," "))) tgtS.add(t);
+    for(const [lbl,re] of F_INGS) if(/sweet & sour|Bloody Mary mix|cold brew/.test(lbl)&&re.test(p)){ (neg?avoid.ing:want.ing).add(lbl); p=p.replace(re," "); }
     for(const [re,t] of F_WORDS) if(re.test(p)) tgtF.add(t);
     for(const [lbl,re] of F_INGS) if(re.test(p)) (neg?avoid.ing:want.ing).add(lbl);
     // "Grand Marnier" shouldn't also count as generic triple sec, etc.
@@ -2119,8 +2462,9 @@ function fParse(q){
 const F_LABEL={tropical:"tropical",fruity:"fruity",citrusy:"citrusy",sweet:"sweet",bitter:"bitter",refreshing:"refreshing",bubbly:"bubbly",
   creamy:"creamy",coffee:"coffee",spicy:"spicy",minty:"minty",herbal:"herbal",floral:"floral",smoky:"smoky",savory:"savory",nutty:"nutty",
   berry:"berry",chocolate:"chocolate",boozy:"spirit-forward",stirred:"stirred",frozen:"frozen",up:"served up",shot:"shot",hot:"hot",
-  signature:"Duke's menu",brunch:"brunch",classic:"classic",virgin:"no alcohol"};
-const F_POOL=ITEMS.filter(i=>typeOf(i)==="cocktail");   // ITEMS carry _cat (section)
+  signature:"Duke's menu",dessert:"dessert",brunch:"brunch",classic:"classic",virgin:"no alcohol"};
+const F_POOL=ITEMS.filter(i=>typeOf(i)==="cocktail");
+const F_DIM={sweet:"sw",citrusy:"so",bitter:"bi",fruity:"fr",tropical:"tr",creamy:"cr",bubbly:"bu",herbal:"he",floral:"fl",spicy:"sp",smoky:"sm",coffee:"co",savory:"sa",minty:"mi",nutty:"nu",berry:"fr"};   // ITEMS carry _cat (section)
 function fFind(q){
   const {want,avoid,lessSweet,allergy,like,likeExact}=fParse(q);
   const nothing=!like&&!allergy.size&&!want.sp.size&&!want.fl.size&&!want.ing.size&&!avoid.sp.size&&!avoid.fl.size&&!avoid.ing.size&&!avoid.names.length&&!lessSweet;
@@ -2130,7 +2474,7 @@ function fFind(q){
     if(it.special)continue;                       // needs a bottle Duke's doesn't stock
     if([...allergy].some(k=>fAllergic(it,k)))continue;   // allergy / diet: hard no
     let sim=0;
-    if(like){ const same=it===like||fNorm(it.n)===fNorm(like.n); if(same&&!likeExact)continue; sim=same?1.5:fSim(it,like); if(sim<0.18)continue; }
+    if(like){ const same=it===like||fNorm(it.n)===fNorm(like.n); if(same&&!likeExact)continue; }
     const t=fTags(it);
     if(want.sp.size&&![...want.sp].some(s=>t.sp.has(s)))continue;   // must use an asked-for spirit
     if([...avoid.sp].some(s=>t.sp.has(s)))continue;
@@ -2141,32 +2485,41 @@ function fFind(q){
     const ingHit=[...want.ing].filter(l=>ingRe(l).test(itxt));
     if(want.ing.size&&!ingHit.length)continue;                         // must have at least one asked-for ingredient
     if(want.fl.has("virgin")!==t.fl.has("virgin")&&!(like&&fTags(like).fl.has("virgin")&&t.fl.has("virgin")))continue;   // mocktail asks get mocktails only, and vice versa
-    let score=0, why=ingHit.map(l=>"+ "+l), hit=0;
-    if(like){ score+=sim*14; const A=fFeat(like),B=fFeat(it);
-      const shared=[...B.keys()].filter(k=>k.startsWith("i:")&&A.has(k)).map(k=>k.slice(2)).slice(0,2);
-      why.push(sim>1?"exact match":Math.round(sim*100)+"% like "+like.n.replace(/^Duke's /,"")+(shared.length?" · "+shared.join(", "):"")); }
+    // ---- score 0..1: weighted average of how well this drink meets each ask
+    const P=pProf(it); let W=0,S=0; const why=[];
+    const add=(w,s)=>{W+=w;S+=w*Math.max(0,Math.min(1,s))};
+    if(want.sp.size){add(2,1); why.push([...want.sp].filter(s=>t.sp.has(s)).join(" / "));}
+    for(const l of want.ing){const h=ingHit.includes(l); add(2.5,h?1:0); if(h)why.push("+ "+l);}
+    for(const f of want.fl){
+      const d=F_DIM[f]; let s;
+      if(d){ s=Math.pow(P[d],0.6); if(f==="tropical"&&t.fl.has(f))s=Math.max(s,.6); }
+      else if(f==="boozy") s=P.st;
+      else if(f==="dessert") s=Math.min(1,.75*Math.max(P.cr,P.co,P.nu)+.35*P.sw);
+      else if(f==="refreshing") s=.5*(1-P.st)+.5*Math.max(P.bu,P.so,P.mi);
+      else s=t.fl.has(f)?1:0;
+      add(2,s); if(s>=.5)why.push(F_LABEL[f]);
+    }
+    for(const f of avoid.fl){const d=F_DIM[f]; add(1.5,d?1-P[d]:(t.fl.has(f)?0:1));}
+    if(lessSweet){add(2,1-P.sw); if(P.sw<.4)why.push("not too sweet");}
+    if(like){const sim=it===like||fNorm(it.n)===fNorm(like.n)?1:.5*fSim(it,like)+.5*pCos(P,pProf(like)); add(4,sim);
+      const A=fFeat(like),B=fFeat(it); const shared=[...B.keys()].filter(k=>k.startsWith("i:")&&A.has(k)).map(k=>k.slice(2)).slice(0,2);
+      why.unshift(sim>=1?"exact match":"like "+like.n.replace(/^Duke's /,"")+(shared.length?" · "+shared.join(", "):""));}
+    if(!W)add(1,.6+(it._cat==="Featured"?.2:0));        // e.g. only an allergy or a "no ___"
     if(allergy.size)why.push([...allergy].map(k=>F_ALLERGY.find(x=>x[0]===k)[1]).join(" · ")+" ✓");
-    score+=ingHit.length*5;
-    for(const f of want.fl){ if(t.fl.has(f)){hit++;score+=f==="tropical"||f==="coffee"||f==="spicy"?4:3; why.push(F_LABEL[f])} else score-=1.2 }
-    for(const f of avoid.fl){ if(t.fl.has(f))score-=4 }
-    if(want.sp.size){score+=2; why.unshift([...want.sp].filter(s=>t.sp.has(s)).join(" / "))}
-    if(lessSweet){score-=t.sweetN*1.1; if(t.sweetN<=1)why.push("not too sweet")}
-    if(want.fl.has("sweet"))score+=Math.min(t.sweetN,3)*.6;
-    if(it._cat==="Featured")score+=like?.3:.8;
-    if(it._cat==="Shots"&&!want.fl.has("shot"))score-=3;          // only suggest shots when asked
-    if(want.fl.has("refreshing")&&t.fl.has("boozy"))score-=2;
-    if(want.fl.has("boozy")&&t.fl.has("refreshing"))score-=1.5;            // Duke's menu drinks sell
-    if(it.swap)score-=.6;                         // needs a swap
-    // drinks with many spirits but none asked for (e.g. Long Island) rank lower for simple asks
-    if(t.sp.size>3)score-=1;
-    res.push({it,score,full:hit===want.fl.size&&ingHit.length===want.ing.size&&!(lessSweet&&t.sweetN>2),why:[...new Set(why)].filter(Boolean)});
+    let pct=S/W;
+    if(it._cat==="Shots"&&!want.fl.has("shot")&&!(like&&like._cat==="Shots"))pct*=.82;   // shots only when asked
+    if(it.swap)pct*=.97;                                // needs a swap
+    if(t.sp.size>3&&!(like&&fTags(like).sp.size>3))pct*=.93;   // Long Island-style, rarely the right answer
+    pct=Math.min(1,pct+(it._cat==="Featured"?.015:0));  // tie-break toward the Duke's menu
+    res.push({it,pct,why:[...new Set(why)].filter(Boolean)});
   }
-  res.sort((a,b)=>(b.full-a.full)||b.score-a.score||a.it.n.localeCompare(b.it.n));
-  const top=res.length?(likeExact&&res.length>1?res[1].score:res[0].score):0;
-  res=res.filter(r=>r.score>=Math.min(top-4,top*0.5)).slice(0,(want.fl.size+want.ing.size)>1?20:12);
+  res.sort((a,b)=>b.pct-a.pct||a.it.n.localeCompare(b.it.n));
+  const top=res.length?res[0].pct:0;
+  const close=res.filter(r=>r.pct>=Math.max(.3,top-.35));
+  res=(close.length>=6?close:res.filter(r=>r.pct>=.3).slice(0,6)).slice(0,15);   // always offer a few options
   return {res,want,avoid,lessSweet,allergy,like,nothing:false};
 }
-let finderOpen=null, finderQ="";
+let finderOpen=null, finderQ="", finderAuto=false;
 function renderFinder(){
   const box=$("#finderResults"), q=finderQ;
   if(!q){box.innerHTML=`<div class="empty"><div class="big">🧭</div>Type what the guest said — spirit, flavor, style.<br>“tropical with gin” · “something strong, not sweet” · “fruity vodka, no cranberry”</div>`;$("#finderRead").innerHTML="";return}
@@ -2179,13 +2532,16 @@ function renderFinder(){
   $("#finderRead").innerHTML=chips.length?`<span class="flbl">Heard</span>${chips.join("")}`:"";
   const note=allergy.size?`<div class="fnote">⚠️ Allergy filter is based on Duke's recipes. For a serious allergy, check the bottle labels and house mixes, and tell the kitchen/manager.</div>`:"";
   if(nothing||!res.length){box.innerHTML=note+`<div class="empty"><div class="big">🤔</div>${nothing?"I didn't catch a spirit or flavor in that.<br>Try words like gin, tropical, sweet, bitter, bubbly, spicy, strong.":"Nothing on Duke's rail fits all of that.<br>Try dropping one of the asks."}</div>`;return}
-  const multi=(want.fl.size+want.ing.size)>1&&!like, nFull=res.filter(r=>r.full).length;
+  if(finderAuto){finderOpen=res[0].it.n; finderAuto=false;}
+  const top=res[0].pct;
   box.innerHTML=res.map((r,i)=>{
-    const head=!multi?"":i===0&&r.full?`<div class="grouphead">Hits everything · ${nFull}</div>`:(!r.full&&(i===0||res[i-1].full))?`<div class="grouphead">${nFull?"Close matches":"Nothing hits all of it — closest"}</div>`:"";
+    const g=k=>k===0?0:(res[k].pct>=top-.1?1:2), grp=g(i), prev=i===0?-1:g(i-1);
+    const head=i===0?`<div class="grouphead">${like?`If they like ${esc(like.n)}… best pick`:"Best pick"}</div>`:grp!==prev?`<div class="grouphead">${grp===1?"Also great":"Other options"}</div>`:"";
     const it=r.it, open=it.n===finderOpen, kcls=KIND[it._cat]||"";
-    return (i===0?note+(like?`<div class="grouphead">If they like ${esc(like.n)}…</div>`:""):"")+head+`<div class="row${open?" open":""}" data-name="${esc(it.n)}">
+    const pc=Math.round(r.pct*100);
+    return (i===0?note:"")+head+`<div class="row${open?" open":""}${i===0?" best":""}" data-name="${esc(it.n)}">
       <div class="rowhead">
-        <span class="rank">${i+1}</span>
+        <span class="pct" style="--p:${pc}"><b>${pc}<small>%</small></b></span>
         <span class="kind ${kcls}">${esc(KINDLABEL[it._cat]||"")}</span>
         <span class="name">${esc(it.n)}${it.swap?' <span class="offrail">⇄</span>':""}<span class="why">${r.why.map(esc).join(" · ")}</span></span>
         <span class="chev">▼</span>
@@ -2207,7 +2563,7 @@ function finderSync(){
   finderQ=[typed,...finderSel].filter(Boolean).join(", ");
   document.querySelectorAll(".fquick .chip").forEach(c=>c.classList.toggle("active",finderSel.has(c.dataset.q)));
   document.querySelectorAll("#finderTabs .ftab").forEach(t=>{const n=document.querySelectorAll(`.fpanel[data-panel="${t.dataset.tab}"] .chip.active`).length;const i=t.querySelector("i");i.textContent=n;i.classList.toggle("show",n>0)});
-  $("#finderClear").classList.toggle("show",!!finderQ); finderOpen=null; renderFinder();
+  $("#finderClear").classList.toggle("show",!!finderQ); finderOpen=null; finderAuto=true; renderFinder();
 }
 document.querySelectorAll("#finderTabs .ftab").forEach(t=>t.onclick=()=>{
   document.querySelectorAll("#finderTabs .ftab").forEach(x=>x.classList.toggle("on",x===t));
@@ -2231,7 +2587,7 @@ function catItems(cat){
 const studyChips=$("#studyChips");
 function renderStudyChips(){
   studyChips.innerHTML="";
-  SCATS.forEach(c=>{
+  SCATS.filter(c=>!(DATA[c]&&!DATA[c].length)).forEach(c=>{
     const b=document.createElement("button");
     b.className="chip"+((c===scat)?" active":"");
     b.textContent=c==="Liquor Prices"?"Spirits":c;
@@ -2276,7 +2632,7 @@ function renderCard(){
     frontTag=it.cat;
     back=`<div class="tag">${esc(it.cat)}</div>
       <div class="detailc"><div class="lbl">Region</div><div class="val">${esc(it.region)}</div></div>
-      <div class="detailc"><div class="lbl">Tasting Notes</div><div class="val">${esc(it.notes)}</div></div>`;
+      <div class="detailc"><div class="lbl">Notes</div><div class="val">${esc(it.notes)}</div></div>${it.price?`<div class="detailc"><div class="lbl">Price</div><div class="val" style="color:var(--gold);font-weight:800">${esc(it.price)}</div></div>`:""}`;
   }
   $("#front").innerHTML=`<div class="tag">${esc(frontTag)}</div><div class="q-name">${esc(it.n)}</div><div class="hint">tap to flip ↻</div>`;
   $("#back").innerHTML=back;
@@ -2307,6 +2663,7 @@ function makeQuestions(){
     } else {
       qs.push(mc(`What region is ${it.n} from?`,it.cat,it.region,pool.filter(x=>x.region&&x.region!==it.region).map(x=>x.region)));
       qs.push(mc(`What category is ${it.n}?`,it.region,it.cat,pool.filter(x=>x.cat!==it.cat).map(x=>x.cat)));
+      if(it.price&&/Glass|Draft|Bottle/.test(it.cat))qs.push(mc(`What's the price of ${it.n}?`,it.cat,it.price,pool.filter(x=>x.price&&x.price!==it.price&&x.cat===it.cat).map(x=>x.price)));
     }
   });
   return shuffle(qs).slice(0,20);
